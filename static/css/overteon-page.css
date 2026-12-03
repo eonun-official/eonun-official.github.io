@@ -18,12 +18,35 @@ body.page-overteon .ov-foot {
 }
 /* 覆盖 main.min.css 对 article 的 !important 默认宽度与居中对齐 */
 body.page-overteon article.ov-doc {
+  position: relative;
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
   padding: 0 clamp(20px, 5vw, 88px) 90px !important;
   text-align: left !important;
 }
+/* 全页网格：标题处清晰，向下缓慢淡出，接近文末才彻底消失 */
+body.page-overteon article.ov-doc::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * clamp(20px, 5vw, 88px));
+  right: calc(-1 * clamp(20px, 5vw, 88px));
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to bottom,
+    rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.85) 16%, rgba(0,0,0,0.6) 42%,
+    rgba(0,0,0,0.32) 68%, rgba(0,0,0,0.12) 87%, transparent 100%);
+  mask-image: linear-gradient(to bottom,
+    rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.85) 16%, rgba(0,0,0,0.6) 42%,
+    rgba(0,0,0,0.32) 68%, rgba(0,0,0,0.12) 87%, transparent 100%);
+}
+body.page-overteon .ov-doc > * { position: relative; z-index: 1; }
 /* 覆盖 main.min.css 对 h1 的强制规则：改用 EDIX 特殊字体 */
 body.page-overteon .ov-intro h1 {
   font-family: 'EDIX', 'Microsoft YaHei', sans-serif !important;
@@ -38,7 +61,7 @@ body.page-overteon .ov-intro h1 {
   line-height: 0.9 !important;
   letter-spacing: 0.12em !important;
   margin: 0 !important;
-  text-shadow: 0 0 22px rgba(255, 255, 255, 0.35), 0 0 48px rgba(255, 77, 141, 0.2);
+  text-shadow: 0 0 26px rgba(255, 77, 141, 0.3), 0 0 54px rgba(28, 212, 200, 0.14);
 }
 /* ── 主视觉：网格 + 双轨迹 + 中心环 ── */
 body.page-overteon .ov-stage {
@@ -52,16 +75,6 @@ body.page-overteon .ov-stage {
   margin-right: calc(-1 * clamp(20px, 5vw, 88px));
   padding-left: clamp(20px, 5vw, 88px);
   padding-right: clamp(20px, 5vw, 88px);
-}
-body.page-overteon .ov-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
 }
 body.page-overteon .ov-stage-track {
   position: absolute;
@@ -91,7 +104,7 @@ body.page-overteon .ov-stage-ring {
   border-right-color: #ff4d8d;
   border-radius: 50%;
   background: var(--dark-bg);
-  box-shadow: 0 0 30px rgba(255, 77, 141, 0.3), inset 0 0 24px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 30px rgba(255, 77, 141, 0.28), inset 0 0 24px rgba(28, 212, 200, 0.09);
 }
 body.page-overteon .ov-stage-ring::after {
   content: 'HARMONIC';
@@ -203,8 +216,8 @@ body.page-overteon .ov-hero img {
   width: 100%;
   height: auto;
   background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 77, 141, 0.22);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 77, 141, 0.12);
 }
 body.page-overteon .ov-hero figcaption {
   margin-top: 12px;
@@ -362,7 +375,7 @@ body.page-overteon .ov-intro h1 {
   line-height: 0.9 !important;
   letter-spacing: 0.12em !important;
   margin: 0 !important;
-  text-shadow: 0 0 22px rgba(255, 255, 255, 0.35), 0 0 48px rgba(255, 77, 141, 0.2);
+  text-shadow: 0 0 26px rgba(255, 77, 141, 0.3), 0 0 54px rgba(28, 212, 200, 0.14);
 }
 /* ── 主视觉：网格 + 双轨迹 + 中心环 ── */
 body.page-overteon .ov-stage {
@@ -415,7 +428,7 @@ body.page-overteon .ov-stage-ring {
   border-right-color: #ff4d8d;
   border-radius: 50%;
   background: var(--dark-bg);
-  box-shadow: 0 0 30px rgba(255, 77, 141, 0.3), inset 0 0 24px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 30px rgba(255, 77, 141, 0.28), inset 0 0 24px rgba(28, 212, 200, 0.09);
 }
 body.page-overteon .ov-stage-ring::after {
   content: 'HARMONIC';
@@ -527,8 +540,8 @@ body.page-overteon .ov-hero img {
   width: 100%;
   height: auto;
   background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 77, 141, 0.22);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 77, 141, 0.12);
 }
 body.page-overteon .ov-hero figcaption {
   margin-top: 12px;
