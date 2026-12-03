@@ -1,191 +1,213 @@
-/* ===== Overteon 产品详情页样式（四语共用） ===== */
-.ov-cover {
-  position: relative;
-  overflow: hidden;
+/* ===== Overteon 详情页：瑞士 / 包豪斯 =====
+   左侧编号栏 + 右侧内容栏；无圆角/渐变/阴影，1px 网格线，单一强调色。 */
+.ov-top {
   background: #121212;
   padding: 0;
 }
-.ov-cover-inner {
-  max-width: 1100px;
+.ov-doc {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 190px 20px 70px;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-.ov-eyebrow {
-  margin: 0 0 14px;
-  color: #ff4d8d;
-  font-size: 0.85rem;
-  letter-spacing: 0.35em;
-  font-weight: 600;
-}
-.ov-cover h1 {
-  margin: 0;
+  padding: 0 20px 90px;
   color: #ffffff;
-  font-family: 'EDIX', sans-serif;
-  font-size: clamp(2.2rem, 7vw, 4.2rem);
-  letter-spacing: 0.12em;
-  line-height: 1.1;
-  text-shadow: 0 0 24px rgba(255, 77, 141, 0.45);
+  font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.ov-sub {
-  margin: 20px 0 0;
-  color: #cfcfcf;
+.ov-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  border-top: 3px solid #ffffff;
+  padding: 14px 0 30px;
+  margin-top: 150px;
+}
+.ov-titlebar h1 {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+}
+.ov-titlebar .ov-meta {
+  color: #8d8d8d;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 1.8;
+}
+.ov-row {
+  display: grid;
+  grid-template-columns: 2fr 10fr;
+  column-gap: 24px;
+  border-top: 1px solid #4a4a4a;
+  padding: 22px 0;
+}
+.ov-row-label {
+  color: #ff4d8d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-top: 5px;
+}
+.ov-row-body {
+  min-width: 0;
+}
+.ov-row-body p {
+  margin: 0 0 14px;
+  color: #d4d4d4;
   font-size: 1rem;
-  letter-spacing: 0.05em;
+  line-height: 1.72;
 }
-.ov-article {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 20px 20px 70px;
-  color: #e6e6e6;
-  font-size: 1rem;
-  line-height: 1.75;
+.ov-row-body p:last-child { margin-bottom: 0; }
+.ov-row-body strong { color: #ffffff; }
+.ov-hero {
+  margin: 0;
+  padding: 24px 0 40px;
+  border-top: 1px solid #4a4a4a;
 }
-.ov-hero-shot {
-  margin: 0 0 50px;
-  text-align: center;
-}
-.ov-hero-shot img {
+.ov-hero img {
   display: block;
   width: 100%;
-  max-width: 1064px;
-  margin: 0 auto;
-  border: 1px solid #353535;
-  background: #121212;
+  height: auto;
+  background: #101010;
 }
-.ov-caption {
-  margin: 12px 0 0;
-  color: #969696;
-  font-size: 0.82rem;
-  line-height: 1.6;
-}
-.ov-section {
-  margin: 0 0 52px;
-}
-.ov-section h2 {
-  margin: 0 0 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #353535;
-  color: #ffffff;
-  font-size: 1.45rem;
-  font-weight: 600;
+.ov-hero figcaption {
+  margin-top: 10px;
+  color: #767676;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
-}
-.ov-section p {
-  margin: 0 0 14px;
-}
-.ov-lead {
-  color: #d8d8d8;
 }
 .ov-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 14px;
-  margin-top: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 24px;
 }
 .ov-tile {
-  background: #1b1b1b;
-  border: 1px solid #353535;
-  padding: 16px 18px;
+  border-top: 1px solid #3a3a3a;
+  padding: 18px 0 26px;
 }
 .ov-tile h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.ov-tile h3 span {
+  display: block;
+  margin-bottom: 12px;
+  color: #ff4d8d;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
 }
 .ov-tile p {
   margin: 0;
-  color: #c8c8c8;
-  font-size: 0.92rem;
-  line-height: 1.65;
+  color: #bcbcbc;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 .ov-shot {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 24px;
   align-items: center;
-  margin-bottom: 26px;
+  border-top: 1px solid #3a3a3a;
+  padding: 20px 0;
 }
+.ov-shot:nth-child(even) img { order: 2; }
 .ov-shot img {
   display: block;
   width: 100%;
-  border: 1px solid #353535;
-  background: #121212;
+  height: auto;
+  background: #101010;
 }
-.ov-shot-text h3 {
+.ov-shot h3 {
   margin: 0 0 8px;
   color: #ffffff;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 700;
 }
-.ov-shot-text p {
+.ov-shot h3 span {
+  display: block;
+  margin-bottom: 10px;
+  color: #ff4d8d;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+.ov-shot p {
   margin: 0;
-  color: #c8c8c8;
-  font-size: 0.92rem;
-  line-height: 1.65;
+  color: #bcbcbc;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 .ov-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 10px;
+  margin: 22px 0 0;
 }
-.ov-download,
-.ov-back {
+.ov-btn {
   display: inline-block;
-  padding: 12px 24px;
-  border: 1px solid #ff4d8d;
-  color: #ffffff;
-  background: rgba(255, 77, 141, 0.14);
+  padding: 12px 22px;
+  border-radius: 0;
   font: inherit;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration: none;
   text-align: center;
-  cursor: default;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-.ov-back {
-  border-color: #777;
-  background: rgba(255, 255, 255, 0.06);
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }
-.ov-back:hover {
-  background: rgba(255, 255, 255, 0.14);
+.ov-btn.primary {
+  background: #ff4d8d;
+  border: 1px solid #ff4d8d;
+  color: #0d0d0d;
 }
+.ov-btn.primary:hover { background: #ffffff; border-color: #ffffff; }
+.ov-btn.ghost {
+  background: transparent;
+  border: 1px solid #7a7a7a;
+  color: #ffffff;
+}
+.ov-btn.ghost:hover { background: #ffffff; color: #0d0d0d; border-color: #ffffff; }
 .ov-note {
-  margin-top: 16px;
-  color: #969696;
-  font-size: 0.85rem;
+  margin-top: 16px !important;
+  color: #767676 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.03em;
 }
 .ov-spec {
-  border-collapse: collapse;
   width: 100%;
-  font-size: 0.95rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
 }
 .ov-spec th,
 .ov-spec td {
-  border-bottom: 1px solid #333;
-  padding: 10px 12px;
+  border-bottom: 1px solid #3a3a3a;
+  padding: 12px 0;
   text-align: left;
   vertical-align: top;
+  font-weight: 400;
 }
 .ov-spec th {
-  color: #ffffff;
-  font-weight: 600;
-  width: 30%;
+  width: 28%;
+  color: #8d8d8d;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.ov-spec td {
-  color: #c8c8c8;
-}
+.ov-spec td { color: #d4d4d4; }
 @media (max-width: 1100px) {
-  .ov-cover-inner { padding: 150px 16px 48px; }
-  .ov-article { padding: 16px 14px 50px; font-size: clamp(15px, 3.85vw, 18px); }
-  .ov-section h2 { font-size: 1.25em; }
+  .ov-doc { padding: 0 14px 60px; }
+  .ov-titlebar { margin-top: 130px; flex-direction: column; align-items: flex-start; gap: 12px; padding-bottom: 22px; }
+  .ov-titlebar .ov-meta { text-align: left; }
+  .ov-row { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
+  .ov-grid { grid-template-columns: 1fr; }
   .ov-shot { grid-template-columns: 1fr; gap: 10px; }
-  .ov-shot-text h3 { font-size: 1em; }
-  .ov-spec th { width: 38%; }
-  .ov-download, .ov-back { padding: 10px 16px; font-size: 0.95em; }
+  .ov-shot:nth-child(even) img { order: 0; }
+  .ov-spec th { width: 40%; }
+  .ov-btn { flex: 1 1 auto; }
 }

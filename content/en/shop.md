@@ -204,18 +204,19 @@ fetch('/data/trance_mixing_slogans_en.txt')
     <div class="shop-container">
       <!-- Overteon standalone feature -->
       <section class="ov-feature">
+        <div class="ov-feature-index"><span>01 / EONUN</span><strong>PLUG-IN · FREE</strong></div>
         <a class="ov-feature-media" href="../overteon/index.html" title="View Overteon details">
           <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" />
-          <span class="ov-feature-tag">FREE · VST3</span>
         </a>
         <div class="ov-feature-body">
-          <p class="ov-feature-kicker">EONUN PLUG-IN · 0.9.34</p>
+          <p class="ov-feature-kicker">HARMONIC INJECTION EQ</p>
           <h2 class="ov-feature-title">OVERTEON</h2>
+          <p class="ov-feature-sub">0.9.34 · WINDOWS VST3</p>
           <p class="ov-feature-desc">A free, closed-source harmonic-injection EQ. It leaves the dry signal untouched and adds only newly shaped harmonics — density for your Trance without moving the original.</p>
           <ul class="ov-feature-points">
-            <li>Sidechain EQ / saturation / harmonic extraction / post EQ in one signal path</li>
-            <li>CLASSIC / HARMONIC / SCHRANZ working modes</li>
-            <li>Windows x64 · VST3 · WebView2 interface</li>
+            <li data-n="01">Sidechain EQ / saturation / harmonic extraction / post EQ in one signal path</li>
+            <li data-n="02">CLASSIC / HARMONIC / SCHRANZ working modes</li>
+            <li data-n="03">Windows x64 · VST3 · WebView2 interface</li>
           </ul>
           <div class="ov-feature-actions">
             <a href="../overteon/index.html" class="ov-feature-btn primary">Details</a>

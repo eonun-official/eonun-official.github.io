@@ -204,18 +204,19 @@ fetch('/data/trance_mixing_slogans.txt')
     <div class="shop-container">
       <!-- Overteon standalone feature -->
       <section class="ov-feature">
+        <div class="ov-feature-index"><span>01 / EONUN</span><strong>PLUG-IN · FREE</strong></div>
         <a class="ov-feature-media" href="../overteon/index.html" title="View Overteon details">
           <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" />
-          <span class="ov-feature-tag">FREE · VST3</span>
         </a>
         <div class="ov-feature-body">
-          <p class="ov-feature-kicker">EONUN PLUG-IN · 0.9.34</p>
+          <p class="ov-feature-kicker">HARMONIC INJECTION EQ</p>
           <h2 class="ov-feature-title">OVERTEON</h2>
+          <p class="ov-feature-sub">0.9.34 · WINDOWS VST3</p>
           <p class="ov-feature-desc">免费、闭源的谐波注入 EQ 效果器。保留干声，只叠加经过塑形的新谐波——为你的 Trance 增加密度，而不动原信号。</p>
           <ul class="ov-feature-points">
-            <li>侧链 EQ / 饱和 / 谐波提取 / 后置 EQ 同一信号拓扑</li>
-            <li>CLASSIC / HARMONIC / SCHRANZ 三种工作模式</li>
-            <li>Windows x64 · VST3 · WebView2 界面</li>
+            <li data-n="01">侧链 EQ / 饱和 / 谐波提取 / 后置 EQ 同一信号拓扑</li>
+            <li data-n="02">CLASSIC / HARMONIC / SCHRANZ 三种工作模式</li>
+            <li data-n="03">Windows x64 · VST3 · WebView2 界面</li>
           </ul>
           <div class="ov-feature-actions">
             <a href="../overteon/index.html" class="ov-feature-btn primary">查看详情</a>
