@@ -57,29 +57,53 @@
 
 /* ---------- 01 报道 / 电台 ---------- */
 .hm-lead {
-  max-width: 700px;
+  max-width: 70%;
+  margin: 0 auto 44px !important;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 16px !important;
   line-height: 1.95 !important;
   color: var(--hm-dim) !important;
-  margin-bottom: 44px !important;
+}
+.hm-lead::before {
+  content: "PRESS ARCHIVE / 01—05";
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
 }
 
 .hm-press {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  gap: 24px;
   align-items: start;
   /* 整组报道视觉缩小到约 70%，并保持原先的居中构图 */
   max-width: 70%;
   margin: 0 auto;
 }
 
+/* 默认收一点饱和度与亮度，避免和上方 Cover Flow 抢视觉；悬停再完整展开 */
+.hm-press img {
+  filter: saturate(0.72) brightness(0.9);
+  transition: filter 0.7s ease, transform 0.7s ease;
+}
+.hm-press figure { transition: transform 0.6s ease; }
+.hm-press figure:hover { transform: translateY(-3px); }
+.hm-press figure:hover img { filter: none; }
+@media (hover: none) {
+  .hm-press img { filter: none; }
+}
+
 .hm-frame {
   position: relative;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 4px;
   background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 /* 报道图本身是 800×800 方图，容器就按 1:1 收，不留上下空白 */
 .hm-frame--tall { aspect-ratio: 1 / 1; }
@@ -104,11 +128,14 @@
   object-fit: cover;
 }
 
+/* 四张电台图做成接触印相式的细线网格，而不是四块散开的方图 */
 .hm-quad {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 1px;
+  padding: 1px;
   height: 100%;
+  background: rgba(255, 255, 255, 0.14);
 }
 .hm-quad img { aspect-ratio: 1 / 1; }
 
@@ -118,11 +145,20 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.62);
 }
+.hm-press figure:first-child .hm-cap span::before,
+.hm-press figure:nth-child(2) .hm-cap span::before {
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.12em;
+}
+.hm-press figure:first-child .hm-cap span::before { content: "01 / "; }
+.hm-press figure:nth-child(2) .hm-cap span::before { content: "02 / "; }
 .hm-cap em {
   font-style: normal;
   letter-spacing: 0.14em;
@@ -357,5 +393,5 @@
   .hm-sec--contact { grid-template-columns: 1fr; row-gap: 22px; }
   .hm p.hm-contact-line { font-size: clamp(22px, 6vw, 28px) !important; }
   .hm .hm-btn { grid-column: 1; grid-row: 3; justify-self: start; }
-  .hm-lead { margin-bottom: 28px !important; }
+  .hm-lead { max-width: 100%; margin-bottom: 28px !important; }
 }
