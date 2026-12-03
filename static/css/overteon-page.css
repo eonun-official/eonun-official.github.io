@@ -51,7 +51,7 @@ body.page-overteon .ov-doc > * { position: relative; z-index: 1; }
 body.page-overteon .ov-intro h1 {
   position: absolute !important;
   left: 0 !important;
-  top: 50% !important;
+  top: 46% !important;
   transform: translateY(-50%) !important;
   z-index: 3 !important;
   font-family: 'EDIX', 'Microsoft YaHei', sans-serif !important;
@@ -71,7 +71,7 @@ body.page-overteon .ov-intro h1 {
 /* ── 主视觉：网格 + 双轨迹 + 中心环 ── */
 body.page-overteon .ov-stage {
   position: relative;
-  height: 620px;
+  height: 480px;
   overflow: hidden;
   isolation: isolate;
   margin-left: calc(-1 * clamp(20px, 5vw, 88px));
@@ -86,12 +86,12 @@ body.page-overteon .ov-stage-track {
   height: 1px;
 }
 body.page-overteon .ov-stage-track.pink {
-  top: 44%;
+  top: 50%;
   background: #ff4d8d;
   box-shadow: 0 0 14px rgba(255, 77, 141, 0.6);
 }
 body.page-overteon .ov-stage-track.cyan {
-  top: 56%;
+  top: 64%;
   background: #1cd4c8;
   box-shadow: 0 0 14px rgba(28, 212, 200, 0.5);
 }
@@ -129,7 +129,7 @@ body.page-overteon .ov-intro {
 body.page-overteon .ov-intro-label {
   position: absolute;
   left: 0;
-  top: calc(50% - 118px);
+  top: calc(46% - 108px);
   margin: 0;
   color: var(--trance-blue);
   font-size: 0.68rem;
@@ -139,7 +139,7 @@ body.page-overteon .ov-intro-label {
 body.page-overteon .ov-intro-side {
   position: absolute;
   right: 0;
-  top: calc(50% + 92px);
+  top: calc(46% + 92px);
   color: var(--trance-blue);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
@@ -185,7 +185,7 @@ body.page-overteon .ov-btn.ghost {
 }
 body.page-overteon .ov-note { margin: 14px 0 0; color: var(--trance-blue); font-size: 0.72rem; }
 body.page-overteon .ov-hero {
-  margin: 90px 0 0;
+  margin: 52px 0 0;
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   column-gap: clamp(40px, 6vw, 100px);
@@ -374,11 +374,11 @@ body.page-overteon .ov-shot img {
 }
 
 @media (max-width: 1100px) {
-  body.page-overteon .ov-stage { height: 460px; }
+  body.page-overteon .ov-stage { height: 380px; }
   body.page-overteon .ov-stage-ring { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
   body.page-overteon .ov-doc { padding: 0 20px 60px; }
-  body.page-overteon .ov-intro-label { top: calc(50% - 96px); }
-  body.page-overteon .ov-intro-side { top: calc(50% + 78px); }
+  body.page-overteon .ov-intro-label { top: calc(46% - 86px); }
+  body.page-overteon .ov-intro-side { top: calc(46% + 76px); }
   body.page-overteon .ov-hero { grid-template-columns: 1fr; row-gap: 28px; }
   body.page-overteon .ov-block { grid-template-columns: 1fr; gap: 12px; }
   body.page-overteon .ov-block-num,
