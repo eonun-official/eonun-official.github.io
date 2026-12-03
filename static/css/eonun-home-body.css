@@ -9,7 +9,7 @@
   --hm-faint: rgba(255, 255, 255, 0.3);
   max-width: 1200px !important;
   margin: 0 auto;
-  padding: 0 24px 150px;
+  padding: 0 24px 170px;
   color: var(--hm-ink);
   text-align: left !important;
   font-size: 15px;
@@ -47,14 +47,19 @@
   margin-bottom: 12px;
 }
 
-/* 分节间距 */
-.hm-sec + .hm-sec { margin-top: 144px; }
+/* 分节节奏：等距会显得平，按主次给不同留白 */
+.hm-sec + .hm-sec { margin-top: 132px; }
+.hm-sec--press + .hm-sec--statement { margin-top: 108px; }
+.hm-sec--statement + .hm-sec--roles { margin-top: 92px; }
+.hm-sec--roles + .hm-sec--services { margin-top: 168px; }
+.hm-sec--services + .hm-sec--listen { margin-top: 172px; }
+.hm-sec--listen + .hm-sec--contact { margin-top: 188px; }
 
 /* ---------- 01 报道 / 电台 ---------- */
 .hm-lead {
-  max-width: 760px;
+  max-width: 700px;
   font-size: 16px !important;
-  line-height: 2 !important;
+  line-height: 1.95 !important;
   color: var(--hm-dim) !important;
   margin-bottom: 44px !important;
 }
@@ -62,7 +67,7 @@
 .hm-press {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 26px;
+  gap: 32px;
   align-items: start;
 }
 
@@ -99,7 +104,7 @@
 .hm-quad {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 8px;
   height: 100%;
 }
 .hm-quad img { aspect-ratio: 1 / 1; }
@@ -109,9 +114,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.62);
 }
@@ -138,11 +143,11 @@
 
 /* ---------- 02 立场陈述 ---------- */
 .hm-statement {
-  font-size: clamp(26px, 3.2vw, 42px) !important;
-  line-height: 1.5 !important;
+  font-size: clamp(28px, 3.4vw, 46px) !important;
+  line-height: 1.42 !important;
   font-weight: 500 !important;
-  letter-spacing: 0.005em !important;
-  max-width: 1040px;
+  letter-spacing: -0.008em !important;
+  max-width: 1100px;
   color: #ffffff !important;
   text-wrap: pretty;
 }
@@ -169,7 +174,7 @@
 .hm-role p { grid-column: 2; grid-row: 2; }
 .hm-role h3 {
   font-family: inherit !important;
-  font-size: 20px !important;
+  font-size: 21px !important;
   line-height: 1.4 !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em !important;
@@ -183,8 +188,8 @@
   text-align: left !important;
 }
 .hm-role p {
-  font-size: 13.5px !important;
-  line-height: 1.85 !important;
+  font-size: 14px !important;
+  line-height: 1.9 !important;
   color: var(--hm-dim) !important;
   letter-spacing: 0.02em;
 }
@@ -201,7 +206,7 @@
   grid-template-columns: 42px 210px minmax(0, 1fr);
   column-gap: 14px;
   align-items: start;
-  padding: 34px 0;
+  padding: 40px 0;
 }
 .hm-service:first-child { padding-top: 0; }
 .hm-service + .hm-service::before {
@@ -218,7 +223,7 @@
 .hm-service p { grid-column: 3; grid-row: 1; padding-top: 5px; }
 .hm-service h3 {
   font-family: inherit !important;
-  font-size: 23px !important;
+  font-size: 26px !important;
   line-height: 1.4 !important;
   font-weight: 600 !important;
   color: #ffffff !important;
@@ -266,36 +271,48 @@
 }
 
 /* ---------- 06 联系 ---------- */
+/* 收尾做成一条不对称的横带：左边一句话，右边一颗按钮 */
 .hm-sec--contact {
-  text-align: center !important;
-  padding-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 48px;
+  align-items: center;
+  padding-top: 4px;
 }
-.hm-contact-line {
-  font-size: clamp(26px, 3vw, 40px) !important;
-  line-height: 1.45 !important;
+.hm p.hm-contact-line {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: clamp(26px, 3.1vw, 42px) !important;
+  line-height: 1.28 !important;
   font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
   color: #ffffff !important;
-  text-align: center !important;
-  margin: 0 0 14px !important;
+  text-align: left !important;
+  margin: 0 0 12px !important;
 }
-.hm-contact-sub {
-  font-size: 15px !important;
+.hm p.hm-contact-sub {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 14px !important;
   color: var(--hm-dim) !important;
-  text-align: center !important;
-  margin: 0 0 32px !important;
+  text-align: left !important;
+  margin: 0 !important;
 }
-.hm-btn {
-  display: inline-block;
-  padding: 14px 40px;
+.hm .hm-btn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+  padding: 15px 42px;
   border-radius: 40px;
   background: #f2f2f2;
   color: #0a0a0a !important;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.14em;
+  white-space: nowrap;
   transition: background 0.25s ease, transform 0.25s ease;
 }
-.hm-btn:hover { background: #ffffff; transform: translateY(-1px); }
+.hm .hm-btn:hover { background: #ffffff; transform: translateY(-1px); }
 
 /* ---------- 移动端 ---------- */
 @media (max-width: 900px) {
@@ -316,5 +333,8 @@
   .hm-crop { height: 352px; }
   .hm-crop iframe { height: 384px !important; }
   .hm-statement { font-size: clamp(20px, 5.6vw, 26px); }
+  .hm-sec--contact { grid-template-columns: 1fr; row-gap: 22px; }
+  .hm p.hm-contact-line { font-size: clamp(22px, 6vw, 28px) !important; }
+  .hm .hm-btn { grid-column: 1; grid-row: 3; justify-self: start; }
   .hm-lead { margin-bottom: 28px !important; }
 }
