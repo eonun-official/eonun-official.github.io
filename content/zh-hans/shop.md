@@ -1,6 +1,6 @@
 ---
 title: "Eonun"
-description: "Eonun 商店：Overteon 免费谐波注入 EQ 效果器，闭源发布，Windows VST3。"
+description: "Eonun 商店：Overteon 免费谐波注入 EQ 效果器，Windows VST3。"
 body_class: "ma0 avenir bg-near-white development is-section is-section page-shop-overteon"
 extra_css:
   - css/shop-page.css

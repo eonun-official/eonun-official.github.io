@@ -1,6 +1,6 @@
 ---
 title: "Overteon — 谐波注入 EQ | Eonun"
-description: "Overteon 0.9.34：免费、闭源的 Windows VST3 谐波注入 EQ。"
+description: "Overteon 0.9.34：免费的 Windows VST3 谐波注入 EQ。"
 body_class: "ma0 avenir bg-near-white development is-section is-section page-overteon"
 extra_css:
   - css/overteon-page.css
@@ -66,7 +66,7 @@ extra_css:
       <section class="ov-intro">
         <div class="ov-intro-label">EONUN / SOFTWARE — 0.9.34</div>
         <h1>Overteon</h1>
-        <div class="ov-intro-side">FREE / CLOSED SOURCE<br />WINDOWS 64-BIT<br />VST3</div>
+        <div class="ov-intro-side">FREE / SEED SKIN SYSTEM<br />WINDOWS 64-BIT<br />VST3</div>
       </section>
     </div>
     <section class="ov-hero">
