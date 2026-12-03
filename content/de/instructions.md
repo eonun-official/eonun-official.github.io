@@ -827,3 +827,4 @@ event.target.classList.add('active');
     .block-subtitle { font-size: clamp(14px, 3.6vw, 18px); }
   }
 </style>
+<link rel="stylesheet" href="/css/instructions-redesign.css">

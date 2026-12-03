@@ -812,4 +812,5 @@ event.target.classList.add('active');
   }
 </style>
 
+<link rel="stylesheet" href="/css/instructions-redesign.css">
 <script src="../../js/price-localizer.js" data-native="cny"></script>
