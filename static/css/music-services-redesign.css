@@ -58,8 +58,8 @@ body.page-music header.about-header #about-frost { display: none !important; }
 body.page-music header.about-header .tc-l {
   display: block !important;
   position: absolute !important;
-  top: 172px !important;
-  left: calc(50% + 310px) !important;
+  top: 256px !important;
+  left: calc(50% + 224px) !important;
   right: auto !important;
   width: min(46vw, 560px) !important;
   height: 0 !important;
@@ -108,7 +108,7 @@ body.page-music .shop-hero {
   padding: 0 0 72px !important;
   margin: 0 0 64px !important;
   text-align: left !important;
-  border-bottom: 1px solid var(--svc-line) !important;
+  border-bottom: 1px solid transparent !important;
 }
 body.page-music .shop-hero::before {
   content: "MUSIC SERVICES / PRODUCTION & MASTERING";
@@ -169,7 +169,7 @@ body.page-music .product-card.featured-card {
   padding: 48px 0 !important;
   background: none !important;
   border: 0 !important;
-  border-top: 1px solid var(--svc-line) !important;
+  border-top: 1px solid transparent !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   overflow: visible !important;
