@@ -1,8 +1,8 @@
-/* Overteon 详情页 — 独立浅色版面
-   与站点深色主题完全隔离；无圆角 / 渐变 / 阴影 / 玻璃质感。 */
+/* Overteon 详情页 — 沿用站点深色配色，独立全宽版面
+   背景 --dark-bg / 文字 --light-text / 强调 --trance-purple、--trance-blue。 */
 body.page-overteon {
-  background-color: #f4f3ef !important;
-  color: #111111 !important;
+  background-color: var(--dark-bg) !important;
+  color: var(--light-text) !important;
   font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
   font-size: 16px !important;
   line-height: 1.5 !important;
@@ -17,7 +17,7 @@ body.page-overteon .ov-foot {
   margin-right: 0;
   box-sizing: border-box;
 }
-/* 覆盖 main.min.css 对 article 的 !important 默认内容宽度与居中对齐 */
+/* 覆盖 main.min.css 对 article 的 !important 默认宽度与居中对齐 */
 body.page-overteon article.ov-doc {
   width: 100% !important;
   max-width: none !important;
@@ -31,8 +31,8 @@ body.page-overteon .ov-intro h1 {
   background: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
-  color: #111111 !important;
-  -webkit-text-fill-color: #111111 !important;
+  color: var(--light-text) !important;
+  -webkit-text-fill-color: var(--light-text) !important;
   font-weight: 500 !important;
   text-align: left !important;
   font-size: clamp(4rem, 11vw, 8.5rem) !important;
@@ -45,12 +45,13 @@ body.page-overteon .ov-nav {
   align-items: center;
   gap: 24px;
   padding: 24px clamp(20px, 5vw, 88px);
-  border-bottom: 1px solid #111111;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 body.page-overteon .ov-nav-brand {
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.28em;
+  color: var(--light-text);
 }
 body.page-overteon .ov-nav-links {
   display: flex;
@@ -58,7 +59,7 @@ body.page-overteon .ov-nav-links {
   flex-wrap: wrap;
 }
 body.page-overteon .ov-nav-links a {
-  color: #444444;
+  color: var(--trance-blue);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -73,26 +74,17 @@ body.page-overteon .ov-intro {
 body.page-overteon .ov-intro-label {
   grid-column: 1 / -1;
   margin-bottom: 28px;
-  color: #6b6b6b;
+  color: var(--trance-blue);
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
-body.page-overteon .ov-intro h1 {
-  grid-column: 1 / 9;
-  margin: 0;
-  color: #111111;
-  font-size: clamp(4rem, 11vw, 8.5rem);
-  font-weight: 500;
-  line-height: 0.82;
-  letter-spacing: -0.075em;
-}
 body.page-overteon .ov-intro-side {
   grid-column: 10 / -1;
   align-self: end;
-  border-top: 1px solid #111111;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
   padding-top: 16px;
-  color: #444444;
+  color: var(--trance-blue);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -101,9 +93,10 @@ body.page-overteon .ov-intro-side {
 body.page-overteon .ov-intro-desc {
   grid-column: 1 / 8;
   margin: 42px 0 0;
-  color: #333333;
+  color: var(--light-text);
   font-size: 1.05rem;
   line-height: 1.7;
+  opacity: 0.85;
 }
 body.page-overteon .ov-actions {
   grid-column: 1 / -1;
@@ -124,62 +117,90 @@ body.page-overteon .ov-btn {
   text-align: center;
   cursor: pointer;
 }
-body.page-overteon .ov-btn.primary { background: #111111; border: 1px solid #111111; color: #ffffff; }
-body.page-overteon .ov-btn.ghost { background: transparent; border: 1px solid #111111; color: #111111; }
-body.page-overteon .ov-note { margin: 14px 0 0; color: #8a8a8a; font-size: 0.72rem; }
+body.page-overteon .ov-btn.primary {
+  background: var(--trance-purple);
+  border: 1px solid var(--trance-purple);
+  color: var(--dark-bg);
+}
+body.page-overteon .ov-btn.ghost {
+  background: transparent;
+  border: 1px solid var(--trance-blue);
+  color: var(--light-text);
+}
+body.page-overteon .ov-note { margin: 14px 0 0; color: var(--trance-blue); font-size: 0.72rem; }
 body.page-overteon .ov-hero { margin: 64px 0 0; }
 body.page-overteon .ov-hero img {
   display: block;
   width: 100%;
   height: auto;
-  background: #e6e5e0;
-  border: 1px solid #d6d4ce;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 body.page-overteon .ov-hero figcaption {
   margin-top: 10px;
-  color: #8a8a8a;
+  color: var(--trance-blue);
   font-size: 0.7rem;
 }
 body.page-overteon .ov-block {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 30px;
-  border-top: 1px solid #111111;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
   padding: 28px 0 0;
   margin-top: 64px;
 }
 body.page-overteon .ov-block-num {
   grid-column: 1 / 3;
   padding-top: 6px;
-  color: #6b6b6b;
+  color: var(--trance-blue);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
 }
 body.page-overteon .ov-block-body { grid-column: 3 / -1; min-width: 0; padding-bottom: 48px; }
 body.page-overteon .ov-block h2 {
   margin: 0 0 20px;
-  color: #111111;
+  color: var(--light-text);
   font-size: 1.45rem;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
-body.page-overteon .ov-block p { margin: 0 0 14px; color: #333333; font-size: 0.95rem; line-height: 1.75; }
+body.page-overteon .ov-block p {
+  margin: 0 0 14px;
+  color: var(--light-text);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  opacity: 0.85;
+}
 body.page-overteon .ov-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   column-gap: 30px;
   margin-top: 24px;
 }
-body.page-overteon .ov-tile { border-top: 1px solid #d6d4ce; padding: 16px 0 26px; }
-body.page-overteon .ov-tile h3 { margin: 0 0 10px; color: #111111; font-size: 0.95rem; font-weight: 600; }
+body.page-overteon .ov-tile {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 16px 0 26px;
+}
+body.page-overteon .ov-tile h3 {
+  margin: 0 0 10px;
+  color: var(--light-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
 body.page-overteon .ov-tile h3 span {
   display: block;
   margin-bottom: 12px;
-  color: #8a8a8a;
+  color: var(--trance-blue);
   font-size: 0.66rem;
   letter-spacing: 0.14em;
 }
-body.page-overteon .ov-tile p { margin: 0; color: #555555; font-size: 0.82rem; line-height: 1.6; }
+body.page-overteon .ov-tile p {
+  margin: 0;
+  color: var(--light-text);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  opacity: 0.75;
+}
 body.page-overteon .ov-shots {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -192,26 +213,26 @@ body.page-overteon .ov-shot img {
   display: block;
   width: 100%;
   height: auto;
-  background: #e6e5e0;
-  border: 1px solid #d6d4ce;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 body.page-overteon .ov-shot figcaption {
   margin-top: 10px;
-  color: #6b6b6b;
+  color: var(--trance-blue);
   font-size: 0.72rem;
   line-height: 1.5;
 }
 body.page-overteon .ov-shot figcaption strong {
   display: block;
   margin-bottom: 3px;
-  color: #111111;
+  color: var(--light-text);
   font-size: 0.82rem;
   font-weight: 600;
 }
 body.page-overteon .ov-spec { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 0.88rem; }
 body.page-overteon .ov-spec th,
 body.page-overteon .ov-spec td {
-  border-bottom: 1px solid #d6d4ce;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   padding: 12px 0;
   text-align: left;
   vertical-align: top;
@@ -219,19 +240,19 @@ body.page-overteon .ov-spec td {
 }
 body.page-overteon .ov-spec th {
   width: 24%;
-  color: #6b6b6b;
+  color: var(--trance-blue);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-body.page-overteon .ov-spec td { color: #333333; }
+body.page-overteon .ov-spec td { color: var(--light-text); opacity: 0.85; }
 body.page-overteon .ov-foot {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   padding: 24px clamp(20px, 5vw, 88px) 44px;
-  border-top: 1px solid #111111;
-  color: #6b6b6b;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--trance-blue);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
