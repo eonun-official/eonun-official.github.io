@@ -48,6 +48,10 @@ body.page-overteon .ov-stage {
   align-items: center;
   overflow: hidden;
   isolation: isolate;
+  margin-left: calc(-1 * clamp(20px, 5vw, 88px));
+  margin-right: calc(-1 * clamp(20px, 5vw, 88px));
+  padding-left: clamp(20px, 5vw, 88px);
+  padding-right: clamp(20px, 5vw, 88px);
 }
 body.page-overteon .ov-stage::before {
   content: '';
@@ -163,21 +167,49 @@ body.page-overteon .ov-btn.ghost {
   color: var(--light-text);
 }
 body.page-overteon .ov-note { margin: 14px 0 0; color: var(--trance-blue); font-size: 0.72rem; }
-body.page-overteon .ov-hero { margin: 64px 0 0; }
+body.page-overteon .ov-hero {
+  margin: 90px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  column-gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+}
+body.page-overteon .ov-hero-copy { min-width: 0; }
+body.page-overteon .ov-hero-kicker {
+  margin: 0 0 22px;
+  color: #ff4d8d;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+body.page-overteon .ov-hero-title {
+  margin: 0 0 22px;
+  color: var(--light-text);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+body.page-overteon .ov-hero-description {
+  margin: 0;
+  color: var(--light-text);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+body.page-overteon .ov-hero-media { min-width: 0; margin: 0; }
 body.page-overteon .ov-hero img {
   display: block;
   width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
   height: auto;
-  background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
 }
 body.page-overteon .ov-hero figcaption {
-  margin-top: 10px;
+  margin-top: 12px;
   color: var(--trance-blue);
   font-size: 0.7rem;
-  text-align: center;
 }
 body.page-overteon .ov-block {
   display: grid;
@@ -302,6 +334,7 @@ body.page-overteon .ov-foot {
   body.page-overteon .ov-actions { grid-column: 1 / -1; }
   body.page-overteon .ov-intro-side { margin-top: 24px; }
   body.page-overteon .ov-intro-desc { margin-top: 28px; }
+  body.page-overteon .ov-hero { grid-template-columns: 1fr; row-gap: 28px; }
   body.page-overteon .ov-block { grid-template-columns: 1fr; gap: 12px; }
   body.page-overteon .ov-block-num,
   body.page-overteon .ov-block-body { grid-column: 1 / -1; }

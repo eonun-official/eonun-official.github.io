@@ -67,13 +67,19 @@ extra_css:
         <div class="ov-intro-label">EONUN / SOFTWARE — 0.9.34</div>
         <h1>Overteon</h1>
         <div class="ov-intro-side">FREE / CLOSED SOURCE<br />WINDOWS 64-BIT<br />VST3</div>
-        <p class="ov-intro-desc">干声不动，只叠加新生成的谐波。<br />侧链 EQ、饱和与谐波提取，在同一条信号链上。</p>
       </section>
     </div>
-    <figure class="ov-hero">
-      <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
-      <figcaption>Overteon 0.9.34 — 侧链 EQ / 后置 EQ / HARM 环</figcaption>
-    </figure>
+    <section class="ov-hero">
+      <div class="ov-hero-copy">
+        <p class="ov-hero-kicker">HARMONIC INJECTION EQ</p>
+        <h2 class="ov-hero-title">干声不动，<br />只叠加新生成的谐波。</h2>
+        <p class="ov-hero-description">侧链 EQ 决定饱和器听到的频率，系统提取新产生的谐波，再用反向 EQ 抵消线性分量。最后，纯谐波层与延迟对齐的干声相加——密度可以增加，原信号始终干净保留。</p>
+      </div>
+      <figure class="ov-hero-media">
+        <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
+        <figcaption>Overteon 0.9.34 — 侧链 EQ / 后置 EQ / HARM 环</figcaption>
+      </figure>
+    </section>
     <section class="ov-block">
       <div class="ov-block-num">01 / 工作方式</div>
       <div class="ov-block-body">
