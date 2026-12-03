@@ -220,6 +220,38 @@ body.page-overteon .ov-hero-description {
   line-height: 1.8;
   opacity: 0.85;
 }
+body.page-overteon .ov-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+body.page-overteon .ov-cta {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0;
+  color: var(--light-text);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+body.page-overteon .ov-cta:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+body.page-overteon .ov-cta.primary {
+  border-color: #ff4d8d;
+  color: #ff4d8d;
+}
+body.page-overteon .ov-cta.primary:hover {
+  background: rgba(255, 77, 141, 0.12);
+  border-color: #ff4d8d;
+}
 body.page-overteon .ov-hero-media { min-width: 0; margin: 0; }
 body.page-overteon .ov-hero img {
   display: block;

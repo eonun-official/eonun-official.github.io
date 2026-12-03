@@ -74,6 +74,10 @@ extra_css:
         <p class="ov-hero-kicker">HARMONIC INJECTION EQ</p>
         <h2 class="ov-hero-title">不破坏动态，<br />只叠加新生成的谐波。<br />但是同时也是<span class="ov-hero-red">暴力失真</span>的<span class="ov-hero-green">多面手</span>。</h2>
         <p class="ov-hero-description">侧链 EQ 决定饱和器听到的频率，系统提取新产生的谐波，再用反向 EQ 抵消线性分量。最后，纯谐波层与延迟对齐的干声相加——密度可以增加，原信号始终干净保留。</p>
+        <div class="ov-hero-actions">
+          <a class="ov-cta primary" href="#" data-overteon-download="overteon-0.9.34-win-x64">免费获取</a>
+          <a class="ov-cta" href="#" data-afdian-link>爱发电支持</a>
+        </div>
       </div>
       <figure class="ov-hero-media">
         <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
