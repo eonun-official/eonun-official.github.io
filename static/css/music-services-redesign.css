@@ -11,16 +11,17 @@ body.page-music {
   --svc-line: rgba(255, 255, 255, 0.14);
 }
 
-/* ---------- 无传统英雄区 + 全页 logo 水印 ---------- */
+/* ---------- 原英雄位：零体积 logo 背景层，随页面滚动 ---------- */
 body.page-music {
   position: relative;
   isolation: isolate;
 }
 body.page-music::before {
   content: "";
-  position: fixed;
+  position: absolute;
   left: 50%;
-  bottom: -2vh;
+  /* 放在原先英雄页的位置：不占布局高度，滚动时跟着页面一起上去 */
+  top: 120px;
   width: min(130vw, 1600px);
   height: min(32vw, 388px);
   transform: translateX(-50%);
@@ -28,7 +29,7 @@ body.page-music::before {
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: contain;
-  opacity: 0.055;
+  opacity: 0.08;
   z-index: 0;
   pointer-events: none;
 }
