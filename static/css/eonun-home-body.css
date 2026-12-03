@@ -51,7 +51,7 @@
 .hm-sec + .hm-sec { margin-top: 132px; }
 .hm-sec--press + .hm-sec--statement { margin-top: 108px; }
 .hm-sec--statement + .hm-sec--roles { margin-top: 92px; }
-.hm-sec--roles + .hm-sec--services { margin-top: 168px; }
+.hm-sec--roles + .hm-sec--services { margin-top: 80px; }
 .hm-sec--services + .hm-sec--listen { margin-top: 172px; }
 .hm-sec--listen + .hm-sec--contact { margin-top: 188px; }
 
@@ -225,7 +225,6 @@
   align-items: start;
   padding: 40px 0;
 }
-.hm-service:first-child { padding-top: 0; }
 .hm-service + .hm-service::before {
   content: "";
   position: absolute;
@@ -246,7 +245,7 @@
   color: #ffffff !important;
   background: none !important;
   -webkit-text-fill-color: currentColor !important;
-  margin: 0 0 10px 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
   height: auto !important;
   max-width: none !important;
@@ -257,7 +256,7 @@
   line-height: 1.95 !important;
   color: var(--hm-dim) !important;
   max-width: 58ch;
-  padding-top: 2px;
+  padding-top: 0 !important;
 }
 
 /* ---------- 05 收听 ---------- */
