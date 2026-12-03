@@ -220,7 +220,8 @@
 .hm-service {
   position: relative;
   display: grid;
-  grid-template-columns: 42px 210px minmax(0, 1fr);
+  /* 说明列精确落在身份区第二栏标题的起点：25% + 20px + 42px + 12px */
+  grid-template-columns: 42px calc(25% + 4px) minmax(0, 1fr);
   column-gap: 14px;
   align-items: start;
   padding: 40px 0;
