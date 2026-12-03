@@ -184,23 +184,7 @@ fetch('/data/trance_mixing_slogans_en.txt')
         <div class="hero-subtitle">
           <p>Professional Music Production Services</p>
           <p>Mastering · Music Production · Commercial Work</p>
-          <p id="index-slogan" style="
-            margin: 140px 0 0 20px;
-            padding: 0;
-            color: #fff;
-            font-size: 24px !important;
-            text-align: center;
-            animation: slideInFromRight 1.4s ease-out forwards;
-            position: relative !important;
-            transition: all 0.1s ease !important;
-            font-family: 'IndexSloganFont' !important;
-            font-weight: bold !important;
-            font-style: normal !important;
-            opacity: 0;
-            transform: translateX(40%);
-            filter: blur(12px);
-          ">Part of a young life, devoted to the art of Trance</p>
-
+          <p id="index-slogan" style=" margin: 140px 0 0 20px; padding: 0; color: #fff; font-size: 24px !important; text-align: center; animation: slideInFromRight 1.4s ease-out forwards; position: relative !important; transition: all 0.1s ease !important; font-family: 'IndexSloganFont' !important; font-weight: bold !important; font-style: normal !important; opacity: 0; transform: translateX(40%); filter: blur(12px); ">Part of a young life, devoted to the art of Trance</p>
         </div>
       </div>
     </div>

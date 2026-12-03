@@ -61,7 +61,22 @@ extra_css:
       <div id="about-frost" class="about-frost-overlay" aria-hidden="true" style="opacity:0; position:absolute; inset:0;"></div>
       <div class="tc-l pv6 ph3 ph4-ns">
         <div class="mb0 lh-title" style="max-width: 800px; margin: 0 auto; position: relative; background: transparent !important;">
-
+          <p id="index-slogan" style="
+            margin: 140px 0 0 20px;
+            padding: 0;
+            color: #fff;
+            font-size: 24px !important;
+            text-align: center;
+            animation: slideInFromRight 1.4s ease-out forwards;
+            position: relative !important;
+            transition: all 0.1s ease !important;
+            font-family: 'IndexSloganFont' !important;
+            font-weight: bold !important;
+            font-style: normal !important;
+            opacity: 0;
+            transform: translateX(40%);
+            filter: blur(12px);
+          ">Part of a young life, devoted to the art of Trance</p>
         </div>
       </div>
     </div>
@@ -187,23 +202,6 @@ fetch('/data/trance_mixing_slogans_en.txt')
         <div class="hero-subtitle">
           <p>Store</p>
           <p>Tools · Plugins · Sample Packs</p>
-          <p id="index-slogan" style="
-            margin: 140px 0 0 20px;
-            padding: 0;
-            color: #fff;
-            font-size: 24px !important;
-            text-align: center;
-            animation: slideInFromRight 1.4s ease-out forwards;
-            position: relative !important;
-            transition: all 0.1s ease !important;
-            font-family: 'IndexSloganFont' !important;
-            font-weight: bold !important;
-            font-style: normal !important;
-            opacity: 0;
-            transform: translateX(40%);
-            filter: blur(12px);
-          ">Part of a young life, devoted to the art of Trance</p>
-
         </div>
       </div>
     </div>

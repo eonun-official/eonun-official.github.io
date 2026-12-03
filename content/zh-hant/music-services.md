@@ -184,23 +184,7 @@ fetch('/data/trance_mixing_slogans_hant.txt')
         <div class="hero-subtitle">
           <p>專業音樂製作服務</p>
           <p>母帶處理 · 音樂工程 · 商業合作</p>
-          <p id="index-slogan" style="
-            margin: 140px 0 0 20px;
-            padding: 0;
-            color: #fff;
-            font-size: 24px !important;
-            text-align: center;
-            animation: slideInFromRight 1.4s ease-out forwards;
-            position: relative !important;
-            transition: all 0.1s ease !important;
-            font-family: 'IndexSloganFont' !important;
-            font-weight: bold !important;
-            font-style: normal !important;
-            opacity: 0;
-            transform: translateX(40%);
-            filter: blur(12px);
-          ">一個年輕人奉獻給了Trance藝術的部分人生</p>
-
+          <p id="index-slogan" style=" margin: 140px 0 0 20px; padding: 0; color: #fff; font-size: 24px !important; text-align: center; animation: slideInFromRight 1.4s ease-out forwards; position: relative !important; transition: all 0.1s ease !important; font-family: 'IndexSloganFont' !important; font-weight: bold !important; font-style: normal !important; opacity: 0; transform: translateX(40%); filter: blur(12px); ">一個年輕人奉獻給了Trance藝術的部分人生</p>
         </div>
       </div>
     </div>
