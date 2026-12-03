@@ -12,17 +12,39 @@ body.page-overteon a { color: inherit; text-decoration: none; }
 body.page-overteon .ov-doc,
 body.page-overteon .ov-nav,
 body.page-overteon .ov-foot {
-  max-width: 1120px;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
   box-sizing: border-box;
+}
+/* 覆盖 main.min.css 对 article 的 !important 默认内容宽度与居中对齐 */
+body.page-overteon article.ov-doc {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 clamp(20px, 5vw, 88px) 90px !important;
+  text-align: left !important;
+}
+/* 覆盖 main.min.css 对 h1 的 EDIX 渐变字强制规则 */
+body.page-overteon .ov-intro h1 {
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  font-size: clamp(4rem, 11vw, 8.5rem) !important;
+  line-height: 0.82 !important;
+  margin: 0 !important;
 }
 body.page-overteon .ov-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 24px 36px;
+  padding: 24px clamp(20px, 5vw, 88px);
   border-bottom: 1px solid #111111;
 }
 body.page-overteon .ov-nav-brand {
@@ -41,7 +63,7 @@ body.page-overteon .ov-nav-links a {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-body.page-overteon .ov-doc { padding: 0 36px 90px; }
+body.page-overteon .ov-doc { padding: 0 clamp(20px, 5vw, 88px) 90px; }
 body.page-overteon .ov-intro {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -207,7 +229,7 @@ body.page-overteon .ov-foot {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  padding: 24px 36px 44px;
+  padding: 24px clamp(20px, 5vw, 88px) 44px;
   border-top: 1px solid #111111;
   color: #6b6b6b;
   font-size: 0.7rem;
