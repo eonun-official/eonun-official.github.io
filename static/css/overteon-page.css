@@ -19,7 +19,8 @@ body.page-overteon .ov-foot {
 /* 覆盖 main.min.css 对 article 的 !important 默认宽度与居中对齐 */
 body.page-overteon article.ov-doc {
   position: relative;
-  width: 100% !important;
+  zoom: 0.8;
+  width: 125% !important;
   max-width: none !important;
   margin: 0 !important;
   padding: 0 clamp(20px, 5vw, 88px) 90px !important;
@@ -366,7 +367,7 @@ body.page-overteon .ov-shot img {
   box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85) !important;
   margin: 0 !important;
   display: block !important;
-  max-width: 88% !important;
+  max-width: 96% !important;
   width: auto !important;
   margin-left: auto !important;
   margin-right: auto !important;

@@ -77,7 +77,6 @@ extra_css:
       </div>
       <figure class="ov-hero-media">
         <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
-        <figcaption>Overteon 0.9.34 — 侧链 EQ / 后置 EQ / HARM 环</figcaption>
       </figure>
     </section>
     <section class="ov-block">
