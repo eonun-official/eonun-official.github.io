@@ -204,24 +204,10 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     <div class="shop-container">
       <!-- Overteon -->
       <section class="ov-feature">
-        <div class="ov-feature-index"><span>EONUN / SOFTWARE</span><strong>FREEWARE</strong></div>
-        <a class="ov-feature-media" href="../overteon/index.html"><img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" /></a>
-        <div class="ov-feature-body">
-          <p class="ov-feature-kicker">HARMONIC INJECTION EQ</p>
-          <h2 class="ov-feature-title">Overteon</h2>
-          <p class="ov-feature-sub">0.9.34 · WINDOWS VST3</p>
-          <p class="ov-feature-desc">乾聲不動，只疊加新生成的諧波。側鏈 EQ、飽和與諧波提取在同一條信號鏈上。</p>
-          <ul class="ov-feature-points">
-            <li data-n="01">Windows 64-bit · VST3</li>
-            <li data-n="02">CLASSIC / HARMONIC / SCHRANZ</li>
-            <li data-n="03">免費 · 閉源</li>
-          </ul>
-          <div class="ov-feature-actions">
-            <a href="../overteon/index.html" class="ov-feature-btn primary">查看詳情</a>
-            <button type="button" class="ov-feature-btn ghost" data-overteon-download="overteon-0.9.34-win-x64">免費下載</button>
-          </div>
-          <p class="ov-feature-note">下載即將開放。</p>
-        </div>
+        <span class="ov-feature-track pink"></span>
+        <span class="ov-feature-track cyan"></span>
+        <span class="ov-feature-ring"></span>
+        <a class="ov-feature-name" href="../overteon/index.html" title="Overteon">Overteon</a>
       </section>
       <!-- 產品網格 (暫時隱藏) -->
       <div class="shop-grid" style="display: none;">
