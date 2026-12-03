@@ -7,7 +7,7 @@
   --hm-ink: #ffffff;
   --hm-dim: rgba(255, 255, 255, 0.58);
   --hm-faint: rgba(255, 255, 255, 0.3);
-  max-width: 1200px;
+  max-width: 1200px !important;
   margin: 0 auto;
   padding: 0 24px 150px;
   color: var(--hm-ink);
@@ -155,9 +155,18 @@
 /* ---------- 03 身份 ---------- */
 .hm-roles {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
 }
+.hm-role {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  column-gap: 12px;
+  align-content: start;
+}
+.hm-role .hm-num { grid-column: 1; grid-row: 1; margin: 0; padding-top: 5px; }
+.hm-role h3 { grid-column: 2; grid-row: 1; }
+.hm-role p { grid-column: 2; grid-row: 2; }
 .hm-role h3 {
   font-family: inherit !important;
   font-size: 20px !important;
@@ -184,14 +193,29 @@
 .hm-services {
   display: flex;
   flex-direction: column;
-  gap: 46px;
+  gap: 0;
 }
 .hm-service {
+  position: relative;
   display: grid;
-  grid-template-columns: 52px 260px 1fr;
-  gap: 26px;
+  grid-template-columns: 42px 210px minmax(0, 1fr);
+  column-gap: 14px;
   align-items: start;
+  padding: 34px 0;
 }
+.hm-service:first-child { padding-top: 0; }
+.hm-service + .hm-service::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 56px;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.hm-service .hm-num { grid-column: 1; grid-row: 1 / span 2; margin: 0; padding-top: 7px; }
+.hm-service h3 { grid-column: 2; grid-row: 1; }
+.hm-service p { grid-column: 3; grid-row: 1; padding-top: 5px; }
 .hm-service h3 {
   font-family: inherit !important;
   font-size: 23px !important;
@@ -279,10 +303,14 @@
   .hm-sec + .hm-sec { margin-top: 68px; }
   .hm-press { grid-template-columns: 1fr; gap: 18px; }
   .hm-frame--tall { aspect-ratio: 1 / 1; }
-  .hm-roles { grid-template-columns: 1fr 1fr; gap: 22px; }
-  .hm-services { gap: 32px; }
-  .hm-service { grid-template-columns: 1fr; gap: 8px; }
-  .hm-service p { max-width: none; }
+  .hm-roles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .hm-role { grid-template-columns: 34px 1fr; column-gap: 10px; }
+  .hm-services { gap: 0; }
+  .hm-service { grid-template-columns: 34px 1fr; column-gap: 10px; row-gap: 6px; padding: 26px 0; }
+  .hm-service h3 { grid-column: 2; grid-row: 1; }
+  .hm-service p { grid-column: 2; grid-row: 2; padding-top: 0; max-width: none; }
+  .hm-service .hm-num { padding-top: 2px; }
+  .hm-service + .hm-service::before { left: 0; }
   .hm-listen { grid-template-columns: 1fr; gap: 18px; }
   .hm-player--spotify iframe { height: 352px; }
   .hm-crop { height: 352px; }
