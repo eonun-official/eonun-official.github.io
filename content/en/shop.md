@@ -1,9 +1,10 @@
 ---
 title: "Eonun"
-description: "Professional Trance sample packs and high-quality audio material"
+description: "Eonun store: Overteon, a free closed-source harmonic-injection EQ effect for Windows VST3."
 body_class: "ma0 avenir bg-near-white development is-section is-section"
 extra_css:
   - css/shop-page.css
+  - css/overteon-card.css
 ---
 <header class="about-header" style="position:relative; overflow:hidden; background-image: url('/images/background.webp'); background-size: cover; background-position: center center; background-repeat:no-repeat; min-height:520px;">
     <div class="pb3-m pb6-l bg-black" style="background:none; padding-top:140px; ">
@@ -198,37 +199,31 @@ fetch('/data/trance_mixing_slogans_en.txt')
     <div class="shop-hero">
       <div class="hero-content">
         <h1 class="hero-title">Shop</h1>
-        <div class="hero-subtitle">
-          <p>Professional Trance Sample Packs</p>
-          <p>High-quality audio material · Download and use right away</p>
-        </div>
       </div>
     </div>
     <div class="shop-container">
-      <!-- Overteon free listing (0.9.34) -->
-      <div class="shop-grid overteon-featured">
-        <div class="product-card overteon-card">
-          <a href="../overteon/index.html" class="product-image" style="display:block; background-image: url('/images/overteon/overteon-hero.jpg') !important;" title="View Overteon details"></a>
-          <div class="product-content">
-            <div class="product-content-top">
-              <h3>Overteon 0.9.34</h3>
-              <div class="product-description">Free harmonic-injection EQ effect · sidechain EQ / saturation / harmonic extraction / post EQ</div>
-            </div>
-            <div class="product-content-bottom">
-              <div class="price-container"><div class="price-tag">FREE</div></div>
-              <div class="buy-buttons-container">
-                <a href="../overteon/index.html" class="buy-button left">Details</a>
-                <button type="button" class="buy-button right" data-overteon-download="overteon-0.9.34-win-x64" title="Download hook reserved until the release package is live">Free download</button>
-              </div>
-            </div>
+      <!-- Overteon standalone feature -->
+      <section class="ov-feature">
+        <a class="ov-feature-media" href="../overteon/index.html" title="View Overteon details">
+          <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" />
+          <span class="ov-feature-tag">FREE · VST3</span>
+        </a>
+        <div class="ov-feature-body">
+          <p class="ov-feature-kicker">EONUN PLUG-IN · 0.9.34</p>
+          <h2 class="ov-feature-title">OVERTEON</h2>
+          <p class="ov-feature-desc">A free, closed-source harmonic-injection EQ. It leaves the dry signal untouched and adds only newly shaped harmonics — density for your Trance without moving the original.</p>
+          <ul class="ov-feature-points">
+            <li>Sidechain EQ / saturation / harmonic extraction / post EQ in one signal path</li>
+            <li>CLASSIC / HARMONIC / SCHRANZ working modes</li>
+            <li>Windows x64 · VST3 · WebView2 interface</li>
+          </ul>
+          <div class="ov-feature-actions">
+            <a href="../overteon/index.html" class="ov-feature-btn primary">Details</a>
+            <button type="button" class="ov-feature-btn ghost" data-overteon-download="overteon-0.9.34-win-x64" title="Download hook reserved until the release package is live">Free download</button>
           </div>
+          <p class="ov-feature-note">Download hook reserved; the link opens when the release package goes live.</p>
         </div>
-      </div>
-      <!-- 敬请期待提示 -->
-      <div style="text-align: center; padding: 2rem 2rem 4rem; margin-bottom: 2rem;">
-        <div style="font-size: 1.6rem; font-weight: 600; color: #ffffff; margin-bottom: 1rem;">More coming soon</div>
-        <p style="font-size: 1.1rem; color: #ffffff; max-width: 600px; margin: 0 auto;">More professional Trance sample packs are in preparation. Stay tuned for updates!</p>
-      </div>
+      </section>
       <!-- 产品网格 (暂时隐藏) -->
       <div class="shop-grid" style="display: none;">
         <!-- Trance Essentials Vol.1 -->

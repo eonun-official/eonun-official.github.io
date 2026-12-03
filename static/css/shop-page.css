@@ -434,17 +434,3 @@ a[style*="color: #f2f2f2"] {
   color: #ffffff !important;
   text-shadow: 0 0 8px rgba(255, 255, 255, 0.6) !important;
 }
-
-/* ===== Overteon 免费商品卡（四语共用） ===== */
-.shop-grid.overteon-featured {
-  grid-template-columns: minmax(260px, 340px);
-  justify-content: center;
-  margin: 40px auto 10px;
-}
-.overteon-card .product-image {
-  display: block;
-  background-position: center center !important;
-}
-.overteon-card .buy-button.right {
-  background: #909090;
-}

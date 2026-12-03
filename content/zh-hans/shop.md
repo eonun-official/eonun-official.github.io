@@ -1,9 +1,10 @@
 ---
 title: "Eonun"
-description: "专业Trance音乐采样包，高质量音频素材"
+description: "Eonun 商店：Overteon 免费谐波注入 EQ 效果器，闭源发布，Windows VST3。"
 body_class: "ma0 avenir bg-near-white development is-section is-section"
 extra_css:
   - css/shop-page.css
+  - css/overteon-card.css
 ---
 <header class="about-header" style="position:relative; overflow:hidden; background-image: url('/images/background.webp'); background-size: cover; background-position: center center; background-repeat:no-repeat; min-height:520px;">
     <div class="pb3-m pb6-l bg-black" style="background:none; padding-top:140px; ">
@@ -198,37 +199,31 @@ fetch('/data/trance_mixing_slogans.txt')
     <div class="shop-hero">
       <div class="hero-content">
         <h1 class="hero-title">Shop</h1>
-        <div class="hero-subtitle">
-          <p>专业Trance音乐采样包</p>
-          <p>高质量音频素材 · 立即下载使用</p>
-        </div>
       </div>
     </div>
     <div class="shop-container">
-      <!-- Overteon 免费上架（0.9.34） -->
-      <div class="shop-grid overteon-featured">
-        <div class="product-card overteon-card">
-          <a href="../overteon/index.html" class="product-image" style="display:block; background-image: url('/images/overteon/overteon-hero.jpg') !important;" title="查看 Overteon 详情"></a>
-          <div class="product-content">
-            <div class="product-content-top">
-              <h3>Overteon 0.9.34</h3>
-              <div class="product-description">免费谐波注入 EQ 效果器 · 侧链 EQ / 饱和 / 谐波提取 / 后置 EQ</div>
-            </div>
-            <div class="product-content-bottom">
-              <div class="price-container"><div class="price-tag">免费</div></div>
-              <div class="buy-buttons-container">
-                <a href="../overteon/index.html" class="buy-button left">查看详情</a>
-                <button type="button" class="buy-button right" data-overteon-download="overteon-0.9.34-win-x64" title="下载接口预留，正式包发布后开放">免费下载</button>
-              </div>
-            </div>
+      <!-- Overteon standalone feature -->
+      <section class="ov-feature">
+        <a class="ov-feature-media" href="../overteon/index.html" title="View Overteon details">
+          <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" />
+          <span class="ov-feature-tag">FREE · VST3</span>
+        </a>
+        <div class="ov-feature-body">
+          <p class="ov-feature-kicker">EONUN PLUG-IN · 0.9.34</p>
+          <h2 class="ov-feature-title">OVERTEON</h2>
+          <p class="ov-feature-desc">免费、闭源的谐波注入 EQ 效果器。保留干声，只叠加经过塑形的新谐波——为你的 Trance 增加密度，而不动原信号。</p>
+          <ul class="ov-feature-points">
+            <li>侧链 EQ / 饱和 / 谐波提取 / 后置 EQ 同一信号拓扑</li>
+            <li>CLASSIC / HARMONIC / SCHRANZ 三种工作模式</li>
+            <li>Windows x64 · VST3 · WebView2 界面</li>
+          </ul>
+          <div class="ov-feature-actions">
+            <a href="../overteon/index.html" class="ov-feature-btn primary">查看详情</a>
+            <button type="button" class="ov-feature-btn ghost" data-overteon-download="overteon-0.9.34-win-x64" title="下载接口预留，正式包发布后开放">免费下载</button>
           </div>
+          <p class="ov-feature-note">免费下载接口已预留，正式发布包上线后开放。</p>
         </div>
-      </div>
-      <!-- 敬请期待提示 -->
-      <div style="text-align: center; padding: 2rem 2rem 4rem; margin-bottom: 2rem;">
-        <div style="font-size: 1.6rem; font-weight: 600; color: #ffffff; margin-bottom: 1rem;">更多内容敬请期待</div>
-        <p style="font-size: 1.1rem; color: #ffffff; max-width: 600px; margin: 0 auto;">更多专业 Trance 音乐采样包正在筹备中，请持续关注我们的更新！</p>
-      </div>
+      </section>
       <!-- 产品网格 (暂时隐藏) -->
       <div class="shop-grid" style="display: none;">
         <!-- Trance Essentials Vol.1 -->

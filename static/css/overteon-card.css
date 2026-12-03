@@ -1,0 +1,132 @@
+/* ===== Overteon 商店展示：独立设计，不复用采样包卡片 ===== */
+.ov-feature {
+  max-width: 1000px;
+  margin: 46px auto 60px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(255, 77, 141, 0.09), rgba(28, 212, 200, 0.07));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ov-feature-media {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+.ov-feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+.ov-feature-media:hover img { transform: scale(1.02); }
+.ov-feature-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #ff4d8d;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.ov-feature-kicker {
+  margin: 0 0 8px;
+  color: #ff79ac;
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  font-weight: 600;
+}
+.ov-feature-title {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: 'EDIX', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+.ov-feature-desc {
+  margin: 0 0 18px;
+  color: #dddddd;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.ov-feature-points {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.ov-feature-points li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 18px;
+  color: #c9c9c9;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.ov-feature-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1cd4c8;
+  box-shadow: 0 0 8px #1cd4c8;
+}
+.ov-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ov-feature-btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.ov-feature-btn.primary {
+  background: #ff4d8d;
+  border: 1px solid #ff4d8d;
+  color: #ffffff;
+}
+.ov-feature-btn.primary:hover { background: #ff6aa3; transform: translateY(-1px); }
+.ov-feature-btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+}
+.ov-feature-btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.ov-feature-note {
+  margin: 14px 0 0;
+  color: #8f8f8f;
+  font-size: 0.78rem;
+}
+@media (max-width: 1100px) {
+  .ov-feature {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px;
+    margin: 28px 14px 40px;
+  }
+  .ov-feature-title { font-size: 1.9em; }
+  .ov-feature-desc { font-size: 0.95em; }
+  .ov-feature-actions .ov-feature-btn { flex: 1 1 auto; }
+}
