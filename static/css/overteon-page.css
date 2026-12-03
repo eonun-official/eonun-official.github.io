@@ -38,7 +38,7 @@ body.page-overteon article.ov-doc::before {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 52px 52px;
   -webkit-mask-image: linear-gradient(to bottom,
     rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.85) 16%, rgba(0,0,0,0.6) 42%,
     rgba(0,0,0,0.32) 68%, rgba(0,0,0,0.12) 87%, transparent 100%);
@@ -62,7 +62,7 @@ body.page-overteon .ov-intro h1 {
   -webkit-text-fill-color: var(--light-text) !important;
   font-weight: 400 !important;
   text-align: left !important;
-  font-size: clamp(2.8rem, 7.5vw, 5.6rem) !important;
+  font-size: clamp(2.3rem, 6vw, 4.6rem) !important;
   line-height: 0.9 !important;
   letter-spacing: 0.12em !important;
   margin: 0 !important;
@@ -71,7 +71,7 @@ body.page-overteon .ov-intro h1 {
 /* ── 主视觉：网格 + 双轨迹 + 中心环 ── */
 body.page-overteon .ov-stage {
   position: relative;
-  height: 420px;
+  height: 340px;
   overflow: hidden;
   isolation: isolate;
   margin-left: calc(-1 * clamp(20px, 5vw, 88px));
@@ -99,9 +99,9 @@ body.page-overteon .ov-stage-ring {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 178px;
-  height: 178px;
-  margin: -89px 0 0 -89px;
+  width: 144px;
+  height: 144px;
+  margin: -72px 0 0 -72px;
   border: 2px solid rgba(255, 255, 255, 0.85);
   border-top-color: #ff4d8d;
   border-right-color: #ff4d8d;
@@ -114,10 +114,10 @@ body.page-overteon .ov-stage-ring::after {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 28px;
+  bottom: 22px;
   text-align: center;
   color: rgba(255, 255, 255, 0.5);
-  font-size: 0.58rem;
+  font-size: 0.47rem;
   letter-spacing: 0.3em;
 }
 body.page-overteon .ov-intro {
@@ -129,19 +129,19 @@ body.page-overteon .ov-intro {
 body.page-overteon .ov-intro-label {
   position: absolute;
   left: 0;
-  top: calc(51% - 108px);
+  top: calc(51% - 86px);
   margin: 0;
   color: var(--trance-blue);
-  font-size: 0.68rem;
+  font-size: 0.55rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 body.page-overteon .ov-intro-side {
   position: absolute;
   right: 0;
-  top: calc(51% + 92px);
+  top: calc(51% + 74px);
   color: var(--trance-blue);
-  font-size: 0.7rem;
+  font-size: 0.56rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 2.1;
@@ -377,11 +377,11 @@ body.page-overteon .ov-shot img {
 }
 
 @media (max-width: 1100px) {
-  body.page-overteon .ov-stage { height: 340px; }
-  body.page-overteon .ov-stage-ring { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
+  body.page-overteon .ov-stage { height: 280px; }
+  body.page-overteon .ov-stage-ring { width: 104px; height: 104px; margin: -52px 0 0 -52px; }
   body.page-overteon .ov-doc { padding: 0 20px 60px; }
-  body.page-overteon .ov-intro-label { top: calc(51% - 86px); }
-  body.page-overteon .ov-intro-side { top: calc(51% + 76px); }
+  body.page-overteon .ov-intro-label { top: calc(51% - 70px); }
+  body.page-overteon .ov-intro-side { top: calc(51% + 62px); }
   body.page-overteon .ov-hero { grid-template-columns: 1fr; row-gap: 28px; }
   body.page-overteon .ov-block { grid-template-columns: 1fr; gap: 12px; }
   body.page-overteon .ov-block-num,
