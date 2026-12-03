@@ -72,7 +72,7 @@ extra_css:
     <section class="ov-hero">
       <div class="ov-hero-copy">
         <p class="ov-hero-kicker">HARMONIC INJECTION EQ</p>
-        <h2 class="ov-hero-title">干声不动，<br />只叠加新生成的谐波。</h2>
+        <h2 class="ov-hero-title">不破坏动态，<br />只叠加新生成的谐波。</h2>
         <p class="ov-hero-description">侧链 EQ 决定饱和器听到的频率，系统提取新产生的谐波，再用反向 EQ 抵消线性分量。最后，纯谐波层与延迟对齐的干声相加——密度可以增加，原信号始终干净保留。</p>
       </div>
       <figure class="ov-hero-media">

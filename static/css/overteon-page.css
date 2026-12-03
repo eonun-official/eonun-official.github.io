@@ -50,7 +50,7 @@ body.page-overteon .ov-doc > * { position: relative; z-index: 1; }
 /* 覆盖 main.min.css 对 h1 的强制规则：改用 EDIX 特殊字体 */
 body.page-overteon .ov-intro h1 {
   position: absolute !important;
-  left: 0 !important;
+  left: calc(20px + 2rem - clamp(20px, 5vw, 88px)) !important;
   top: 63.75% !important;
   transform: translateY(-50%) !important;
   z-index: 3 !important;
