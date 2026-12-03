@@ -144,22 +144,18 @@ body_class: "ma0 avenir bg-near-white development is-home"
     </style>
 <div class="bk-hero" id="bk-hero" data-listen="試聽" data-label="廠牌" data-date="發行" data-artist="藝人" data-prev="上一張" data-next="下一張" data-cat="編號">
 <h1 class="bk-sr">Eonun — Trance 製作人 · 母帶工程師</h1>
-<div class="bk-stage">
-<div class="bk-deck" id="bk-deck" role="group" aria-roledescription="carousel" aria-label="精選作品 · Selected Works"></div>
-<div class="bk-info" id="bk-info">
-<p class="bk-kicker">精選作品 · Selected Works</p>
-<div class="bk-title" id="bk-title">—</div>
-<div class="bk-meta">
-<div id="bk-row-artist">藝人 <span id="bk-artist"></span></div>
-<div id="bk-row-label">廠牌 <span id="bk-label"></span></div>
-<div id="bk-row-date">發行 <span id="bk-date"></span></div>
+<div class="cf-stage" id="bk-stage">
+<div class="cf-track" id="bk-track" role="group" aria-roledescription="carousel"></div>
 </div>
-<div class="bk-ctl">
-<button class="bk-arrow" id="bk-prev" type="button" aria-label="上一張">&#8592;</button>
-<div class="bk-count"><b id="bk-idx">01</b> / <span id="bk-total">01</span></div>
-<button class="bk-arrow" id="bk-next" type="button" aria-label="下一張">&#8594;</button>
-</div>
-<a class="bk-listen" id="bk-listen" href="#" target="_blank" rel="noopener">試聽 <i>&#8594;</i></a>
+<div class="cf-info" id="bk-info">
+<div class="cf-title" id="bk-title">&mdash;</div>
+<div class="cf-meta" id="bk-meta"></div>
+<div class="cf-ctl">
+<button class="cf-nav" id="bk-prev" type="button">&#8592;</button>
+<span class="cf-count"><b id="bk-idx">01</b> / <span id="bk-total">01</span></span>
+<button class="cf-nav" id="bk-next" type="button">&#8594;</button>
+<span class="cf-gap"></span>
+<a class="cf-listen" id="bk-listen" href="#" target="_blank" rel="noopener">Listen</a>
 </div>
 </div>
 <div class="bk-brands">

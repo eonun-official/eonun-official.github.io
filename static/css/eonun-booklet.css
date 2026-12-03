@@ -1,289 +1,219 @@
 /* ==========================================================================
-   Eonun 首屏「专辑册」— 作品优先的翻页式封面书
-   数据：/data/works.js（构建时由 tools/scripts/fetch_works.py 从网易云抓取）
+   Eonun 首屏「封面架」— Cover Flow 式作品陈列
+   中间一张正面大图，左右各三张向内倾斜排成扇形，越外越暗越淡
+   数据：/data/works.js（构建时由 tools/scripts/fetch_works.py 抓取）
    ========================================================================== */
 
 .bk-hero {
-  --bk-size: clamp(262px, 44vh, 460px);
+  --cf-size: clamp(300px, 29vw, 470px);
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: 104px 20px 56px;
+  padding: 96px 20px 48px;
   box-sizing: border-box;
-  gap: clamp(22px, 3.4vh, 40px);
+  gap: clamp(14px, 2.2vh, 26px);
   z-index: 2;
   overflow-x: clip;
 }
 
-/* ---------- 舞台：封面书 + 版权页 ---------- */
-.bk-stage {
+/* 站点在 ≥1101px 时给 html 设了 zoom:80%，100vh 只占屏幕 80%，
+   这里按 1/0.8 补偿，首屏才真正铺满一屏 */
+@media (min-width: 1101px) {
+  .bk-hero { min-height: 125vh; }
+}
+
+/* 舞台暗角：压住背景视频，把视线收到中间 */
+.bk-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(58% 46% at 50% 42%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 48%, rgba(0, 0, 0, 0) 78%);
+  z-index: -1;
+}
+
+/* ---------- 扇形舞台 ---------- */
+.cf-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  height: calc(var(--cf-size) * 1.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(26px, 5vw, 76px);
-  width: 100%;
-  max-width: 1000px;
+  perspective: 1900px;
+  perspective-origin: 50% 46%;
 }
 
-/* ---------- 封面书本体 ---------- */
-.bk-deck {
+.cf-track {
   position: relative;
-  flex: 0 0 auto;
-  width: var(--bk-size);
-  height: var(--bk-size);
-  perspective: 2200px;
-  perspective-origin: 30% 50%;
-  cursor: grab;
-  touch-action: pan-y;
-}
-.bk-deck:active { cursor: grabbing; }
-
-/* 书脊：左侧一条压暗的窄带，让封面看起来是「册」而不是「卡片」 */
-.bk-deck::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 16px;
-  z-index: 60;
-  pointer-events: none;
-  background: linear-gradient(90deg,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.22) 45%,
-    rgba(255, 255, 255, 0.06) 100%);
-  mix-blend-mode: multiply;
+  width: var(--cf-size);
+  height: var(--cf-size);
+  /* 不启用 preserve-3d：让每张卡各自做 3D 投影，层级交给 z-index，叠压顺序才可控 */
 }
 
-.bk-page {
+.cf-item {
   position: absolute;
   inset: 0;
-  transform-origin: 0% 50%;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 0.94s cubic-bezier(0.36, 0.06, 0.18, 1);
-}
-/* 翻过去的页面停在左侧，露出纸背——像真的把这一页翻到左边 */
-.bk-page.is-out {
-  transform: rotateY(-168deg);
-  pointer-events: none;
-}
-
-/* 正面：封面 */
-.bk-face {
-  position: absolute;
-  inset: 0;
+  border-radius: 3px;
   overflow: hidden;
-  border-radius: 2px;
   background: #0a0a0a;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
   backface-visibility: hidden;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+  box-shadow:
+    0 30px 64px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+  transition:
+    transform 0.78s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease,
+    box-shadow 0.55s ease;
 }
-.bk-face img {
+
+.cf-item img {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   margin: 0 !important;
+  padding: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   object-fit: cover;
+  pointer-events: none;
 }
-/* 翻动时压在纸面上的暗角，让纸张有厚度感 */
-.bk-face::after {
+
+/* 侧边卡片再压一道暗边，强化「往里收」的层次 */
+.cf-item::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 34%);
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 40%);
   opacity: 0;
   transition: opacity 0.5s ease;
-  pointer-events: none;
 }
-.bk-page.is-out .bk-face::after { opacity: 1; }
-/* 翻过去的纸背压暗，退到背景里，别和当前封面抢 */
-.bk-page.is-out .bk-verso {
-  filter: brightness(0.42) saturate(0.8);
-  transition: filter 0.5s ease 0.35s;
-}
-.bk-page:not(.is-out) .bk-verso { filter: none; transition: filter 0.3s ease; }
-
-/* 背面：内页纸 */
-.bk-verso {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
-  backface-visibility: hidden;
-  border-radius: 2px;
-  background:
-    radial-gradient(120% 90% at 18% 12%, #f4f2ed 0%, #e7e4dd 55%, #d8d4cb 100%);
-  color: #1a1a1a;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 26px 26px 24px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-.bk-verso::before {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  pointer-events: none;
-}
-.bk-verso-top,
-.bk-verso-bot {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 9px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(0, 0, 0, 0.5);
-}
-.bk-verso-mid {
-  position: relative;
-  text-align: center;
-}
-.bk-verso-cat {
-  font-size: 10px;
-  letter-spacing: 0.42em;
-  color: rgba(0, 0, 0, 0.42);
-}
-.bk-verso-mark {
-  margin-top: 12px;
-  font-size: 15px;
-  letter-spacing: 0.52em;
-  font-weight: 700;
-  color: rgba(0, 0, 0, 0.78);
-}
-.bk-verso-note {
-  margin-top: 14px;
-  font-size: 9px;
-  line-height: 1.9;
-  letter-spacing: 0.16em;
-  color: rgba(0, 0, 0, 0.38);
+.cf-item.is-left::after { opacity: 1; }
+.cf-item.is-right::after {
+  opacity: 1;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 40%);
 }
 
-/* 书页厚度：封面后方错位的纸边，让「册」有实体感 */
-.bk-deck::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 7px;
-  right: -8px;
-  bottom: -8px;
-  border-radius: 2px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.02) 100%);
-  z-index: 0;
-  pointer-events: none;
+/* 中间那张：浮空、微亮 */
+.cf-item.is-center {
+  box-shadow:
+    0 44px 96px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 60px rgba(255, 255, 255, 0.05);
 }
 
-/* ---------- 右侧版权页 ---------- */
-.bk-info {
-  min-width: 0;
-  max-width: 360px;
-  text-align: left;
-  transition: opacity 0.34s ease, transform 0.34s ease;
-}
-.bk-info.is-swap {
-  opacity: 0;
-  transform: translateY(7px);
-}
-
-.bk-kicker {
-  margin: 0 0 16px;
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
-}
-
-.bk-title {
-  margin: 0 0 16px;
-  color: #ffffff !important;
-  font-size: clamp(21px, 2.5vw, 31px);
-  line-height: 1.24;
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-.bk-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.4);
-}
-.bk-meta span { color: rgba(255, 255, 255, 0.88); }
-
-.bk-ctl {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 26px;
-}
-.bk-arrow {
-  width: 36px;
-  height: 36px;
+/* ---------- 左右翻页圆钮（信息行内） ---------- */
+.cf-nav {
+  width: 34px;
+  height: 34px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
   background: transparent;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
-.bk-arrow:hover {
-  border-color: rgba(255, 255, 255, 0.85);
+.cf-nav:hover {
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
   background: rgba(255, 255, 255, 0.07);
 }
-.bk-arrow:active { transform: scale(0.94); }
+.cf-nav:active { transform: scale(0.94); }
 
-.bk-count {
-  font-size: 11px;
+.cf-gap {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 6px;
+}
+
+/* ---------- 下方版权信息 ---------- */
+.cf-info {
+  text-align: center;
+  max-width: 780px;
+  padding: 0 12px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.cf-info.is-swap {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.cf-title {
+  color: #ffffff;
+  font-size: clamp(20px, 2.3vw, 30px);
+  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+
+.cf-meta {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.9;
+}
+.cf-meta .cf-sep {
+  margin: 0 0.55em;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.cf-ctl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.cf-count {
+  font-size: 10.5px;
   letter-spacing: 0.26em;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.38);
   font-variant-numeric: tabular-nums;
 }
-.bk-count b {
+.cf-count b {
   color: #ffffff;
   font-weight: 500;
 }
 
-.bk-listen {
+.cf-listen {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 22px;
-  padding-bottom: 5px;
+  gap: 8px;
+  padding-bottom: 4px;
   color: #ffffff !important;
-  font-size: 10.5px;
-  letter-spacing: 0.3em;
+  font-size: 10px;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   text-decoration: none !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-  transition: border-color 0.25s ease, opacity 0.25s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+  transition: border-color 0.25s ease;
 }
-.bk-listen:hover { border-color: #ffffff; }
-.bk-listen i {
+.cf-listen:hover { border-color: #ffffff; }
+.cf-listen i {
   font-style: normal;
   transition: transform 0.25s ease;
 }
-.bk-listen:hover i { transform: translateX(3px); }
+.cf-listen:hover i { transform: translateX(3px); }
 
 /* ---------- 平台按钮 ---------- */
 .bk-brands {
@@ -322,8 +252,8 @@
   line-height: 0;
 }
 .bk-mark img {
-  width: clamp(104px, 13vw, 152px) !important;
-  max-width: 152px !important;
+  width: clamp(96px, 12vw, 138px) !important;
+  max-width: 138px !important;
   height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -336,45 +266,35 @@
 @keyframes bkBreath {
   0%, 100% {
     filter: brightness(1) drop-shadow(0 1px 5px rgba(255, 255, 255, 0.18));
-    opacity: 0.86;
+    opacity: 0.84;
   }
   50% {
-    filter: brightness(1.06) drop-shadow(0 3px 14px rgba(255, 255, 255, 0.34));
-    opacity: 0.96;
+    filter: brightness(1.06) drop-shadow(0 3px 14px rgba(255, 255, 255, 0.32));
+    opacity: 0.95;
   }
 }
 
 /* ---------- 移动端 ---------- */
 @media (max-width: 900px) {
   .bk-hero {
-    --bk-size: min(64vw, 306px);
-    padding: 84px 16px 34px;
-    gap: 16px;
-    justify-content: flex-start;
+    --cf-size: min(56vw, 252px);
+    padding: 82px 12px 40px;
+    gap: 14px;
   }
-  .bk-stage {
-    flex-direction: column;
-    gap: 20px;
-  }
-  .bk-info {
-    text-align: center;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .bk-kicker { margin-bottom: 10px; font-size: 9.5px; letter-spacing: 0.26em; }
-  .bk-title { font-size: 18px; margin-bottom: 12px; }
-  .bk-meta { font-size: 11.5px; gap: 4px; }
-  .bk-ctl { margin-top: 14px; }
-  .bk-arrow { width: 32px; height: 32px; }
-  .bk-listen { margin-top: 12px; font-size: 10px; }
-  .bk-brand { padding: 9px 16px; font-size: 11px; }
-  .bk-mark img { width: 88px !important; max-width: 88px !important; }
+  .cf-stage { height: calc(var(--cf-size) + 56px); }
+  .cf-nav { width: 34px; height: 34px; font-size: 12px; }
+  .cf-prev { left: 0; }
+  .cf-next { right: 0; }
+  .cf-title { font-size: 17px; margin-bottom: 8px; }
+  .cf-meta { font-size: 10.5px; letter-spacing: 0.08em; }
+  .cf-ctl { margin-top: 10px; gap: 12px; }
+  .cf-listen { font-size: 9.5px; }
+  .bk-brand { padding: 9px 15px; font-size: 11px; }
+  .bk-mark img { width: 84px !important; max-width: 84px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk-page { transition-duration: 0.01ms !important; }
+  .cf-item { transition-duration: 0.01ms !important; }
   .bk-mark img { animation: none; }
 }
 

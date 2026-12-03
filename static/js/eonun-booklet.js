@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Eonun 首屏「专辑册」交互
+   Eonun 首屏「封面架」— Cover Flow 交互
+   中间正面，左右各 N 张向内倾斜、越远越暗
    依赖：window.EONUN_WORKS（/data/works.js，构建时由 fetch_works.py 生成）
    ========================================================================== */
 (function () {
@@ -8,15 +9,10 @@
   var hero = document.getElementById("bk-hero");
   if (!hero) return;
 
-  var deck = document.getElementById("bk-deck");
+  var track = document.getElementById("bk-track");
   var info = document.getElementById("bk-info");
   var elTitle = document.getElementById("bk-title");
-  var elLabel = document.getElementById("bk-label");
-  var elDate = document.getElementById("bk-date");
-  var elArtist = document.getElementById("bk-artist");
-  var elRowLabel = document.getElementById("bk-row-label");
-  var elRowDate = document.getElementById("bk-row-date");
-  var elRowArtist = document.getElementById("bk-row-artist");
+  var elMeta = document.getElementById("bk-meta");
   var elIdx = document.getElementById("bk-idx");
   var elTotal = document.getElementById("bk-total");
   var elListen = document.getElementById("bk-listen");
@@ -24,13 +20,9 @@
   var btnNext = document.getElementById("bk-next");
 
   var i18n = {
-    listen: hero.getAttribute("data-listen") || "LISTEN",
-    label: hero.getAttribute("data-label") || "LABEL",
-    date: hero.getAttribute("data-date") || "RELEASED",
-    artist: hero.getAttribute("data-artist") || "ARTIST",
+    listen: hero.getAttribute("data-listen") || "Listen",
     prev: hero.getAttribute("data-prev") || "Previous",
-    next: hero.getAttribute("data-next") || "Next",
-    cat: hero.getAttribute("data-cat") || "CATALOG"
+    next: hero.getAttribute("data-next") || "Next"
   };
 
   var data = window.EONUN_WORKS || {};
@@ -38,21 +30,12 @@
     return a && a.title && a.cover;
   });
 
-  var pages = [];
+  var items = [];
   var idx = 0;
-  var busy = false;
   var timer = null;
-  var AUTO_MS = 6400;
+  var AUTO_MS = 7000;
 
-  function pad(n) {
-    return (n < 10 ? "0" : "") + n;
-  }
-
-  function fmtArtists(list) {
-    list = list || [];
-    if (list.length > 3) return list.slice(0, 3).join(" / ") + " / …";
-    return list.join(" / ");
-  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -62,68 +45,95 @@
       .replace(/"/g, "&quot;");
   }
 
-  function buildPages() {
-    albums.forEach(function (a, i) {
-      var page = document.createElement("div");
-      page.className = "bk-page";
-      page.style.zIndex = String(albums.length - i);
+  function fmtArtists(list) {
+    list = list || [];
+    if (list.length > 3) return list.slice(0, 3).join(" / ") + " / …";
+    return list.join(" / ");
+  }
 
-      var cat = "EON-" + String(albums.length - i).padStart(3, "0");
-      var artists = fmtArtists(a.artists);
+  /* 屏宽决定两侧各露几张：桌面 3，平板 2，手机 1 */
+  function visibleSide() {
+    var w = window.innerWidth;
+    if (w >= 1180) return 3;
+    if (w >= 760) return 2;
+    return 1;
+  }
 
-      page.innerHTML =
-        '<div class="bk-face">' +
-          '<img src="' + esc(a.cover) + '" alt="' + esc(a.title) + ' — cover" loading="' +
-          (i === 0 ? "eager" : "lazy") + '" decoding="async" fetchpriority="' + (i === 0 ? "high" : "low") + '">' +
-        "</div>" +
-        '<div class="bk-verso" aria-hidden="true">' +
-          '<div class="bk-verso-top"><span>Eonun</span><span>' + esc(a.year || "") + "</span></div>" +
-          '<div class="bk-verso-mid">' +
-            '<div class="bk-verso-cat">' + i18n.cat + " " + cat + "</div>" +
-            '<div class="bk-verso-mark">EONUN</div>' +
-            '<div class="bk-verso-note">' + esc(a.label || "") + (artists ? "<br>" + esc(artists) : "") + "</div>" +
-          "</div>" +
-          '<div class="bk-verso-bot"><span>' + esc(a.date || "") + "</span><span>Trance</span></div>" +
-        "</div>";
+  /* 每一层的形变：越往外，越往里收、越小、越暗 */
+  var LAYERS = [
+    { x: 0.00, y: 0, r: 0, s: 1.00, z: 0, bright: 1.00, op: 1.00 },
+    { x: 0.70, y: -6, r: 27, s: 0.82, z: -70, bright: 0.60, op: 0.96 },
+    { x: 1.24, y: -13, r: 42, s: 0.66, z: -150, bright: 0.38, op: 0.80 },
+    { x: 1.68, y: -20, r: 55, s: 0.52, z: -230, bright: 0.24, op: 0.55 }
+  ];
 
-      deck.appendChild(page);
-      pages.push(page);
+  function signedOffset(i) {
+    var len = albums.length;
+    var d = i - idx;
+    if (d > len / 2) d -= len;
+    if (d < -len / 2) d += len;
+    return d;
+  }
+
+  function layout() {
+    if (!items.length) return;
+    var W = track.clientWidth || 300;
+    var side = visibleSide();
+
+    items.forEach(function (el, i) {
+      var d = signedOffset(i);
+      var abs = Math.abs(d);
+      var sign = d < 0 ? -1 : 1;
+
+      el.classList.toggle("is-center", abs === 0);
+      el.classList.toggle("is-left", d < 0 && abs <= side);
+      el.classList.toggle("is-right", d > 0 && abs <= side);
+
+      if (abs > side) {
+        // 退到舞台外待命，保持方向感，进出都顺
+        el.style.transform =
+          "translateX(" + sign * (W * 2.05) + "px) translateZ(-420px) scale(0.42)";
+        el.style.opacity = "0";
+        el.style.filter = "brightness(0.2)";
+        el.style.zIndex = "1";
+        el.style.pointerEvents = "none";
+        el.setAttribute("aria-hidden", "true");
+        return;
+      }
+
+      var L = LAYERS[abs];
+      el.style.transform =
+        "translateX(" + sign * L.x * W + "px) " +
+        "translateZ(" + L.z + "px) " +
+        "rotateY(" + sign * L.r + "deg) " +
+        "scale(" + L.s + ")";
+      el.style.opacity = String(L.op);
+      el.style.filter = "brightness(" + L.bright + ")";
+      el.style.zIndex = String(200 - abs * 10);
+      el.style.pointerEvents = abs === 0 ? "default" : "auto";
+      el.removeAttribute("aria-hidden");
     });
   }
 
-  function buildFallback() {
-    var page = document.createElement("div");
-    page.className = "bk-page";
-    page.style.zIndex = "10";
-    page.innerHTML =
-      '<div class="bk-face" style="background:radial-gradient(120% 120% at 30% 20%, #232323 0%, #0d0d0d 60%, #000 100%);display:flex;align-items:center;justify-content:center;">' +
-        '<span style="color:#fff;letter-spacing:.5em;font-size:12px;">EONUN</span>' +
-      "</div>";
-    deck.appendChild(page);
-    pages.push(page);
-  }
-
-  function setText(node, value) {
-    if (!node) return;
-    node.textContent = value || "";
-  }
-
   function fillInfo(a) {
-    setText(elTitle, a.title);
-    setText(elLabel, a.label);
-    setText(elDate, a.date || a.year);
-    setText(elArtist, fmtArtists(a.artists));
+    if (elTitle) elTitle.textContent = a.title;
 
-    if (elRowLabel) elRowLabel.style.display = a.label ? "" : "none";
-    if (elRowDate) elRowDate.style.display = a.date || a.year ? "" : "none";
-    if (elRowArtist) elRowArtist.style.display = (a.artists || []).length ? "" : "none";
+    if (elMeta) {
+      var bits = [];
+      var artists = fmtArtists(a.artists);
+      if (artists) bits.push(esc(artists));
+      if (a.label) bits.push(esc(a.label));
+      if (a.date || a.year) bits.push(esc(a.date || a.year));
+      elMeta.innerHTML = bits.join('<span class="cf-sep">·</span>');
+    }
 
     if (elIdx) elIdx.textContent = pad(idx + 1);
     if (elTotal) elTotal.textContent = pad(albums.length);
 
     if (elListen) {
-      elListen.href = a.url || data.artist && data.artist.netease || "#";
+      elListen.href = a.url || (data.artist && data.artist.netease) || "#";
       elListen.setAttribute("aria-label", i18n.listen + " — " + a.title);
+      elListen.innerHTML = esc(i18n.listen) + ' <i>&#8594;</i>';
     }
   }
 
@@ -136,57 +146,14 @@
     }, 170);
   }
 
-  function goTo(n, opts) {
-    opts = opts || {};
+  function goTo(n) {
     var len = albums.length;
-    if (!len || busy) return;
+    if (!len) return;
     n = ((n % len) + len) % len;
-    if (n === idx && !opts.force) return;
-
-    busy = true;
-    var from = idx;
-    var src = pages[from];
-    var dst = pages[n];
-    var forward = n === (from + 1) % len;
-
-    if (forward) {
-      // 目标页必须是平的、可见的（从最后一页循环回第一页时，它可能还翻着）
-      if (dst.classList.contains("is-out")) {
-        dst.style.transition = "none";
-        dst.style.visibility = "visible";
-        dst.style.opacity = "1";
-        dst.classList.remove("is-out");
-        void dst.offsetWidth;
-        dst.style.transition = "";
-      } else {
-        dst.style.visibility = "visible";
-        dst.style.opacity = "1";
-      }
-      // 翻出去的页面保持在上层，转完后再淡掉，避免画面重心被拉到左边
-      src.classList.add("is-out");
-      window.setTimeout(function () {
-        src.style.transition = "opacity .32s ease";
-        src.style.opacity = "0";
-      }, 800);
-      window.setTimeout(function () {
-        src.style.visibility = "hidden";
-      }, 1120);
-    } else {
-      // 往回翻：把上一页从左侧翻回来，盖住当前页
-      dst.style.transition = "none";
-      dst.style.visibility = "visible";
-      dst.style.opacity = "0";
-      dst.classList.add("is-out");
-      void dst.offsetWidth;
-      dst.style.transition = "";
-      dst.style.opacity = "1";
-      dst.classList.remove("is-out");
-    }
-
+    if (n === idx) return;
     idx = n;
+    layout();
     swapInfo(albums[idx]);
-
-    window.setTimeout(function () { busy = false; }, 960);
     restartAuto();
   }
 
@@ -197,24 +164,38 @@
     }, AUTO_MS);
   }
 
-  /* ---------------- 初始化 ---------------- */
+  function build() {
+    albums.forEach(function (a, i) {
+      var el = document.createElement("div");
+      el.className = "cf-item";
+      el.innerHTML =
+        '<img src="' + esc(a.cover) + '" alt="' + esc(a.title) + ' — cover" ' +
+        'loading="' + (i < 4 ? "eager" : "lazy") + '" decoding="async" ' +
+        'fetchpriority="' + (i === 0 ? "high" : "low") + '">';
+      el.addEventListener("click", function () { goTo(i); });
+      track.appendChild(el);
+      items.push(el);
+    });
+  }
+
   if (!albums.length) {
-    buildFallback();
-    if (elTotal) elTotal.textContent = "01";
-    if (elIdx) elIdx.textContent = "01";
     if (info) info.style.display = "none";
     return;
   }
 
-  buildPages();
+  build();
   fillInfo(albums[0]);
+  layout();
   restartAuto();
+
+  if (btnPrev) btnPrev.setAttribute("aria-label", i18n.prev);
+  if (btnNext) btnNext.setAttribute("aria-label", i18n.next);
 
   if (btnNext) btnNext.addEventListener("click", function () { goTo(idx + 1); });
   if (btnPrev) btnPrev.addEventListener("click", function () { goTo(idx - 1); });
 
-  /* 鼠标悬停时暂停自动翻页 */
-  var stage = hero.querySelector(".bk-stage");
+  /* 悬停暂停自动播放 */
+  var stage = hero.querySelector(".cf-stage");
   if (stage) {
     stage.addEventListener("pointerenter", function () {
       if (timer) { window.clearInterval(timer); timer = null; }
@@ -222,27 +203,34 @@
     stage.addEventListener("pointerleave", function () { restartAuto(); });
   }
 
-  /* 键盘：焦点在首屏内时可用左右键 */
+  /* 键盘 */
   document.addEventListener("keydown", function (e) {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     var tag = (e.target && e.target.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
-    var rect = hero.getBoundingClientRect();
-    if (rect.bottom < 120 || rect.top > window.innerHeight - 120) return;
+    var r = hero.getBoundingClientRect();
+    if (r.bottom < 120 || r.top > window.innerHeight - 120) return;
     e.preventDefault();
     goTo(idx + (e.key === "ArrowRight" ? 1 : -1));
   });
 
   /* 触屏滑动 */
   var startX = null;
-  deck.addEventListener("touchstart", function (e) {
+  track.addEventListener("touchstart", function (e) {
     startX = e.touches[0].clientX;
   }, { passive: true });
-  deck.addEventListener("touchend", function (e) {
+  track.addEventListener("touchend", function (e) {
     if (startX == null) return;
     var dx = (e.changedTouches[0] || {}).clientX - startX;
     startX = null;
     if (Math.abs(dx) < 36) return;
     goTo(idx + (dx < 0 ? 1 : -1));
   }, { passive: true });
+
+  /* 尺寸变化重新排布 */
+  var rt = null;
+  window.addEventListener("resize", function () {
+    if (rt) window.clearTimeout(rt);
+    rt = window.setTimeout(layout, 120);
+  });
 })();
