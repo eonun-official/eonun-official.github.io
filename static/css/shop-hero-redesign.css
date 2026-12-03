@@ -58,17 +58,19 @@ body.page-shop-overteon header.about-header #about-frost {
   display: none !important;
 }
 
-/* ---------- 随机 slogan：保留原脚本与动画，放到标题右侧 ---------- */
+/* ---------- 随机 slogan：保留原脚本与动画；以绿线区域中心点为轴居中显示 ---------- */
 body.page-shop-overteon header.about-header .tc-l {
   display: block !important;
   position: absolute !important;
   top: 172px !important;
-  right: max(24px, calc((100vw - 1200px) / 2)) !important;
-  width: min(38vw, 420px) !important;
+  left: calc(50% + 310px) !important;
+  right: auto !important;
+  width: min(46vw, 560px) !important;
   height: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
-  text-align: right !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
   z-index: 2 !important;
   pointer-events: none;
 }
@@ -88,7 +90,8 @@ body.page-shop-overteon #index-slogan {
   padding: 0 !important;
   width: 100% !important;
   max-width: none !important;
-  text-align: right !important;
+  text-align: center !important;
+  white-space: nowrap !important;
   color: var(--shop-ink) !important;
 }
 
@@ -139,6 +142,25 @@ body.page-shop-overteon .hero-title {
   -webkit-text-fill-color: var(--shop-ink) !important;
 }
 
+/* ---------- Hero 小字：与 Music Services 完全同款 ---------- */
+body.page-shop-overteon .hero-subtitle {
+  max-width: 860px !important;
+  margin: 38px 0 0 !important;
+}
+body.page-shop-overteon .hero-subtitle p {
+  margin: 0 0 14px !important;
+  color: var(--shop-dim) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.9 !important;
+  text-align: left !important;
+  text-shadow: none !important;
+}
+body.page-shop-overteon .hero-subtitle p:first-child {
+  color: var(--shop-ink) !important;
+  font-size: 22px !important;
+}
+
 /* ---------- 内容区：与 1200px 正文栅格对齐 ---------- */
 body.page-shop-overteon .shop-container {
   max-width: none !important;
@@ -171,7 +193,12 @@ body.page-shop-overteon .shop-container {
   }
   body.page-shop-overteon header.about-header .tc-l {
     top: 150px !important;
-    right: 16px !important;
-    width: min(72vw, 320px) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: calc(100% - 32px) !important;
+    transform: translateX(-50%) !important;
+  }
+  body.page-shop-overteon #index-slogan {
+    white-space: normal !important;
   }
 }

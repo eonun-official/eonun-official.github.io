@@ -54,17 +54,19 @@ body.page-music header.about-header > div.pb3-m {
   padding-bottom: 0 !important;
 }
 body.page-music header.about-header #about-frost { display: none !important; }
-/* 随机 slogan 保留原脚本与入场动画，只把它放到标题右侧的空白区 */
+/* 随机 slogan 保留原脚本与入场动画；以绿线区域中心点为轴居中显示 */
 body.page-music header.about-header .tc-l {
   display: block !important;
   position: absolute !important;
   top: 172px !important;
-  right: max(24px, calc((100vw - 1200px) / 2)) !important;
-  width: min(38vw, 420px) !important;
+  left: calc(50% + 310px) !important;
+  right: auto !important;
+  width: min(46vw, 560px) !important;
   height: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
-  text-align: right !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
   z-index: 2 !important;
   pointer-events: none;
 }
@@ -78,12 +80,14 @@ body.page-music header.about-header .tc-l .mb0.lh-title {
 body.page-music #index-slogan {
   display: block !important;
   position: relative !important;
+  top: 0 !important;
   left: auto !important;
   margin: 0 !important;
   padding: 0 !important;
   width: 100% !important;
   max-width: none !important;
-  text-align: right !important;
+  text-align: center !important;
+  white-space: nowrap !important;
   color: var(--svc-ink) !important;
 }
 
@@ -541,8 +545,13 @@ body.page-music .modal-cta-button:hover {
   body.page-music .hero-title { font-size: clamp(44px, 12vw, 68px) !important; }
   body.page-music header.about-header .tc-l {
     top: 158px !important;
-    right: 16px !important;
-    width: min(72vw, 320px) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: calc(100% - 32px) !important;
+    transform: translateX(-50%) !important;
+  }
+  body.page-music #index-slogan {
+    white-space: normal !important;
   }
   body.page-music .product-card.featured-card {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;

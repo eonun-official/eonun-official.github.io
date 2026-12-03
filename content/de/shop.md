@@ -199,6 +199,10 @@ fetch('/data/trance_mixing_slogans_de.txt')
     <div class="shop-hero">
       <div class="hero-content">
         <h1 class="hero-title">Shop</h1>
+        <div class="hero-subtitle">
+          <p>Shop</p>
+          <p>Tools · Plugins · Sample-Packs</p>
+        </div>
       </div>
     </div>
     <div class="shop-container">
