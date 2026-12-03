@@ -4,47 +4,6 @@
    数据：/data/works.js（构建时由 tools/scripts/fetch_works.py 抓取）
    ========================================================================== */
 
-/* ---------- 主页视频顶到页头：移除旧背景条，视频零体积置顶 ---------- */
-body.is-home header.cover-top {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: none !important;
-  background-color: transparent !important;
-  overflow: visible !important;
-}
-body.is-home header.cover-top .bg-black-60 {
-  position: static !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  background: none !important;
-  background-image: none !important;
-}
-body.is-home header.cover-top .bg-black-60::after {
-  content: none !important;
-  display: none !important;
-}
-body.is-home header.cover-top #header-video,
-body.is-home header.cover-top #video-fallback {
-  position: absolute !important;
-  top: 0 !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 100% !important;
-  max-width: 2560px !important;
-  height: min(100vh, 900px) !important;
-  z-index: 0 !important;
-}
-body.is-home main {
-  position: relative !important;
-  z-index: 1 !important;
-}
-
 .bk-hero {
   --cf-size: clamp(300px, 29vw, 470px);
   position: relative;
