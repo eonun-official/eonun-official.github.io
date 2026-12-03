@@ -68,11 +68,6 @@ extra_css:
         <h1>Overteon</h1>
         <div class="ov-intro-side">FREE / CLOSED SOURCE<br />WINDOWS 64-BIT<br />VST3</div>
         <p class="ov-intro-desc">干声不动，只叠加新生成的谐波。<br />侧链 EQ、饱和与谐波提取，在同一条信号链上。</p>
-        <div class="ov-actions">
-          <button type="button" class="ov-btn primary" data-overteon-download="overteon-0.9.34-win-x64" title="下载接口预留，正式包发布后开放">免费下载</button>
-          <a class="ov-btn ghost" href="../shop/index.html">返回商店</a>
-        </div>
-        <p class="ov-note">下载即将开放。</p>
       </section>
     </div>
     <figure class="ov-hero">

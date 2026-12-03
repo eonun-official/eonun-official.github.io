@@ -86,6 +86,7 @@ body.page-overteon .ov-stage-ring {
   border-top-color: #ff4d8d;
   border-right-color: #ff4d8d;
   border-radius: 50%;
+  background: var(--dark-bg);
   box-shadow: 0 0 30px rgba(255, 77, 141, 0.3), inset 0 0 24px rgba(255, 255, 255, 0.05);
 }
 body.page-overteon .ov-stage-ring::after {
@@ -118,8 +119,6 @@ body.page-overteon .ov-intro-label {
 body.page-overteon .ov-intro-side {
   grid-column: 10 / -1;
   align-self: end;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  padding-top: 16px;
   color: var(--trance-blue);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
@@ -168,6 +167,8 @@ body.page-overteon .ov-hero { margin: 64px 0 0; }
 body.page-overteon .ov-hero img {
   display: block;
   width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
   height: auto;
   background: var(--card-bg);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -176,13 +177,13 @@ body.page-overteon .ov-hero figcaption {
   margin-top: 10px;
   color: var(--trance-blue);
   font-size: 0.7rem;
+  text-align: center;
 }
 body.page-overteon .ov-block {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 28px 0 0;
+  padding: 0;
   margin-top: 64px;
 }
 body.page-overteon .ov-block-num {
@@ -214,7 +215,6 @@ body.page-overteon .ov-grid {
   margin-top: 24px;
 }
 body.page-overteon .ov-tile {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
   padding: 16px 0 26px;
 }
 body.page-overteon .ov-tile h3 {
@@ -268,7 +268,6 @@ body.page-overteon .ov-shot figcaption strong {
 body.page-overteon .ov-spec { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 0.88rem; }
 body.page-overteon .ov-spec th,
 body.page-overteon .ov-spec td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   padding: 12px 0;
   text-align: left;
   vertical-align: top;
@@ -287,7 +286,6 @@ body.page-overteon .ov-foot {
   justify-content: space-between;
   gap: 20px;
   padding: 24px clamp(20px, 5vw, 88px) 44px;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
   color: var(--trance-blue);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
