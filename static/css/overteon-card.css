@@ -68,7 +68,19 @@ body.page-shop-overteon .ov-feature-name {
   line-height: 1;
   text-decoration: none;
 }
-/* 总览图：居中，收敛尺寸 */
+/* 总览图：居中，收敛尺寸，整张图可点进详情页 */
+body.page-shop-overteon .ov-feature-figure-link {
+  display: block;
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+body.page-shop-overteon .ov-feature-figure-link:focus-visible {
+  outline: 2px solid rgba(255, 77, 141, 0.75);
+  outline-offset: 6px;
+}
 body.page-shop-overteon .ov-feature-figure {
   position: relative;
   z-index: 1;
@@ -76,11 +88,16 @@ body.page-shop-overteon .ov-feature-figure {
   margin: 0 auto;
 }
 body.page-shop-overteon .ov-feature-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
   background: #0d0d0d;
   border: 1px solid rgba(255, 77, 141, 0.2);
+  border-radius: 10px !important;
+  /* 覆盖 main.min.css 的白色发光，改成深色柔和投影 */
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85) !important;
 }
 /* 图下极简说明 */
 body.page-shop-overteon .ov-feature-caption {

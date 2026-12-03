@@ -398,7 +398,7 @@ body.page-overteon .ov-foot {
 /* 覆盖 main.min.css 给所有 img 的白色发光 / 圆角 / 外边距 */
 body.page-overteon .ov-hero img,
 body.page-overteon .ov-shot img {
-  border-radius: 0 !important;
+  border-radius: 10px !important;
   box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85) !important;
   margin: 0 !important;
   display: block !important;
@@ -409,6 +409,7 @@ body.page-overteon .ov-shot img {
 }
 body.page-overteon .ov-shot img {
   max-width: 86% !important;
+  border-radius: 8px !important;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72) !important;
 }
 

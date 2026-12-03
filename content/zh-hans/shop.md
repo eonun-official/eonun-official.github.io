@@ -210,9 +210,11 @@ fetch('/data/trance_mixing_slogans.txt')
           <span class="ov-feature-ring"></span>
           <a class="ov-feature-name" href="../overteon/index.html">Overteon</a>
         </div>
-        <figure class="ov-feature-figure">
-          <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
-        </figure>
+        <a class="ov-feature-figure-link" href="../overteon/index.html" aria-label="查看 Overteon 详细介绍">
+          <figure class="ov-feature-figure">
+            <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
+          </figure>
+        </a>
         <div class="ov-feature-caption">
           <strong>谐波注入 EQ 效果器</strong>
           <span>WINDOWS VST3 · 0.9.34</span>
