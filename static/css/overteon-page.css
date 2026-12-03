@@ -1,0 +1,191 @@
+/* ===== Overteon 产品详情页样式（四语共用） ===== */
+.ov-cover {
+  position: relative;
+  overflow: hidden;
+  background: #121212;
+  padding: 0;
+}
+.ov-cover-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 190px 20px 70px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.ov-eyebrow {
+  margin: 0 0 14px;
+  color: #ff4d8d;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+}
+.ov-cover h1 {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'EDIX', sans-serif;
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-shadow: 0 0 24px rgba(255, 77, 141, 0.45);
+}
+.ov-sub {
+  margin: 20px 0 0;
+  color: #cfcfcf;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+.ov-article {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px 70px;
+  color: #e6e6e6;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.ov-hero-shot {
+  margin: 0 0 50px;
+  text-align: center;
+}
+.ov-hero-shot img {
+  display: block;
+  width: 100%;
+  max-width: 1064px;
+  margin: 0 auto;
+  border: 1px solid #353535;
+  background: #121212;
+}
+.ov-caption {
+  margin: 12px 0 0;
+  color: #969696;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.ov-section {
+  margin: 0 0 52px;
+}
+.ov-section h2 {
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #353535;
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.ov-section p {
+  margin: 0 0 14px;
+}
+.ov-lead {
+  color: #d8d8d8;
+}
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.ov-tile {
+  background: #1b1b1b;
+  border: 1px solid #353535;
+  padding: 16px 18px;
+}
+.ov-tile h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.ov-tile p {
+  margin: 0;
+  color: #c8c8c8;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+.ov-shot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.ov-shot img {
+  display: block;
+  width: 100%;
+  border: 1px solid #353535;
+  background: #121212;
+}
+.ov-shot-text h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.ov-shot-text p {
+  margin: 0;
+  color: #c8c8c8;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+.ov-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.ov-download,
+.ov-back {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid #ff4d8d;
+  color: #ffffff;
+  background: rgba(255, 77, 141, 0.14);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: default;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.ov-back {
+  border-color: #777;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+.ov-back:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.ov-note {
+  margin-top: 16px;
+  color: #969696;
+  font-size: 0.85rem;
+}
+.ov-spec {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+.ov-spec th,
+.ov-spec td {
+  border-bottom: 1px solid #333;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.ov-spec th {
+  color: #ffffff;
+  font-weight: 600;
+  width: 30%;
+}
+.ov-spec td {
+  color: #c8c8c8;
+}
+@media (max-width: 1100px) {
+  .ov-cover-inner { padding: 150px 16px 48px; }
+  .ov-article { padding: 16px 14px 50px; font-size: clamp(15px, 3.85vw, 18px); }
+  .ov-section h2 { font-size: 1.25em; }
+  .ov-shot { grid-template-columns: 1fr; gap: 10px; }
+  .ov-shot-text h3 { font-size: 1em; }
+  .ov-spec th { width: 38%; }
+  .ov-download, .ov-back { padding: 10px 16px; font-size: 0.95em; }
+}

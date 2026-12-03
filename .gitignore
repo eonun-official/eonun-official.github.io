@@ -18,5 +18,8 @@ tools/ffmpeg/
 
 # GitPush 勾选状态文件（只存在本地，不入仓）
 tools/GitPush_selection.txt
+
+# WorkBuddy 本地工作记忆（不入仓）
+.workbuddy-ai/
 project-maintenance-log.md
 给AI的项目说明.md

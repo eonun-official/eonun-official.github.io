@@ -205,10 +205,29 @@ fetch('/data/trance_mixing_slogans_de.txt')
       </div>
     </div>
     <div class="shop-container">
+      <!-- Overteon kostenlos gelistet (0.9.34) -->
+      <div class="shop-grid overteon-featured">
+        <div class="product-card overteon-card">
+          <a href="../overteon/index.html" class="product-image" style="display:block; background-image: url('/images/overteon/overteon-hero.jpg') !important;" title="Overteon-Details ansehen"></a>
+          <div class="product-content">
+            <div class="product-content-top">
+              <h3>Overteon 0.9.34</h3>
+              <div class="product-description">Kostenloser Harmonic-Injection-EQ · Sidechain-EQ / Sättigung / Harmoniken-Extraktion / Post-EQ</div>
+            </div>
+            <div class="product-content-bottom">
+              <div class="price-container"><div class="price-tag">Kostenlos</div></div>
+              <div class="buy-buttons-container">
+                <a href="../overteon/index.html" class="buy-button left">Details</a>
+                <button type="button" class="buy-button right" data-overteon-download="overteon-0.9.34-win-x64" title="Download-Schnittstelle reserviert, bis das Release-Paket online ist">Kostenlos laden</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- 敬请期待提示 -->
-      <div style="text-align: center; padding: 4rem 2rem; margin-bottom: 2rem;">
-        <div style="font-size: 2rem; font-weight: 600; color: #ffffff; margin-bottom: 2rem;">Demnächst</div>
-        <p style="font-size: 1.1rem; color: #ffffff; max-width: 600px; margin: 0 auto;">Der Shop befindet sich im Aufbau — weitere professionelle Trance-Sample-Packs folgen. Bleiben Sie dran!</p>
+      <div style="text-align: center; padding: 2rem 2rem 4rem; margin-bottom: 2rem;">
+        <div style="font-size: 1.6rem; font-weight: 600; color: #ffffff; margin-bottom: 1rem;">Mehr folgt bald</div>
+        <p style="font-size: 1.1rem; color: #ffffff; max-width: 600px; margin: 0 auto;">Weitere professionelle Trance-Sample-Packs sind in Vorbereitung. Bleiben Sie dran!</p>
       </div>
       <!-- 产品网格 (暂时隐藏) -->
       <div class="shop-grid" style="display: none;">

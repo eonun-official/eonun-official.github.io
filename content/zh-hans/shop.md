@@ -205,10 +205,29 @@ fetch('/data/trance_mixing_slogans.txt')
       </div>
     </div>
     <div class="shop-container">
+      <!-- Overteon 免费上架（0.9.34） -->
+      <div class="shop-grid overteon-featured">
+        <div class="product-card overteon-card">
+          <a href="../overteon/index.html" class="product-image" style="display:block; background-image: url('/images/overteon/overteon-hero.jpg') !important;" title="查看 Overteon 详情"></a>
+          <div class="product-content">
+            <div class="product-content-top">
+              <h3>Overteon 0.9.34</h3>
+              <div class="product-description">免费谐波注入 EQ 效果器 · 侧链 EQ / 饱和 / 谐波提取 / 后置 EQ</div>
+            </div>
+            <div class="product-content-bottom">
+              <div class="price-container"><div class="price-tag">免费</div></div>
+              <div class="buy-buttons-container">
+                <a href="../overteon/index.html" class="buy-button left">查看详情</a>
+                <button type="button" class="buy-button right" data-overteon-download="overteon-0.9.34-win-x64" title="下载接口预留，正式包发布后开放">免费下载</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- 敬请期待提示 -->
-      <div style="text-align: center; padding: 4rem 2rem; margin-bottom: 2rem;">
-        <div style="font-size: 2rem; font-weight: 600; color: #ffffff; margin-bottom: 2rem;">敬请期待</div>
-        <p style="font-size: 1.1rem; color: #ffffff; max-width: 600px; margin: 0 auto;">商店正在筹备中，更多专业Trance音乐采样包即将上架。请持续关注我们的更新！</p>
+      <div style="text-align: center; padding: 2rem 2rem 4rem; margin-bottom: 2rem;">
+        <div style="font-size: 1.6rem; font-weight: 600; color: #ffffff; margin-bottom: 1rem;">更多内容敬请期待</div>
+        <p style="font-size: 1.1rem; color: #ffffff; max-width: 600px; margin: 0 auto;">更多专业 Trance 音乐采样包正在筹备中，请持续关注我们的更新！</p>
       </div>
       <!-- 产品网格 (暂时隐藏) -->
       <div class="shop-grid" style="display: none;">
