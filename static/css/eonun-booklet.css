@@ -4,41 +4,6 @@
    数据：/data/works.js（构建时由 tools/scripts/fetch_works.py 抓取）
    ========================================================================== */
 
-/* ---------- 顶部视频：顶到页头、同页面框架同宽、2/3 后渐隐融入背景 ---------- */
-body.is-home header.cover-top {
-  background: none !important;
-  background-color: transparent !important;
-}
-body.is-home header.cover-top #header-video,
-body.is-home header.cover-top #video-fallback {
-  position: absolute !important;
-  top: 0 !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 100% !important;
-  max-width: 2560px !important;
-  height: min(100vh, 900px) !important;
-  z-index: 0 !important;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66.6667%, transparent 100%) !important;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 66.6667%, transparent 100%) !important;
-}
-body.is-home header.cover-top #header-video {
-  filter: brightness(0.72) !important;
-}
-body.is-home header.cover-top .bg-black-60 {
-  background: rgba(10, 10, 10, 0.42) !important;
-}
-body.is-home header.cover-top .bg-black-60::after {
-  content: none !important;
-  display: none !important;
-}
-body.is-home #scroll-nav,
-body.is-home .nav-container {
-  background: transparent !important;
-  box-shadow: none !important;
-  pointer-events: auto !important;
-}
-
 .bk-hero {
   --cf-size: clamp(300px, 29vw, 470px);
   position: relative;
