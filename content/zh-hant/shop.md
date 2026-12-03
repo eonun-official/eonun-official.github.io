@@ -1,7 +1,7 @@
 ---
 title: "Eonun"
 description: "Eonun 商店：Overteon 免費諧波注入 EQ 效果器，閉源發布，Windows VST3。"
-body_class: "ma0 avenir bg-near-white development is-section is-section"
+body_class: "ma0 avenir bg-near-white development is-section is-section page-shop-overteon"
 extra_css:
   - css/shop-page.css
   - css/overteon-card.css
@@ -202,27 +202,25 @@ fetch('/data/trance_mixing_slogans_hant.txt')
       </div>
     </div>
     <div class="shop-container">
-      <!-- Overteon standalone feature -->
+      <!-- Overteon -->
       <section class="ov-feature">
-        <div class="ov-feature-index"><span>01 / EONUN</span><strong>PLUG-IN · FREE</strong></div>
-        <a class="ov-feature-media" href="../overteon/index.html" title="View Overteon details">
-          <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" />
-        </a>
+        <div class="ov-feature-index"><span>EONUN / SOFTWARE</span><strong>FREEWARE</strong></div>
+        <a class="ov-feature-media" href="../overteon/index.html"><img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" /></a>
         <div class="ov-feature-body">
           <p class="ov-feature-kicker">HARMONIC INJECTION EQ</p>
-          <h2 class="ov-feature-title">OVERTEON</h2>
+          <h2 class="ov-feature-title">Overteon</h2>
           <p class="ov-feature-sub">0.9.34 · WINDOWS VST3</p>
-          <p class="ov-feature-desc">免費、閉源的諧波注入 EQ 效果器。保留乾聲，只疊加經過塑形的新諧波——為你的 Trance 增加密度，而不動原信號。</p>
+          <p class="ov-feature-desc">乾聲不動，只疊加新生成的諧波。側鏈 EQ、飽和與諧波提取在同一條信號鏈上。</p>
           <ul class="ov-feature-points">
-            <li data-n="01">側鏈 EQ / 飽和 / 諧波提取 / 後置 EQ 同一信號拓撲</li>
-            <li data-n="02">CLASSIC / HARMONIC / SCHRANZ 三種工作模式</li>
-            <li data-n="03">Windows x64 · VST3 · WebView2 介面</li>
+            <li data-n="01">Windows 64-bit · VST3</li>
+            <li data-n="02">CLASSIC / HARMONIC / SCHRANZ</li>
+            <li data-n="03">免費 · 閉源</li>
           </ul>
           <div class="ov-feature-actions">
             <a href="../overteon/index.html" class="ov-feature-btn primary">查看詳情</a>
-            <button type="button" class="ov-feature-btn ghost" data-overteon-download="overteon-0.9.34-win-x64" title="下載介面預留，正式包發布後開放">免費下載</button>
+            <button type="button" class="ov-feature-btn ghost" data-overteon-download="overteon-0.9.34-win-x64">免費下載</button>
           </div>
-          <p class="ov-feature-note">免費下載介面已預留，正式發布包上線後開放。</p>
+          <p class="ov-feature-note">下載即將開放。</p>
         </div>
       </section>
       <!-- 產品網格 (暫時隱藏) -->

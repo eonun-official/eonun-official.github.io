@@ -1,213 +1,233 @@
-/* ===== Overteon 详情页：瑞士 / 包豪斯 =====
-   左侧编号栏 + 右侧内容栏；无圆角/渐变/阴影，1px 网格线，单一强调色。 */
-.ov-top {
-  background: #121212;
-  padding: 0;
+/* Overteon 详情页 — 独立浅色版面
+   与站点深色主题完全隔离；无圆角 / 渐变 / 阴影 / 玻璃质感。 */
+body.page-overteon {
+  background-color: #f4f3ef !important;
+  color: #111111 !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  padding-top: 0 !important;
 }
-.ov-doc {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px 90px;
-  color: #ffffff;
-  font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+body.page-overteon a { color: inherit; text-decoration: none; }
+body.page-overteon .ov-doc,
+body.page-overteon .ov-nav,
+body.page-overteon .ov-foot {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
-.ov-titlebar {
+body.page-overteon .ov-nav {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  border-top: 3px solid #ffffff;
-  padding: 14px 0 30px;
-  margin-top: 150px;
-}
-.ov-titlebar h1 {
-  margin: 0;
-  font-size: clamp(3rem, 11vw, 7.5rem);
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: -0.055em;
-}
-.ov-titlebar .ov-meta {
-  color: #8d8d8d;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-align: right;
-  line-height: 1.8;
-}
-.ov-row {
-  display: grid;
-  grid-template-columns: 2fr 10fr;
-  column-gap: 24px;
-  border-top: 1px solid #4a4a4a;
-  padding: 22px 0;
-}
-.ov-row-label {
-  color: #ff4d8d;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding-top: 5px;
-}
-.ov-row-body {
-  min-width: 0;
-}
-.ov-row-body p {
-  margin: 0 0 14px;
-  color: #d4d4d4;
-  font-size: 1rem;
-  line-height: 1.72;
-}
-.ov-row-body p:last-child { margin-bottom: 0; }
-.ov-row-body strong { color: #ffffff; }
-.ov-hero {
-  margin: 0;
-  padding: 24px 0 40px;
-  border-top: 1px solid #4a4a4a;
-}
-.ov-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #101010;
-}
-.ov-hero figcaption {
-  margin-top: 10px;
-  color: #767676;
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-}
-.ov-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 24px;
-}
-.ov-tile {
-  border-top: 1px solid #3a3a3a;
-  padding: 18px 0 26px;
-}
-.ov-tile h3 {
-  margin: 0 0 10px;
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.ov-tile h3 span {
-  display: block;
-  margin-bottom: 12px;
-  color: #ff4d8d;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-}
-.ov-tile p {
-  margin: 0;
-  color: #bcbcbc;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-.ov-shot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
   align-items: center;
-  border-top: 1px solid #3a3a3a;
-  padding: 20px 0;
+  gap: 24px;
+  padding: 24px 36px;
+  border-bottom: 1px solid #111111;
 }
-.ov-shot:nth-child(even) img { order: 2; }
-.ov-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #101010;
+body.page-overteon .ov-nav-brand {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
 }
-.ov-shot h3 {
-  margin: 0 0 8px;
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.ov-shot h3 span {
-  display: block;
-  margin-bottom: 10px;
-  color: #ff4d8d;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-}
-.ov-shot p {
-  margin: 0;
-  color: #bcbcbc;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-.ov-actions {
+body.page-overteon .ov-nav-links {
   display: flex;
+  gap: 26px;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 22px 0 0;
 }
-.ov-btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 0;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
+body.page-overteon .ov-nav-links a {
+  color: #444444;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-decoration: none;
+}
+body.page-overteon .ov-doc { padding: 0 36px 90px; }
+body.page-overteon .ov-intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 30px;
+  padding: 100px 0 0;
+}
+body.page-overteon .ov-intro-label {
+  grid-column: 1 / -1;
+  margin-bottom: 28px;
+  color: #6b6b6b;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+body.page-overteon .ov-intro h1 {
+  grid-column: 1 / 9;
+  margin: 0;
+  color: #111111;
+  font-size: clamp(4rem, 11vw, 8.5rem);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+}
+body.page-overteon .ov-intro-side {
+  grid-column: 10 / -1;
+  align-self: end;
+  border-top: 1px solid #111111;
+  padding-top: 16px;
+  color: #444444;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 2.1;
+}
+body.page-overteon .ov-intro-desc {
+  grid-column: 1 / 8;
+  margin: 42px 0 0;
+  color: #333333;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+body.page-overteon .ov-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+body.page-overteon .ov-btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-align: center;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
 }
-.ov-btn.primary {
-  background: #ff4d8d;
-  border: 1px solid #ff4d8d;
-  color: #0d0d0d;
-}
-.ov-btn.primary:hover { background: #ffffff; border-color: #ffffff; }
-.ov-btn.ghost {
-  background: transparent;
-  border: 1px solid #7a7a7a;
-  color: #ffffff;
-}
-.ov-btn.ghost:hover { background: #ffffff; color: #0d0d0d; border-color: #ffffff; }
-.ov-note {
-  margin-top: 16px !important;
-  color: #767676 !important;
-  font-size: 0.75rem !important;
-  letter-spacing: 0.03em;
-}
-.ov-spec {
+body.page-overteon .ov-btn.primary { background: #111111; border: 1px solid #111111; color: #ffffff; }
+body.page-overteon .ov-btn.ghost { background: transparent; border: 1px solid #111111; color: #111111; }
+body.page-overteon .ov-note { margin: 14px 0 0; color: #8a8a8a; font-size: 0.72rem; }
+body.page-overteon .ov-hero { margin: 64px 0 0; }
+body.page-overteon .ov-hero img {
+  display: block;
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
+  height: auto;
+  background: #e6e5e0;
+  border: 1px solid #d6d4ce;
 }
-.ov-spec th,
-.ov-spec td {
-  border-bottom: 1px solid #3a3a3a;
+body.page-overteon .ov-hero figcaption {
+  margin-top: 10px;
+  color: #8a8a8a;
+  font-size: 0.7rem;
+}
+body.page-overteon .ov-block {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 30px;
+  border-top: 1px solid #111111;
+  padding: 28px 0 0;
+  margin-top: 64px;
+}
+body.page-overteon .ov-block-num {
+  grid-column: 1 / 3;
+  padding-top: 6px;
+  color: #6b6b6b;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+}
+body.page-overteon .ov-block-body { grid-column: 3 / -1; min-width: 0; padding-bottom: 48px; }
+body.page-overteon .ov-block h2 {
+  margin: 0 0 20px;
+  color: #111111;
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+body.page-overteon .ov-block p { margin: 0 0 14px; color: #333333; font-size: 0.95rem; line-height: 1.75; }
+body.page-overteon .ov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 30px;
+  margin-top: 24px;
+}
+body.page-overteon .ov-tile { border-top: 1px solid #d6d4ce; padding: 16px 0 26px; }
+body.page-overteon .ov-tile h3 { margin: 0 0 10px; color: #111111; font-size: 0.95rem; font-weight: 600; }
+body.page-overteon .ov-tile h3 span {
+  display: block;
+  margin-bottom: 12px;
+  color: #8a8a8a;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+}
+body.page-overteon .ov-tile p { margin: 0; color: #555555; font-size: 0.82rem; line-height: 1.6; }
+body.page-overteon .ov-shots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 30px;
+  row-gap: 36px;
+  margin-top: 24px;
+}
+body.page-overteon .ov-shot { margin: 0; }
+body.page-overteon .ov-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e6e5e0;
+  border: 1px solid #d6d4ce;
+}
+body.page-overteon .ov-shot figcaption {
+  margin-top: 10px;
+  color: #6b6b6b;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+body.page-overteon .ov-shot figcaption strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #111111;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+body.page-overteon .ov-spec { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 0.88rem; }
+body.page-overteon .ov-spec th,
+body.page-overteon .ov-spec td {
+  border-bottom: 1px solid #d6d4ce;
   padding: 12px 0;
   text-align: left;
   vertical-align: top;
   font-weight: 400;
 }
-.ov-spec th {
-  width: 28%;
-  color: #8d8d8d;
-  font-size: 0.75rem;
+body.page-overteon .ov-spec th {
+  width: 24%;
+  color: #6b6b6b;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.ov-spec td { color: #d4d4d4; }
+body.page-overteon .ov-spec td { color: #333333; }
+body.page-overteon .ov-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 36px 44px;
+  border-top: 1px solid #111111;
+  color: #6b6b6b;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 @media (max-width: 1100px) {
-  .ov-doc { padding: 0 14px 60px; }
-  .ov-titlebar { margin-top: 130px; flex-direction: column; align-items: flex-start; gap: 12px; padding-bottom: 22px; }
-  .ov-titlebar .ov-meta { text-align: left; }
-  .ov-row { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
-  .ov-grid { grid-template-columns: 1fr; }
-  .ov-shot { grid-template-columns: 1fr; gap: 10px; }
-  .ov-shot:nth-child(even) img { order: 0; }
-  .ov-spec th { width: 40%; }
-  .ov-btn { flex: 1 1 auto; }
+  body.page-overteon .ov-nav { padding: 18px 20px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  body.page-overteon .ov-doc { padding: 0 20px 60px; }
+  body.page-overteon .ov-intro { padding-top: 64px; }
+  body.page-overteon .ov-intro h1,
+  body.page-overteon .ov-intro-side,
+  body.page-overteon .ov-intro-desc,
+  body.page-overteon .ov-actions { grid-column: 1 / -1; }
+  body.page-overteon .ov-intro-side { margin-top: 24px; }
+  body.page-overteon .ov-intro-desc { margin-top: 28px; }
+  body.page-overteon .ov-block { grid-template-columns: 1fr; gap: 12px; }
+  body.page-overteon .ov-block-num,
+  body.page-overteon .ov-block-body { grid-column: 1 / -1; }
+  body.page-overteon .ov-grid,
+  body.page-overteon .ov-shots { grid-template-columns: 1fr; }
+  body.page-overteon .ov-foot { padding: 20px 20px 36px; }
 }

@@ -1,7 +1,7 @@
 ---
 title: "Eonun"
 description: "Eonun store: Overteon, a free closed-source harmonic-injection EQ effect for Windows VST3."
-body_class: "ma0 avenir bg-near-white development is-section is-section"
+body_class: "ma0 avenir bg-near-white development is-section is-section page-shop-overteon"
 extra_css:
   - css/shop-page.css
   - css/overteon-card.css
@@ -202,27 +202,25 @@ fetch('/data/trance_mixing_slogans_en.txt')
       </div>
     </div>
     <div class="shop-container">
-      <!-- Overteon standalone feature -->
+      <!-- Overteon -->
       <section class="ov-feature">
-        <div class="ov-feature-index"><span>01 / EONUN</span><strong>PLUG-IN · FREE</strong></div>
-        <a class="ov-feature-media" href="../overteon/index.html" title="View Overteon details">
-          <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" />
-        </a>
+        <div class="ov-feature-index"><span>EONUN / SOFTWARE</span><strong>FREEWARE</strong></div>
+        <a class="ov-feature-media" href="../overteon/index.html"><img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34" /></a>
         <div class="ov-feature-body">
           <p class="ov-feature-kicker">HARMONIC INJECTION EQ</p>
-          <h2 class="ov-feature-title">OVERTEON</h2>
+          <h2 class="ov-feature-title">Overteon</h2>
           <p class="ov-feature-sub">0.9.34 · WINDOWS VST3</p>
-          <p class="ov-feature-desc">A free, closed-source harmonic-injection EQ. It leaves the dry signal untouched and adds only newly shaped harmonics — density for your Trance without moving the original.</p>
+          <p class="ov-feature-desc">Dry signal untouched. Only newly generated harmonics are added. Sidechain EQ, saturation and harmonic extraction in one signal path.</p>
           <ul class="ov-feature-points">
-            <li data-n="01">Sidechain EQ / saturation / harmonic extraction / post EQ in one signal path</li>
-            <li data-n="02">CLASSIC / HARMONIC / SCHRANZ working modes</li>
-            <li data-n="03">Windows x64 · VST3 · WebView2 interface</li>
+            <li data-n="01">Windows 64-bit · VST3</li>
+            <li data-n="02">CLASSIC / HARMONIC / SCHRANZ</li>
+            <li data-n="03">Free · closed source</li>
           </ul>
           <div class="ov-feature-actions">
             <a href="../overteon/index.html" class="ov-feature-btn primary">Details</a>
-            <button type="button" class="ov-feature-btn ghost" data-overteon-download="overteon-0.9.34-win-x64" title="Download hook reserved until the release package is live">Free download</button>
+            <button type="button" class="ov-feature-btn ghost" data-overteon-download="overteon-0.9.34-win-x64">Free download</button>
           </div>
-          <p class="ov-feature-note">Download hook reserved; the link opens when the release package goes live.</p>
+          <p class="ov-feature-note">Download coming soon.</p>
         </div>
       </section>
       <!-- 产品网格 (暂时隐藏) -->
