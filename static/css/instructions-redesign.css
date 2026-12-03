@@ -12,7 +12,16 @@ body.page-instructions {
 }
 
 /* ---------- 视频顶到页头，零体积英雄层 ---------- */
+body.page-instructions,
+body.page-instructions html {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
 body.page-instructions header.cover-top {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
   height: 0 !important;
   min-height: 0 !important;
   padding: 0 !important;
@@ -20,6 +29,12 @@ body.page-instructions header.cover-top {
   background: none !important;
   background-color: transparent !important;
   overflow: visible !important;
+  z-index: 0 !important;
+}
+body.page-instructions #scroll-nav,
+body.page-instructions .nav-container {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 body.page-instructions header.cover-top .bg-black-60 {
   position: static !important;
