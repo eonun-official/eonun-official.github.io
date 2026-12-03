@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Eonun 首页正文 — 编辑式排版（无区块大标题，靠序号与留白分节）
+   仅首页引用；与首屏封面架同一套黑白/细字距语言
+   ========================================================================== */
+
+.hm {
+  --hm-ink: #ffffff;
+  --hm-dim: rgba(255, 255, 255, 0.58);
+  --hm-faint: rgba(255, 255, 255, 0.3);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 150px;
+  color: var(--hm-ink);
+  text-align: left !important;
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+.hm *,
+.hm *::before,
+.hm *::after { box-sizing: border-box; }
+
+.hm p { margin: 0; text-align: left !important; color: inherit; }
+.hm a { color: inherit; text-decoration: none; }
+.hm img {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  object-fit: cover;
+}
+.hm figure { margin: 0; }
+
+/* 序号：整套版面的节拍器 */
+.hm-num {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.38);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+
+/* 分节间距 */
+.hm-sec + .hm-sec { margin-top: 144px; }
+
+/* ---------- 01 报道 / 电台 ---------- */
+.hm-lead {
+  max-width: 760px;
+  font-size: 16px !important;
+  line-height: 2 !important;
+  color: var(--hm-dim) !important;
+  margin-bottom: 44px !important;
+}
+
+.hm-press {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.hm-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.hm-frame--tall { height: 100%; min-height: 380px; }
+.hm-frame--quad { height: 100%; }
+
+.hm-slider {
+  position: absolute;
+  inset: 0;
+}
+.hm-slider .slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out;
+}
+.hm-slider .slide img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+.hm-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  height: 100%;
+}
+.hm-quad img { aspect-ratio: 1 / 1; }
+
+.hm-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.hm-cap em {
+  font-style: normal;
+  letter-spacing: 0.14em;
+  color: var(--hm-faint);
+}
+
+/* ---------- 02 立场陈述 ---------- */
+.hm-statement {
+  font-size: clamp(26px, 3.2vw, 42px) !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.005em !important;
+  max-width: 1040px;
+  color: #ffffff !important;
+  text-wrap: pretty;
+}
+.hm-statement strong {
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 0.06em;
+}
+
+/* ---------- 03 身份 ---------- */
+.hm-roles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.hm-role h3 {
+  font-family: inherit !important;
+  font-size: 20px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  margin: 0 0 8px 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  max-width: none !important;
+  text-align: left !important;
+}
+.hm-role p {
+  font-size: 13.5px !important;
+  line-height: 1.85 !important;
+  color: var(--hm-dim) !important;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 04 服务 ---------- */
+.hm-services {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+.hm-service {
+  display: grid;
+  grid-template-columns: 52px 260px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.hm-service h3 {
+  font-family: inherit !important;
+  font-size: 23px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  margin: 0 0 10px 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  max-width: none !important;
+  text-align: left !important;
+}
+.hm-service p {
+  font-size: 14px !important;
+  line-height: 1.95 !important;
+  color: var(--hm-dim) !important;
+  max-width: 58ch;
+  padding-top: 2px;
+}
+
+/* ---------- 05 收听 ---------- */
+.hm-listen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.hm-player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+}
+.hm-player--spotify iframe { height: 420px; }
+.hm-crop {
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ffffff;
+  height: 420px;
+}
+.hm-crop iframe {
+  height: 452px !important;
+  width: calc(100% + 14px);
+  margin: -20px 0 0 -10px;
+}
+
+/* ---------- 06 联系 ---------- */
+.hm-sec--contact {
+  text-align: center !important;
+  padding-top: 8px;
+}
+.hm-contact-line {
+  font-size: clamp(26px, 3vw, 40px) !important;
+  line-height: 1.45 !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  margin: 0 0 14px !important;
+}
+.hm-contact-sub {
+  font-size: 15px !important;
+  color: var(--hm-dim) !important;
+  text-align: center !important;
+  margin: 0 0 32px !important;
+}
+.hm-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border-radius: 40px;
+  background: #f2f2f2;
+  color: #0a0a0a !important;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.hm-btn:hover { background: #ffffff; transform: translateY(-1px); }
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 900px) {
+  .hm { padding: 0 16px 80px; }
+  .hm-sec + .hm-sec { margin-top: 68px; }
+  .hm-press { grid-template-columns: 1fr; gap: 18px; }
+  .hm-frame--tall { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .hm-roles { grid-template-columns: 1fr 1fr; gap: 22px; }
+  .hm-services { gap: 32px; }
+  .hm-service { grid-template-columns: 1fr; gap: 8px; }
+  .hm-service p { max-width: none; }
+  .hm-listen { grid-template-columns: 1fr; gap: 18px; }
+  .hm-player--spotify iframe { height: 352px; }
+  .hm-crop { height: 352px; }
+  .hm-crop iframe { height: 384px !important; }
+  .hm-statement { font-size: clamp(20px, 5.6vw, 26px); }
+  .hm-lead { margin-bottom: 28px !important; }
+}
