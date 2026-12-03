@@ -399,7 +399,7 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     <p>Polar Impact 團隊策劃</p>
   </div>
 </div>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="國內外認可--合作背書">國內外認可 · 合作背書</h2>
 <div class="cred-wrap">
     <div class="cred-col">
@@ -452,14 +452,14 @@ fetch('/data/trance_mixing_slogans_hant.txt')
   .work-embed--163 { height: 430px; }
   .work-note { color: #999999; text-align: center; margin-top: 14px; font-size: 13px; }
   .work-note a { color: #ffffff; text-decoration: none; }
-  .contact-cta { max-width: 640px; margin: 60px auto 20px; padding: 50px 20px 0; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  .contact-cta { max-width: 640px; margin: 60px auto 20px; padding: 50px 20px 0; text-align: center; }
   .contact-cta h3 { color: #fff; font-size: 22px; margin: 0 0 18px 0; letter-spacing: 1px; }
   .contact-cta > p { color: #999999; font-size: 14px; margin: 0 0 30px 0; line-height: 1.7; }
   .cta-pill { background: #f2f2f2; color: #0a0a0a; padding: 12px 34px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block; transition: background 0.25s ease, transform 0.25s ease; }
   .cta-pill:hover { background: #ffffff; transform: translateY(-2px); }
   .collab-block { max-width: 900px; margin: 60px auto; text-align: center; }
   .collab-title { color: #fff; font-size: 20px; margin: 0 0 26px 0; letter-spacing: 1px; }
-  .collab-strip { display: flex; justify-content: center; flex-wrap: wrap; border-top: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+  .collab-strip { display: flex; justify-content: center; flex-wrap: wrap; }
   .collab-item { padding: 16px 30px; font-size: 15px; color: #f2f2f2; }
   .collab-item + .collab-item { border-left: 1px solid rgba(255, 255, 255, 0.12); }
   .collab-item em { font-style: normal; color: #777777; font-size: 13px; }
@@ -467,7 +467,7 @@ fetch('/data/trance_mixing_slogans_hant.txt')
 </style>
 <style>
   /* ===== 核心身份：署名條設計（2026-09-27 v2，credit strip 取代卡片盒） ===== */
-  .identity-strip { max-width: 900px; margin: 50px auto; border-top: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 1px solid rgba(255, 255, 255, 0.18); display: flex; }
+  .identity-strip { max-width: 900px; margin: 50px auto; display: flex; }
   .identity-item { flex: 1; min-width: 0; padding: 30px 18px; text-align: center; }
   .identity-item + .identity-item { border-left: 1px solid rgba(255, 255, 255, 0.12); }
   .identity-item h3 { color: #fff; margin: 0 0 8px 0; font-size: 18px; font-weight: 600; letter-spacing: 1px; overflow-wrap: anywhere; }
@@ -589,7 +589,7 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     #index-slogan { text-align: center !important; }
   }
 </style>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="核心服務">核心服務</h2>
 <div class="service-wrap">
   <h3 class="block-subtitle">從 Demo 到發行，全鏈路支持</h3>
@@ -608,7 +608,7 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     </div>
   </div>
 </div>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="近期作品--聲波現場">近期作品 · 聲波現場</h2>
 <div class="works-wrap">
   <h3 class="block-subtitle">Listen to the Sound</h3>
@@ -634,7 +634,7 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     </div>
   </div>
 </div>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="聯繫我--共創-trance-能量">聯繫我 · 共創 Trance 能量</h2>
 <div class="contact-cta">
   <h3>混音需求 · 合作諮詢 · DJ Booking</h3>

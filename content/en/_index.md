@@ -399,7 +399,7 @@ fetch('/data/trance_mixing_slogans_en.txt')
     <p>Programme curator at Polar Impact</p>
   </div>
 </div>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="recognition--endorsements">Recognition · Endorsements</h2>
 <div class="cred-wrap">
     <div class="cred-col">
@@ -452,14 +452,14 @@ fetch('/data/trance_mixing_slogans_en.txt')
   .work-embed--163 { height: 430px; }
   .work-note { color: #999999; text-align: center; margin-top: 14px; font-size: 13px; }
   .work-note a { color: #ffffff; text-decoration: none; }
-  .contact-cta { max-width: 640px; margin: 60px auto 20px; padding: 50px 20px 0; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  .contact-cta { max-width: 640px; margin: 60px auto 20px; padding: 50px 20px 0; text-align: center; }
   .contact-cta h3 { color: #fff; font-size: 22px; margin: 0 0 18px 0; letter-spacing: 1px; }
   .contact-cta > p { color: #999999; font-size: 14px; margin: 0 0 30px 0; line-height: 1.7; }
   .cta-pill { background: #f2f2f2; color: #0a0a0a; padding: 12px 34px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block; transition: background 0.25s ease, transform 0.25s ease; }
   .cta-pill:hover { background: #ffffff; transform: translateY(-2px); }
   .collab-block { max-width: 900px; margin: 60px auto; text-align: center; }
   .collab-title { color: #fff; font-size: 20px; margin: 0 0 26px 0; letter-spacing: 1px; }
-  .collab-strip { display: flex; justify-content: center; flex-wrap: wrap; border-top: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+  .collab-strip { display: flex; justify-content: center; flex-wrap: wrap; }
   .collab-item { padding: 16px 30px; font-size: 15px; color: #f2f2f2; }
   .collab-item + .collab-item { border-left: 1px solid rgba(255, 255, 255, 0.12); }
   .collab-item em { font-style: normal; color: #777777; font-size: 13px; }
@@ -467,7 +467,7 @@ fetch('/data/trance_mixing_slogans_en.txt')
 </style>
 <style>
   /* ===== 核心身份：署名条设计（2026-09-27 v2，credit strip 取代卡片盒） ===== */
-  .identity-strip { max-width: 900px; margin: 50px auto; border-top: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 1px solid rgba(255, 255, 255, 0.18); display: flex; }
+  .identity-strip { max-width: 900px; margin: 50px auto; display: flex; }
   .identity-item { flex: 1; min-width: 0; padding: 30px 18px; text-align: center; }
   .identity-item + .identity-item { border-left: 1px solid rgba(255, 255, 255, 0.12); }
   .identity-item h3 { color: #fff; margin: 0 0 8px 0; font-size: 18px; font-weight: 600; letter-spacing: 1px; overflow-wrap: anywhere; }
@@ -589,7 +589,7 @@ fetch('/data/trance_mixing_slogans_en.txt')
     #index-slogan { text-align: center !important; }
   }
 </style>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="core-services">Core Services</h2>
 <div class="service-wrap">
   <h3 class="block-subtitle">From demo to release, every step covered</h3>
@@ -608,7 +608,7 @@ fetch('/data/trance_mixing_slogans_en.txt')
     </div>
   </div>
 </div>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="recent-works--sonic-stage">Recent Works · Sonic Stage</h2>
 <div class="works-wrap">
   <h3 class="block-subtitle">Listen to the Sound</h3>
@@ -634,7 +634,7 @@ fetch('/data/trance_mixing_slogans_en.txt')
     </div>
   </div>
 </div>
-<div style="height: 1px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="contact--lets-create-trance-energy">Contact · Let&rsquo;s Create Trance Energy</h2>
 <div class="contact-cta">
   <h3>Mixing Needs · Collaboration Inquiries · DJ Booking</h3>
