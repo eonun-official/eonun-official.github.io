@@ -61,9 +61,9 @@
 
 .hm-press {
   display: grid;
-  grid-template-columns: 5fr 7fr;
+  grid-template-columns: 1fr 1fr;
   gap: 26px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .hm-frame {
@@ -73,8 +73,9 @@
   background: #0d0d0d;
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
-.hm-frame--tall { height: 100%; min-height: 380px; }
-.hm-frame--quad { height: 100%; }
+/* 报道图本身是 800×800 方图，容器就按 1:1 收，不留上下空白 */
+.hm-frame--tall { aspect-ratio: 1 / 1; }
+.hm-frame--quad { height: auto; }
 
 .hm-slider {
   position: absolute;
@@ -92,7 +93,7 @@
 .hm-slider .slide img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .hm-quad {
@@ -118,6 +119,21 @@
   font-style: normal;
   letter-spacing: 0.14em;
   color: var(--hm-faint);
+}
+
+.hm-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.45) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.hm-link:hover {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 /* ---------- 02 立场陈述 ---------- */
@@ -262,7 +278,7 @@
   .hm { padding: 0 16px 80px; }
   .hm-sec + .hm-sec { margin-top: 68px; }
   .hm-press { grid-template-columns: 1fr; gap: 18px; }
-  .hm-frame--tall { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .hm-frame--tall { aspect-ratio: 1 / 1; }
   .hm-roles { grid-template-columns: 1fr 1fr; gap: 22px; }
   .hm-services { gap: 32px; }
   .hm-service { grid-template-columns: 1fr; gap: 8px; }

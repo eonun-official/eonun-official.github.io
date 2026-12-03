@@ -273,6 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <a class="slide" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/4.webp" alt="RIIR Music 艺人专访 4" loading="lazy" decoding="async"></a>
 </div></div>
 <figcaption class="hm-cap"><span>独家报道</span><em>RIIR Music · UK</em></figcaption>
+<a class="hm-link" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener">阅读专访原文 &#8599;</a>
 </figure>
 <figure>
 <div class="hm-frame hm-frame--quad"><div class="hm-quad">
