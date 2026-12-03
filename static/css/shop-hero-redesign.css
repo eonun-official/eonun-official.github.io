@@ -58,41 +58,10 @@ body.page-shop-overteon header.about-header #about-frost {
   display: none !important;
 }
 
-/* ---------- 随机 slogan：保留原脚本与动画；以绿线区域中心点为轴居中显示 ---------- */
-body.page-shop-overteon header.about-header .tc-l {
-  display: block !important;
-  position: absolute !important;
-  top: 256px !important;
-  left: calc(50% + 224px) !important;
-  right: auto !important;
-  width: min(46vw, 560px) !important;
-  height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  transform: translateX(-50%) !important;
-  text-align: center !important;
-  z-index: 2 !important;
-  pointer-events: none;
-}
+/* ---------- 随机 slogan：保留原脚本与动画；DOM 已移入 hero-subtitle，与首行小字同一行 ---------- */
+body.page-shop-overteon header.about-header .tc-l,
 body.page-shop-overteon header.about-header .tc-l .mb0.lh-title {
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  position: relative !important;
-  background: transparent !important;
-}
-body.page-shop-overteon #index-slogan {
-  display: block !important;
-  position: relative !important;
-  top: 0 !important;
-  left: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-  color: var(--shop-ink) !important;
+  display: none !important;
 }
 
 /* ---------- 正文容器 ---------- */
@@ -144,7 +113,11 @@ body.page-shop-overteon .hero-title {
 
 /* ---------- Hero 小字：与 Music Services 完全同款 ---------- */
 body.page-shop-overteon .hero-subtitle {
-  max-width: 860px !important;
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  column-gap: clamp(24px, 4vw, 64px) !important;
+  align-items: center !important;
+  max-width: none !important;
   margin: 38px 0 0 !important;
 }
 body.page-shop-overteon .hero-subtitle p {
@@ -159,6 +132,27 @@ body.page-shop-overteon .hero-subtitle p {
 body.page-shop-overteon .hero-subtitle p:first-child {
   color: var(--shop-ink) !important;
   font-size: 22px !important;
+}
+body.page-shop-overteon .hero-subtitle > p:first-child {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+body.page-shop-overteon .hero-subtitle > p:nth-child(2) {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+body.page-shop-overteon .hero-subtitle #index-slogan {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  padding-right: clamp(16px, 3vw, 48px) !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+  color: var(--shop-ink) !important;
 }
 
 /* ---------- 内容区：与 1200px 正文栅格对齐 ---------- */
@@ -191,14 +185,14 @@ body.page-shop-overteon .shop-container {
   body.page-shop-overteon .hero-title {
     font-size: clamp(44px, 12vw, 68px) !important;
   }
-  body.page-shop-overteon header.about-header .tc-l {
-    top: 150px !important;
-    left: 50% !important;
-    right: auto !important;
-    width: calc(100% - 32px) !important;
-    transform: translateX(-50%) !important;
+  body.page-shop-overteon .hero-subtitle {
+    display: block !important;
   }
-  body.page-shop-overteon #index-slogan {
+  body.page-shop-overteon .hero-subtitle #index-slogan {
+    display: block !important;
+    margin-top: 18px !important;
+    padding-right: 0 !important;
+    text-align: center !important;
     white-space: normal !important;
   }
 }
