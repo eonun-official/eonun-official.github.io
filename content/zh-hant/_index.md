@@ -3,6 +3,10 @@ title: "Eonun Music | Eonun"
 description: "歡迎來到 Eonun 領域：Trance 製作、風格設計、母帶工程、美學與概念"
 body_class: "ma0 avenir bg-near-white development is-home"
 ---
+<style>
+  /* 覆盖 main.min.css 对 h2 的全局下边框 */
+  main h2 { border: 0 !important; padding-bottom: 0 !important; }
+</style>
 <header class="cover-top " style="position:relative; overflow:visible; background-color: rgba(255, 255, 255, 0.2); padding-bottom: 0;">
   <video autoplay muted loop playsinline preload="none" poster="/videos/THEME-poster.jpg" data-src="/videos/THEME.mp4" style="position:absolute; top:0; left:0; width:100%; height:113%; object-fit: cover; z-index:0;" id="header-video"></video>
   <div id="video-fallback" style="position:absolute; top:0; left:0; width:100%; height:113%; background: linear-gradient(135deg, #121212 0%, #181818 25%, #1e1e1e 50%, #222222 75%, rgba(255, 255, 255, 0.1) 100%); z-index:-1; display:none;"></div>
@@ -373,12 +377,7 @@ fetch('/data/trance_mixing_slogans_hant.txt')
 }
 </style>
       <main class="pb7" role="main" style="position: relative; z-index: 2;">
-<style>
-  /* 覆盖 main.min.css 对 h2 的全局下边框 */
-  main h2 { border: 0 !important; padding-bottom: 0 !important; }
-</style>
-
-        <article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray">
+<article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray">
     <!-- 無需額外標題，logo+隨機標語已佔頂部，直接上核心內容 -->
 <h2 id="用聲波定義-trance-的質感邊界">用聲波，定義 Trance 質感邊界</h2>
 <div style="max-width: 900px; margin: 40px auto; color: #ffffff; line-height: 1.8; font-size: 18px;">
