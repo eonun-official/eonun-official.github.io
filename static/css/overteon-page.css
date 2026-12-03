@@ -51,7 +51,7 @@ body.page-overteon .ov-doc > * { position: relative; z-index: 1; }
 body.page-overteon .ov-intro h1 {
   position: absolute !important;
   left: 0 !important;
-  top: 45% !important;
+  top: 51% !important;
   transform: translateY(-50%) !important;
   z-index: 3 !important;
   font-family: 'EDIX', 'Microsoft YaHei', sans-serif !important;
@@ -71,7 +71,7 @@ body.page-overteon .ov-intro h1 {
 /* ── 主视觉：网格 + 双轨迹 + 中心环 ── */
 body.page-overteon .ov-stage {
   position: relative;
-  height: 340px;
+  height: 300px;
   overflow: hidden;
   isolation: isolate;
   margin-left: calc(-1 * clamp(20px, 5vw, 88px));
@@ -86,19 +86,19 @@ body.page-overteon .ov-stage-track {
   height: 1px;
 }
 body.page-overteon .ov-stage-track.pink {
-  top: 47%;
+  top: 53.3%;
   background: #ff4d8d;
   box-shadow: 0 0 14px rgba(255, 77, 141, 0.6);
 }
 body.page-overteon .ov-stage-track.cyan {
-  top: 62%;
+  top: 70.3%;
   background: #1cd4c8;
   box-shadow: 0 0 14px rgba(28, 212, 200, 0.5);
 }
 body.page-overteon .ov-stage-ring {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 56.7%;
   width: 144px;
   height: 144px;
   margin: -72px 0 0 -72px;
@@ -129,7 +129,7 @@ body.page-overteon .ov-intro {
 body.page-overteon .ov-intro-label {
   position: absolute;
   left: 0;
-  top: calc(45% - 86px);
+  top: calc(51% - 86px);
   margin: 0;
   color: var(--trance-blue);
   font-size: 0.55rem;
@@ -139,7 +139,7 @@ body.page-overteon .ov-intro-label {
 body.page-overteon .ov-intro-side {
   position: absolute;
   right: 0;
-  top: calc(45% + 74px);
+  top: calc(51% + 74px);
   color: var(--trance-blue);
   font-size: 0.56rem;
   letter-spacing: 0.14em;
@@ -377,11 +377,11 @@ body.page-overteon .ov-shot img {
 }
 
 @media (max-width: 1100px) {
-  body.page-overteon .ov-stage { height: 280px; }
+  body.page-overteon .ov-stage { height: 250px; }
   body.page-overteon .ov-stage-ring { width: 104px; height: 104px; margin: -52px 0 0 -52px; }
   body.page-overteon .ov-doc { padding: 0 20px 60px; }
-  body.page-overteon .ov-intro-label { top: calc(45% - 70px); }
-  body.page-overteon .ov-intro-side { top: calc(45% + 62px); }
+  body.page-overteon .ov-intro-label { top: calc(50.4% - 70px); }
+  body.page-overteon .ov-intro-side { top: calc(50.4% + 62px); }
   body.page-overteon .ov-hero { grid-template-columns: 1fr; row-gap: 28px; }
   body.page-overteon .ov-block { grid-template-columns: 1fr; gap: 12px; }
   body.page-overteon .ov-block-num,
