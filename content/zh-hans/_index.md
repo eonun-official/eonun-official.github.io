@@ -379,7 +379,7 @@ fetch('/data/trance_mixing_slogans.txt')
 <div style="max-width: 900px; margin: 40px auto; color: #ffffff; line-height: 1.8; font-size: 18px;">
   专注于现代 Uplifting / Tech Trance 制作与母带工程，从卧室混音到国际平台发行，用<span style="font-weight: bold;">前沿的音乐审美理念</span>与<span style="font-weight: bold;">独家完备的理论体系</span>，让每首作品都具备国际级质感。
 </div>
-<div style="height: 2px; margin: 40px 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)); border-radius: 1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);"></div>
+<div style="height: 0; margin: 40px 0;"></div>
 <h2 id="核心身份">核心身份</h2>
 <div class="identity-strip">
   <div class="identity-item">
@@ -461,7 +461,7 @@ fetch('/data/trance_mixing_slogans.txt')
   .collab-title { color: #fff; font-size: 20px; margin: 0 0 26px 0; letter-spacing: 1px; }
   .collab-strip { display: flex; justify-content: center; flex-wrap: wrap; }
   .collab-item { padding: 16px 30px; font-size: 15px; color: #f2f2f2; }
-  .collab-item + .collab-item { border-left: 1px solid rgba(255, 255, 255, 0.12); }
+  .collab-item + .collab-item { }
   .collab-item em { font-style: normal; color: #777777; font-size: 13px; }
   .collab-desc { color: #999999; margin-top: 24px; font-size: 13px; line-height: 1.8; }
 </style>
@@ -469,7 +469,7 @@ fetch('/data/trance_mixing_slogans.txt')
   /* ===== 核心身份：署名条设计（2026-09-27 v2，credit strip 取代卡片盒） ===== */
   .identity-strip { max-width: 900px; margin: 50px auto; display: flex; }
   .identity-item { flex: 1; min-width: 0; padding: 30px 18px; text-align: center; }
-  .identity-item + .identity-item { border-left: 1px solid rgba(255, 255, 255, 0.12); }
+  .identity-item + .identity-item { }
   .identity-item h3 { color: #fff; margin: 0 0 8px 0; font-size: 18px; font-weight: 600; letter-spacing: 1px; overflow-wrap: anywhere; }
   .identity-item p { color: #999999; margin: 0; font-size: 13px; line-height: 1.7; }
   /* ===== 认可背书：桌面双栏与旧版视觉一致（300 + 600） ===== */
@@ -483,9 +483,9 @@ fetch('/data/trance_mixing_slogans.txt')
     /* 核心身份：2×2 井字分隔，任何屏宽下稳定对称 */
     .identity-strip { display: grid; grid-template-columns: 1fr 1fr; margin: 30px 0; }
     .identity-item { padding: 22px 10px; }
-    .identity-item + .identity-item { border-left: none; }
-    .identity-item:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.12); }
-    .identity-item:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .identity-item + .identity-item { border-left: 0; }
+    .identity-item:nth-child(odd) { }
+    .identity-item:nth-child(-n+2) { }
     .identity-item h3 { font-size: 15px; margin-bottom: 6px; }
     .identity-item p { font-size: 12px; }
     /* 认可背书：纵向堆叠； slider 方框随屏宽等比缩放； 四图改 2×2 不再细条 */
