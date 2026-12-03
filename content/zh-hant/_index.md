@@ -1,7 +1,7 @@
 ---
 title: "Eonun Music | Eonun"
 description: "歡迎來到 Eonun 領域：Trance 製作、風格設計、母帶工程、美學與概念"
-extra_css: ["css/eonun-booklet.css"]
+extra_css: ["css/eonun-booklet.css", "css/eonun-home-body.css"]
 body_class: "ma0 avenir bg-near-white development is-home"
 ---
 <style>
@@ -21,7 +21,7 @@ body_class: "ma0 avenir bg-near-white development is-home"
           color: #ffffff !important;
           font-size: 1.2em !important;
           font-weight: 800 !important;
-          letter-spacing: 0.5ch !important; /* 關鍵：縮窄爲0.5ch（原1ch的一半） */
+          letter-spacing: 0.5ch !important; /* 关键：缩窄为0.5ch（原1ch的一半） */
           text-shadow: 0 0 3px rgba(255,255,255,0.6) !important;
           position: relative;
           top: -1px;
@@ -85,7 +85,7 @@ body_class: "ma0 avenir bg-near-white development is-home"
             rgba(18,18,18,0.95));
         z-index: 1;
       }
-      /* 動態柔和流光效果 */
+      /* 动态柔和流光效果 */
       @keyframes softGlow {
         0%, 100% {
           filter: brightness(1) drop-shadow(0 1px 5px rgba(255, 255, 255, 0.2));
@@ -137,7 +137,7 @@ body_class: "ma0 avenir bg-near-white development is-home"
         z-index: -1;
         pointer-events: none;
       }
-      /* 初始狀態添加柔和發光效果 */
+      /* 初始状态添加柔和发光效果 */
       #header-logo.initial {
         animation: softGlow 7.2s ease-in-out infinite;
       }
@@ -261,269 +261,86 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
       <main class="pb7" role="main" style="position: relative; z-index: 2;">
-<article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray">
-<div class="cred-wrap">
-    <div class="cred-col">
-      <h3 class="cred-title">獨家報道</h3>
-      <div class="cred-frame">
-        <div id="slider" style="position: relative; width: 100%; height: 100%;">
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/1.webp" loading="lazy" decoding="async" alt="獨家報道1" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/2.webp" loading="lazy" decoding="async" alt="獨家報道2" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/3.webp" loading="lazy" decoding="async" alt="獨家報道3" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/4.webp" loading="lazy" decoding="async" alt="獨家報道4" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="cred-col cred-col-wide">
-      <h3 class="cred-title">AFTERHOURS 國際電臺特邀</h3>
-      <div class="cred-frame cred-frame-wide">
-        <div class="takeover-strip">
-          <img src="/images/Takeover1.webp" loading="lazy" decoding="async" alt="Takeover 1" class="takeover-img">
-          <img src="/images/Takeover2.webp" loading="lazy" decoding="async" alt="Takeover 2" class="takeover-img">
-          <img src="/images/Takeover3.webp" loading="lazy" decoding="async" alt="Takeover 3" class="takeover-img">
-          <img src="/images/Takeover4.webp" loading="lazy" decoding="async" alt="Takeover 4" class="takeover-img">
-        </div>
-      </div>
-    </div>
-  </div>
-<div style="max-width: 900px; margin: 40px auto; color: #ffffff; line-height: 1.8; font-size: 18px;">
-  專注於現代 Uplifting / Tech Trance 製作與母帶工程，從臥室混音到國際平臺發行，用<span style="font-weight: bold;">前沿的音樂審美理念</span>與<span style="font-weight: bold;">獨家完備的理論體系</span>，讓每首作品都具備國際級質感。
+<article class="hm">
+<section class="hm-sec hm-sec--press">
+<p class="hm-lead">長期與海外 Trance 廠牌及媒體保持合作：作品與藝人專訪入選 RIIR Music 專題報導，並受邀參與 AFTERHOURS 國際電台活動。</p>
+<div class="hm-press">
+<figure>
+<div class="hm-frame hm-frame--tall"><div class="hm-slider" id="slider">
+<a class="slide" style="opacity:1" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/1.webp" alt="RIIR Music 藝人專訪 1" loading="lazy" decoding="async"></a>
+<a class="slide" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/2.webp" alt="RIIR Music 藝人專訪 2" loading="lazy" decoding="async"></a>
+<a class="slide" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/3.webp" alt="RIIR Music 藝人專訪 3" loading="lazy" decoding="async"></a>
+<a class="slide" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/4.webp" alt="RIIR Music 藝人專訪 4" loading="lazy" decoding="async"></a>
+</div></div>
+<figcaption class="hm-cap"><span>獨家报道</span><em>RIIR Music · UK</em></figcaption>
+<a class="hm-link" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener">閱讀專訪原文 &#8599;</a>
+</figure>
+<figure>
+<div class="hm-frame hm-frame--quad"><div class="hm-quad">
+<img src="/images/Takeover1.webp" alt="AFTERHOURS 電台 Takeover 1" loading="lazy" decoding="async">
+<img src="/images/Takeover2.webp" alt="AFTERHOURS 電台 Takeover 2" loading="lazy" decoding="async">
+<img src="/images/Takeover3.webp" alt="AFTERHOURS 電台 Takeover 3" loading="lazy" decoding="async">
+<img src="/images/Takeover4.webp" alt="AFTERHOURS 電台 Takeover 4" loading="lazy" decoding="async">
+</div></div>
+<figcaption class="hm-cap"><span>AFTERHOURS 國際電台特邀</span><em>Guest Takeover</em></figcaption>
+</figure>
 </div>
-    <!-- 無需額外標題，logo+隨機標語已佔頂部，直接上核心內容 -->
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="核心身份">核心身份</h2>
-<div class="identity-strip">
-  <div class="identity-item">
-    <h3>Trance 製作人</h3>
-    <p>Uplifting / Tech Trance 爲主</p>
-  </div>
-  <div class="identity-item">
-    <h3>母帶工程師</h3>
-    <p>上百首榜單Trance作品專業母帶處理</p>
-  </div>
-  <div class="identity-item">
-    <h3>聯合創始人</h3>
-    <p>兼首任 Cooperation Trance A&amp;R</p>
-  </div>
-  <div class="identity-item">
-    <h3>廠牌 A&amp;R</h3>
-    <p>Polar Impact 團隊策劃</p>
-  </div>
+</section>
+<section class="hm-sec hm-sec--statement">
+<p class="hm-statement">專注於現代 Uplifting / Tech Trance 製作與母帶工程，從臥室混音到國際平台發行，用<strong>前沿的音樂審美理念</strong>與<strong>獨家完備的理論體系</strong>，讓每首作品都具備國際級質感。</p>
+</section>
+<section class="hm-sec hm-sec--roles">
+<div class="hm-roles">
+<div class="hm-role"><span class="hm-num">01</span><h3>Trance 製作人</h3><p>以 Uplifting / Tech Trance 為主</p></div>
+<div class="hm-role"><span class="hm-num">02</span><h3>母帶工程師</h3><p>上百首榜單 Trance 作品專業母帶處理</p></div>
+<div class="hm-role"><span class="hm-num">03</span><h3>聯合創始人</h3><p>兼任首任 Cooperation Trance A&amp;R</p></div>
+<div class="hm-role"><span class="hm-num">04</span><h3>廠牌 A&amp;R</h3><p>Polar Impact 團隊策劃</p></div>
 </div>
-<div style="height: 0; margin: 40px 0;"></div>
-<style>
-  /* ===== 主頁統一設計語言 v3（2026-09-27）：細線框 + 灰階層級 + 字距標題 ===== */
-  .block-subtitle { color: #fff; font-size: 21px; text-align: center; margin: 0 0 36px 0; letter-spacing: 1px; }
-  .service-wrap { max-width: 940px; margin: 60px auto; }
-  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .service-card { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 28px 26px; }
-  .service-card h4 { color: #fff; font-size: 17px; margin: 0 0 12px 0; letter-spacing: 0.5px; }
-  .service-card p { color: #999999; font-size: 13px; line-height: 1.75; margin: 0; }
-  .works-wrap { max-width: 1200px; margin: 60px auto; }
-  .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
-  .work-embed { width: 100%; border: none; border-radius: 12px; display: block; background: transparent; }
-  /* 網易雲裁切：放大並偏移 iframe，裁掉其自帶邊距/陰影/白框邊，內容貼邊呈現 */
-  .work-163-crop { height: 430px; overflow: hidden; border-radius: 12px; background: #ffffff; }
-  .work-embed--163 { width: calc(100% + 14px); height: 464px; margin: -20px 0 0 -10px; }
-  .work-embed--spotify { height: 430px; }
-  .work-embed--163 { height: 430px; }
-  .work-note { color: #999999; text-align: center; margin-top: 14px; font-size: 13px; }
-  .work-note a { color: #ffffff; text-decoration: none; }
-  .contact-cta { max-width: 640px; margin: 60px auto 20px; padding: 50px 20px 0; text-align: center; }
-  .contact-cta h3 { color: #fff; font-size: 22px; margin: 0 0 18px 0; letter-spacing: 1px; }
-  .contact-cta > p { color: #999999; font-size: 14px; margin: 0 0 30px 0; line-height: 1.7; }
-  .cta-pill { background: #f2f2f2; color: #0a0a0a; padding: 12px 34px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block; transition: background 0.25s ease, transform 0.25s ease; }
-  .cta-pill:hover { background: #ffffff; transform: translateY(-2px); }
-  .collab-block { max-width: 900px; margin: 60px auto; text-align: center; }
-  .collab-title { color: #fff; font-size: 20px; margin: 0 0 26px 0; letter-spacing: 1px; }
-  .collab-strip { display: flex; justify-content: center; flex-wrap: wrap; }
-  .collab-item { padding: 16px 30px; font-size: 15px; color: #f2f2f2; }
-  .collab-item + .collab-item { }
-  .collab-item em { font-style: normal; color: #777777; font-size: 13px; }
-  .collab-desc { color: #999999; margin-top: 24px; font-size: 13px; line-height: 1.8; }
-</style>
-<style>
-  /* ===== 核心身份：署名條設計（2026-09-27 v2，credit strip 取代卡片盒） ===== */
-  .identity-strip { max-width: 900px; margin: 50px auto; display: flex; }
-  .identity-item { flex: 1; min-width: 0; padding: 30px 18px; text-align: center; }
-  .identity-item + .identity-item { }
-  .identity-item h3 { color: #fff; margin: 0 0 8px 0; font-size: 18px; font-weight: 600; letter-spacing: 1px; overflow-wrap: anywhere; }
-  .identity-item p { color: #999999; margin: 0; font-size: 13px; line-height: 1.7; }
-  /* ===== 認可背書：桌面雙欄與舊版視覺一致（300 + 600） ===== */
-  .cred-wrap { max-width: 940px; margin: 60px auto; display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: stretch; }
-  .cred-title { color: #f2f2f2; font-size: 15px; letter-spacing: 2px; font-weight: 600; text-align: center; margin: 0 0 20px 0; }
-  .cred-frame { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255, 255, 255, 0.15); box-sizing: border-box; transition: border-color 0.3s ease; }
-  .cred-frame:hover { border-color: rgba(255, 255, 255, 0.4); }
-  .takeover-strip { display: flex; height: 100%; gap: 0; margin: 0; padding: 0; align-items: stretch; }
-  .takeover-img { height: 100%; object-fit: cover; display: block; margin: 0; padding: 0; border: none; flex-shrink: 1; min-width: 0; transition: transform 0.3s ease; }
-  @media (max-width: 1100px) {
-    /* 核心身份：2×2 井字分隔，任何屏寬下穩定對稱 */
-    .identity-strip { display: grid; grid-template-columns: 1fr 1fr; margin: 30px 0; }
-    .identity-item { padding: 22px 10px; }
-    .identity-item + .identity-item { border-left: 0; }
-    .identity-item:nth-child(odd) { }
-    .identity-item:nth-child(-n+2) { }
-    .identity-item h3 { font-size: 15px; margin-bottom: 6px; }
-    .identity-item p { font-size: 12px; }
-    /* 認可背書：縱向堆疊； slider 方框隨屏寬等比縮放； 四圖改 2×2 不再細條 */
-    .cred-wrap { grid-template-columns: 1fr; gap: 28px; margin: 30px 0; }
-    .cred-frame { height: auto; aspect-ratio: 1 / 1; }
-    .cred-frame-wide { aspect-ratio: auto; }
-    .takeover-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: auto; }
-    .takeover-img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
-    /* 統一設計語言 v3 移動端 */
-    .service-wrap, .works-wrap, .collab-block { margin: 30px 0; }
-    .service-grid { grid-template-columns: 1fr; gap: 14px; }
-    .service-card { padding: 22px 18px; }
-    .works-grid { grid-template-columns: 1fr; gap: 20px; }
-    .work-embed--spotify { height: 352px; }
-    .contact-cta { margin: 30px auto 10px; padding-top: 36px; }
-    .collab-item { padding: 13px 16px; font-size: 13px; }
-    .collab-item em { font-size: 11px; }
-  }
-</style>
+</section>
+<section class="hm-sec hm-sec--services">
+<div class="hm-services">
+<div class="hm-service"><span class="hm-num">01</span><h3>Trance 音樂工程</h3><p>機能、史詩與氛圍感，解決頻域衝突、動態失衡、聲場扁平，打造具備行業一流的混音，突出 Trance 核心張力。</p></div>
+<div class="hm-service"><span class="hm-num">02</span><h3>專業母帶處理</h3><p>提升響度、優化頻譜平衡、增強總線黏性，適配各大串流平台（Spotify / Beatport）。</p></div>
+<div class="hm-service"><span class="hm-num">03</span><h3>教學與發行指導</h3><p>透過一對四或一對一指導助力優質 Trance 作品走向全球市場。堅持無圈子化原則，確保藝人隱私，全程單線服務與資訊保密。</p></div>
+</div>
+</section>
+<section class="hm-sec hm-sec--listen">
+<div class="hm-listen">
+<div class="hm-player hm-player--spotify">
+<iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/artist/7ok2w55yMiwbUvrlVn9mBW?utm_source=generator" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify"></iframe>
+<a class="hm-cap" href="https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW" target="_blank" rel="noopener"><span>Spotify</span><em>更多作品 &#8599;</em></a>
+</div>
+<div class="hm-player">
+<div class="hm-crop"><iframe id="netease-player" src="https://music.163.com/outchain/player?type=0&id=17739007625&auto=0&height=430" loading="lazy" frameborder="no" marginwidth="0" marginheight="0" title="網易雲音樂"></iframe></div>
+<a class="hm-cap" href="https://music.163.com/playlist?id=17739007625" target="_blank" rel="noopener"><span>網易雲音樂</span><em>更多作品 &#8599;</em></a>
+</div>
+</div>
+</section>
+<section class="hm-sec hm-sec--contact">
+<p class="hm-contact-line">混音需求 · 合作諮詢 · DJ Booking</p>
+<p class="hm-contact-sub">歡迎 Trance 同好、製作人、活動方洽談合作，讓我們一起打造有力量的聲波</p>
+<a class="hm-btn" href="/contact/index.html">立即諮詢</a>
+</section>
+</article>
 <script>
-  const slides = document.querySelectorAll('#slider .slide');
-  let currentIndex = 0;
-  function showSlide(index) {
-    slides.forEach((slide, i) => {
-      slide.style.opacity = i === index ? '1' : '0';
-    });
-  }
-  function nextSlide() {
-    currentIndex = (currentIndex + 1) % slides.length;
-    showSlide(currentIndex);
-  }
-  showSlide(0);
-  setInterval(nextSlide, 5000);
+(function () {
+  var slides = document.querySelectorAll('#slider .slide');
+  if (!slides.length) return;
+  var i = 0;
+  function show(n) { Array.prototype.forEach.call(slides, function (s, k) { s.style.opacity = k === n ? '1' : '0'; }); }
+  show(0);
+  setInterval(function () { i = (i + 1) % slides.length; show(i); }, 5000);
+})();
 </script>
-<style>
-  a[href*="r2rmusic.com"].slide:hover img {
-    transform: scale(1.05);
-    box-shadow: 0 6px 24px rgba(255, 255, 255, 0.5);
+<script>
+/* 网易云外链播放器：移动端会被 302 到 http 造成混合内容拦截，按 UA 直取 https 移动版 */
+(function () {
+  var f = document.getElementById('netease-player');
+  if (f && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    f.src = 'https://music.163.com/m/outchain/player?type=0&id=17739007625&auto=0&height=430';
   }
-  div[style*="display: flex; height: 100%; width: 100%;"] a:hover img {
-    transform: scale(1.05);
-    transition: transform 0.3s ease;
-  }
-</style>
-<div class="collab-block">
-  <h3 class="collab-title">與世界級 Trance 力量並肩</h3>
-  <div class="collab-strip">
-    <span class="collab-item">RIIR Music <em>(UK)</em></span>
-  </div>
-  <p class="collab-desc">長期與海外 Trance 廠牌及媒體保持合作：作品與藝人專訪入選 RIIR Music 專題報道，並受邀參與 AFTERHOURS 國際電臺活動。</p>
-</div>
-<style>
-  a[href*="r2rmusic.com"] div:hover img {
-    transform: scale(1.05);
-  }
-  a[href*="r2rmusic.com"] div:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
-  }
-  /* 區塊小標題固定純白，不隨全站調色變色 */
-  article h2:not(.fw1) {
-    background: none !important;
-    -webkit-text-fill-color: #ffffff !important;
-    color: #ffffff !important;
-  }
-  /* ===== 移動端適配（≤768px 生效，桌面排版不變） ===== */
-  @media (max-width: 1100px) {
-    /* 頂部導航：壓縮間距、允許換行 */
-    #scroll-nav { padding: 10px 20px !important; }
-    #scroll-nav .flex-l { flex-wrap: wrap; row-gap: 2px; }
-    #scroll-nav ul { gap: 6px !important; flex-wrap: wrap; justify-content: center; }
-    #scroll-nav ul li a { font-size: 12px !important; padding: 3px 5px !important; }
-    /* Hero：收緊上距、標語降字號 */
-    .tc-l h2.fw1 { font-size: 1rem !important; line-height: 1.5 !important; }
-    /* 區塊標題與正文邊距：正文基準字號隨屏寬等比縮放（下限=小米14 現值） */
-    article { padding-left: 14px !important; padding-right: 14px !important; font-size: clamp(15px, 3.85vw, 18px) !important; }
-    article h2:not(.fw1) { font-size: 1.3em !important; }
-    div[style*="font-size: 18px"] { font-size: clamp(15px, 3.85vw, 18px) !important; }
-    .block-subtitle { font-size: clamp(16px, 4.1vw, 21px); margin-bottom: 24px; }
-    .collab-title { font-size: clamp(17px, 4.4vw, 20px); }
-    .contact-cta h3 { font-size: clamp(18px, 4.6vw, 22px); }
-    .service-card h4 { font-size: clamp(15px, 4vw, 17px); }
-    .identity-item h3 { font-size: clamp(15px, 4vw, 18px); }
-    .identity-item p { font-size: clamp(12px, 3.2vw, 13px); }
-    /* 段落分隔線邊距 */
-    div[style*="height: 1px"][style*="margin: 40px 0"] { margin: 24px 0 !important; }
-    /* 語言切換器與調色盤不擋內容 */
-    #lang-switch { left: 10px; bottom: 10px; }
-    #lang-switch button { padding: 4px 9px; font-size: 11px; }
-    #palette-toggle { right: 10px; bottom: 10px; }
-  }
-</style>
-<style>
-  /* ===== 移動端專屬居中（僅 ≤768px 生效，桌面端零影響）===== */
-  @media (max-width: 1100px) {
-    /* 大 logo：主題 img{display:inline-block!important} 會頂掉塊級，必須同樣 !important 才能居中 */
-    #header-logo { display: block !important; margin-left: auto !important; margin-right: auto !important; }
-    /* 標語：全局 p{text-align:left!important} 會搶走居中，用 ID 優先級壓回 */
-  }
-</style>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="核心服務">核心服務</h2>
-<div class="service-wrap">
-  <h3 class="block-subtitle">從 Demo 到發行，全鏈路支持</h3>
-  <div class="service-grid">
-    <div class="service-card">
-      <h4>Trance 音樂工程</h4>
-      <p>機能、史詩與氛圍感，解決頻域衝突、動態失衡、聲場扁平，打造具備行業一流的混音，突出 Trance 核心張力。</p>
-    </div>
-    <div class="service-card">
-      <h4>專業母帶處理</h4>
-      <p>提升響度、優化頻譜平衡、增強總線粘合度，適配各大流媒體平臺（Spotify/Beatport）。</p>
-    </div>
-    <div class="service-card">
-      <h4>教學與發行指導</h4>
-      <p>通過一對四或一對一指導助力優質 Trance 作品走向全球市場。堅持無圈子化原則，確保藝人隱私全程提供單線服務與信息保密。</p>
-    </div>
-  </div>
-</div>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="近期作品--聲波現場">近期作品 · 聲波現場</h2>
-<div class="works-wrap">
-  <h3 class="block-subtitle">Listen to the Sound</h3>
-  <div class="works-grid">
-    <div style="width: 100%;">
-      <iframe data-testid="embed-iframe" class="work-embed work-embed--spotify" src="https://open.spotify.com/embed/artist/7ok2w55yMiwbUvrlVn9mBW?utm_source=generator" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      <p class="work-note">更多作品 → <a href="https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW" target="_blank" style="color: #ffffff; text-decoration: none;">Spotify</a></p>
-    </div>
-    <div style="width: 100%;">
-      <div class="work-163-crop">
-        <iframe id="netease-player" class="work-embed work-embed--163" src="https://music.163.com/outchain/player?type=0&id=17739007625&auto=0&height=430" loading="lazy" frameborder="no" marginwidth="0" marginheight="0"></iframe>
-      </div>
-      <script>
-      /* 網易雲外鏈播放器：移動端會被 302 到 http 造成混合內容攔截，按 UA 直取 https 移動版 */
-      (function () {
-        var f = document.getElementById('netease-player');
-        if (f && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-          f.src = 'https://music.163.com/m/outchain/player?type=0&id=17739007625&auto=0&height=430';
-        }
-      })();
-      </script>
-      <p class="work-note">更多作品 → <a href="https://music.163.com/playlist?id=17739007625" target="_blank" style="color: #ffffff; text-decoration: none;">網易雲音樂</a></p>
-    </div>
-  </div>
-</div>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="聯繫我--共創-trance-能量">聯繫我 · 共創 Trance 能量</h2>
-<div class="contact-cta">
-  <h3>混音需求 · 合作諮詢 · DJ Booking</h3>
-  <p>歡迎 Trance 同好、製作人、活動方洽談合作，讓我們一起打造有力量的聲波</p>
-  <a class="cta-pill" href="/contact/index.html">立即諮詢</a>
-</div>
-  </article>
+})();
+</script>
       </main>
       <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
   <div class="flex justify-between">

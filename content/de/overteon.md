@@ -1,6 +1,6 @@
 ---
-title: "Overteon — 谐波注入 EQ | Eonun"
-description: "Overteon 0.9.34：免费的 Windows VST3 谐波注入 EQ。"
+title: "Overteon — Harmonischer Injektions-EQ | Eonun"
+description: "Overteon 0.9.34: ein kostenloser harmonischer Injektions-EQ für Windows VST3."
 body_class: "ma0 avenir bg-near-white development is-section is-section page-overteon"
 extra_css:
   - css/overteon-page.css
@@ -72,60 +72,60 @@ extra_css:
     <section class="ov-hero">
       <div class="ov-hero-copy">
         <p class="ov-hero-kicker">HARMONIC INJECTION EQ</p>
-        <h2 class="ov-hero-title">不破坏动态，<br />只叠加新生成的谐波。<br />但是同时也是<span class="ov-hero-red">暴力失真</span>的<span class="ov-hero-green">多面手</span>。</h2>
-        <p class="ov-hero-description">侧链 EQ 决定饱和器听到的频率，系统提取新产生的谐波，再用反向 EQ 抵消线性分量。最后，纯谐波层与延迟对齐的干声相加——密度可以增加，原信号始终干净保留。</p>
+        <h2 class="ov-hero-title">Ohne die Dynamik anzutasten,<br />lagert es ausschließlich neu erzeugte Obertöne hinzu.<br />Zugleich ist es ein <span class="ov-hero-red">brutales Verzerrungs</span>-<span class="ov-hero-green">Multitalent</span>.</h2>
+        <p class="ov-hero-description">Der Sidechain-EQ bestimmt, was der Saturator hört. Das System extrahiert neu erzeugte Obertöne und hebt den linearen Anteil mit einem inversen EQ auf. Zum Schluss wird die reine Oberton-Schicht mit einem zeitlich ausgerichteten Trockensignal addiert – mehr Dichte, bei unverändert sauberem Originalsignal.</p>
         <div class="ov-hero-actions">
-          <a class="ov-cta primary" href="/downloads/Overteon_0_9_34.rar" download="Overteon_0_9_34.rar">免费获取</a>
-          <a class="ov-cta" href="#" data-afdian-link>爱发电支持</a>
+          <a class="ov-cta primary" href="/downloads/Overteon_0_9_34.rar" download="Overteon_0_9_34.rar">Kostenlos erhalten</a>
+          <a class="ov-cta" href="#" data-afdian-link>Afdian unterstützen</a>
         </div>
       </div>
       <figure class="ov-hero-media">
-        <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
+        <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 Oberfläche" />
       </figure>
     </section>
     <section class="ov-block">
-      <div class="ov-block-num">01 / 工作方式</div>
+      <div class="ov-block-num">01 / Funktionsweise</div>
       <div class="ov-block-body">
-        <h2>输出 = 干声 + 谐波层。</h2>
-        <p>SC EQ 决定饱和器听到的频率分布，系统只在过采样域内提取新生成的谐波，再用反向 EQ 抵消线性分量。谐波支路不含原始信号，干声始终干净保留。</p>
+        <h2>Ausgang = Trockensignal + Obertonebene.</h2>
+        <p>Der SC-EQ formt den Frequenzanteil, den der Saturator hört. Im Oversampling-Bereich werden ausschließlich neu erzeugte Obertöne extrahiert; ein inverser EQ entfernt den linearen Anteil. Die Oberton-Schicht enthält kein Originalsignal – der Trockenpfad bleibt unverändert sauber.</p>
       </div>
     </section>
     <section class="ov-block">
-      <div class="ov-block-num">02 / 特性</div>
+      <div class="ov-block-num">02 / Funktionen</div>
       <div class="ov-block-body">
         <div class="ov-grid">
-          <div class="ov-tile"><h3><span>01</span>双 EQ</h3><p>侧链与后置各五个可编辑节点。</p></div>
-          <div class="ov-tile"><h3><span>02</span>饱和</h3><p>TANH · TUBE · TAPE。</p></div>
-          <div class="ov-tile"><h3><span>03</span>模式</h3><p>CLASSIC · HARMONIC · SCHRANZ。</p></div>
-          <div class="ov-tile"><h3><span>04</span>输出限制</h3><p>OFF · CLIP · MODERN · TRUE PEAK。</p></div>
-          <div class="ov-tile"><h3><span>05</span>立体声</h3><p>ST · MID · SIDE · M/S。</p></div>
-          <div class="ov-tile"><h3><span>06</span>皮肤</h3><p>离线生成与验签。</p></div>
+          <div class="ov-tile"><h3><span>01</span>Dual-EQ</h3><p>Fünf editierbare Punkte für Sidechain und Post-EQ.</p></div>
+          <div class="ov-tile"><h3><span>02</span>Sättigung</h3><p>TANH · TUBE · TAPE。</p></div>
+          <div class="ov-tile"><h3><span>03</span>Modi</h3><p>CLASSIC · HARMONIC · SCHRANZ。</p></div>
+          <div class="ov-tile"><h3><span>04</span>Ausgangsbegrenzer</h3><p>OFF · CLIP · MODERN · TRUE PEAK。</p></div>
+          <div class="ov-tile"><h3><span>05</span>Stereo</h3><p>ST · MID · SIDE · M/S。</p></div>
+          <div class="ov-tile"><h3><span>06</span>Skins</h3><p>Offline erzeugt und signiert.</p></div>
         </div>
       </div>
     </section>
     <section class="ov-block">
-      <div class="ov-block-num">03 / 界面</div>
+      <div class="ov-block-num">03 / Oberfläche</div>
       <div class="ov-block-body">
         <div class="ov-shots">
-          <figure class="ov-shot"><img src="/images/overteon/overteon-knobs.png" alt="旋钮区" /><figcaption><strong>旋钮区</strong>INPUT — OUTPUT</figcaption></figure>
-          <figure class="ov-shot"><img src="/images/overteon/overteon-harm-ring.png" alt="HARM 环" /><figcaption><strong>HARM 环</strong>谐波强度与电平表</figcaption></figure>
-          <figure class="ov-shot"><img src="/images/overteon/overteon-air-output.png" alt="AIR PROTECT 与 OUTPUT" /><figcaption><strong>AIR PROTECT / OUTPUT</strong>高频保护与输出增益</figcaption></figure>
-          <figure class="ov-shot"><img src="/images/overteon/overteon-mode.png" alt="MODE 下拉" /><figcaption><strong>MODE</strong>三种工作模式</figcaption></figure>
-          <figure class="ov-shot"><img src="/images/overteon/overteon-stereo.png" alt="STEREO 下拉" /><figcaption><strong>STEREO</strong>声场处理范围</figcaption></figure>
-          <figure class="ov-shot"><img src="/images/overteon/overteon-saturation.png" alt="SATURATION 下拉" /><figcaption><strong>SATURATION</strong>非线性曲线</figcaption></figure>
-          <figure class="ov-shot"><img src="/images/overteon/overteon-bypass.png" alt="旁通与 A/B" /><figcaption><strong>BYP / A/B / INIT</strong>快捷操作</figcaption></figure>
-          <figure class="ov-shot"><img src="/images/overteon/overteon-display-settings.png" alt="显示设置" /><figcaption><strong>显示设置</strong>监视与量程</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-knobs.png" alt="Knob-Bereich" /><figcaption><strong>Knob-Bereich</strong>INPUT — OUTPUT</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-harm-ring.png" alt="HARM-Ring" /><figcaption><strong>HARM-Ring</strong>Obertone-Stärke und Pegelanzeige</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-air-output.png" alt="AIR PROTECT und OUTPUT" /><figcaption><strong>AIR PROTECT / OUTPUT</strong>Hochfrequenzschutz und Ausgangsverstärkung</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-mode.png" alt="MODE-Dropdown" /><figcaption><strong>MODE</strong>Drei Betriebsmodi</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-stereo.png" alt="STEREO-Dropdown" /><figcaption><strong>STEREO</strong>Bearbeitungsbereich des Stereobilds</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-saturation.png" alt="SATURATION-Dropdown" /><figcaption><strong>SATURATION</strong>Nichtlineare Kurve</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-bypass.png" alt="Bypass und A/B" /><figcaption><strong>BYP / A/B / INIT</strong>Schnellzugriff</figcaption></figure>
+          <figure class="ov-shot"><img src="/images/overteon/overteon-display-settings.png" alt="Anzeigeeinstellungen" /><figcaption><strong>Anzeigeeinstellungen</strong>Monitoring und Messbereich</figcaption></figure>
         </div>
       </div>
     </section>
     <section class="ov-block">
-      <div class="ov-block-num">04 / 运行要求</div>
+      <div class="ov-block-num">04 / Systemanforderungen</div>
       <div class="ov-block-body">
         <table class="ov-spec">
-          <tr><th>系统</th><td>Windows 64-bit</td></tr>
-          <tr><th>宿主</th><td>支持 VST3</td></tr>
-          <tr><th>运行时</th><td>Microsoft Edge WebView2</td></tr>
-          <tr><th>安装</th><td>将 Overteon.vst3 复制到 VST3 目录并重新扫描</td></tr>
+          <tr><th>System</th><td>Windows 64-bit</td></tr>
+          <tr><th>Host</th><td>VST3 unterstützt</td></tr>
+          <tr><th>Laufzeit</th><td>Microsoft Edge WebView2</td></tr>
+          <tr><th>Installation</th><td>Overteon.vst3 in den VST3-Ordner kopieren und neu scannen</td></tr>
         </table>
       </div>
     </section>

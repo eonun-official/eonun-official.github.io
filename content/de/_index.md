@@ -1,7 +1,7 @@
 ---
 title: "Eonun Musik | Eonun"
-description: "Willkommen in der Welt von Eonun: Trance-Produktion, Stildesign, Mastering, Ästhetik und Konzept"
-extra_css: ["css/eonun-booklet.css"]
+description: "Willkommen in der Welt von Eonun: Trance-Produktion, Sounddesign, Mastering, Ästhetik und Konzept"
+extra_css: ["css/eonun-booklet.css", "css/eonun-home-body.css"]
 body_class: "ma0 avenir bg-near-white development is-home"
 ---
 <style>
@@ -142,8 +142,8 @@ body_class: "ma0 avenir bg-near-white development is-home"
         animation: softGlow 7.2s ease-in-out infinite;
       }
     </style>
-<div class="bk-hero" id="bk-hero" data-listen="Anhören" data-label="Label" data-date="Erschienen" data-artist="Artist" data-prev="Zurück" data-next="Weiter" data-play="Abspielen" data-pause="Pause" data-open="NetEase" data-cat="Katalog">
-<h1 class="bk-sr">Eonun — Trance-Produzent & Mastering-Engineer</h1>
+<div class="bk-hero" id="bk-hero" data-listen="Anhören" data-label="Label" data-date="Release" data-artist="Künstler" data-prev="Zurück" data-next="Weiter" data-play="Abspielen" data-pause="Pause" data-open="NetEase Cloud" data-cat="Nr.">
+<h1 class="bk-sr">Eonun — Trance-Produzent · Mastering Engineer</h1>
 <div class="cf-stage" id="bk-stage">
 <div class="cf-track" id="bk-track" role="group" aria-roledescription="carousel"></div>
 </div>
@@ -156,7 +156,7 @@ body_class: "ma0 avenir bg-near-white development is-home"
 <button class="cf-nav" id="bk-next" type="button">&#8594;</button>
 <span class="cf-gap"></span>
 <button class="cf-play" id="bk-play" type="button"><i class="cf-play-ico">&#9654;</i><span class="cf-play-txt">Abspielen</span></button>
-<a class="cf-open" id="bk-open" href="#" target="_blank" rel="noopener">NetEase &#8599;</a>
+<a class="cf-open" id="bk-open" href="#" target="_blank" rel="noopener">NetEase Cloud &#8599;</a>
 </div>
 <div class="cf-progress"><span class="cf-bar" id="bk-bar"></span></div>
 <audio id="bk-audio" preload="none"></audio>
@@ -261,269 +261,86 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
       <main class="pb7" role="main" style="position: relative; z-index: 2;">
-<article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray">
-<div class="cred-wrap">
-    <div class="cred-col">
-      <h3 class="cred-title">Exklusives Feature</h3>
-      <div class="cred-frame">
-        <div id="slider" style="position: relative; width: 100%; height: 100%;">
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/1.webp" loading="lazy" decoding="async" alt="Exklusives Feature 1" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/2.webp" loading="lazy" decoding="async" alt="Exklusives Feature 2" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/3.webp" loading="lazy" decoding="async" alt="Exklusives Feature 3" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-          <a href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
-            <img src="/images/4.webp" loading="lazy" decoding="async" alt="Exklusives Feature 4" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="cred-col cred-col-wide">
-      <h3 class="cred-title">Guest-Takeover — AFTERHOURS Radio</h3>
-      <div class="cred-frame cred-frame-wide">
-        <div class="takeover-strip">
-          <img src="/images/Takeover1.webp" loading="lazy" decoding="async" alt="Takeover 1" class="takeover-img">
-          <img src="/images/Takeover2.webp" loading="lazy" decoding="async" alt="Takeover 2" class="takeover-img">
-          <img src="/images/Takeover3.webp" loading="lazy" decoding="async" alt="Takeover 3" class="takeover-img">
-          <img src="/images/Takeover4.webp" loading="lazy" decoding="async" alt="Takeover 4" class="takeover-img">
-        </div>
-      </div>
-    </div>
-  </div>
-<div style="max-width: 900px; margin: 40px auto; color: #ffffff; line-height: 1.8; font-size: 18px;">
-  Spezialisiert auf moderne Uplifting- / Tech-Trance-Produktion und Mastering — vom Bedroom-Mix bis zur Veröffentlichung auf internationalen Plattformen. Mit <span style="font-weight: bold;">einem vorausschauenden musikalischen Ästhetikverständnis</span> und <span style="font-weight: bold;">einem vollständigen, eigenentwickelten theoretischen System</span> wird jeder Track so fertiggestellt, dass er international besteht.
+<article class="hm">
+<section class="hm-sec hm-sec--press">
+<p class="hm-lead">Langjährige Zusammenarbeit mit internationalen Trance-Labels und Medien: Meine Releases und Künstler-Interviews wurden von RIIR Music vorgestellt, und ich wurde zu einem internationalen Radio-Takeover von AFTERHOURS eingeladen.</p>
+<div class="hm-press">
+<figure>
+<div class="hm-frame hm-frame--tall"><div class="hm-slider" id="slider">
+<a class="slide" style="opacity:1" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/1.webp" alt="RIIR Music Künstler-Interview 1" loading="lazy" decoding="async"></a>
+<a class="slide" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/2.webp" alt="RIIR Music Künstler-Interview 2" loading="lazy" decoding="async"></a>
+<a class="slide" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/3.webp" alt="RIIR Music Künstler-Interview 3" loading="lazy" decoding="async"></a>
+<a class="slide" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener"><img src="/images/4.webp" alt="RIIR Music Künstler-Interview 4" loading="lazy" decoding="async"></a>
+</div></div>
+<figcaption class="hm-cap"><span>Exklusives Feature</span><em>RIIR Music · UK</em></figcaption>
+<a class="hm-link" href="https://www.r2rmusic.com/post/artist-feature-eonun" target="_blank" rel="noopener">Interview vollständig lesen &#8599;</a>
+</figure>
+<figure>
+<div class="hm-frame hm-frame--quad"><div class="hm-quad">
+<img src="/images/Takeover1.webp" alt="AFTERHOURS Radio-Takeover 1" loading="lazy" decoding="async">
+<img src="/images/Takeover2.webp" alt="AFTERHOURS Radio-Takeover 2" loading="lazy" decoding="async">
+<img src="/images/Takeover3.webp" alt="AFTERHOURS Radio-Takeover 3" loading="lazy" decoding="async">
+<img src="/images/Takeover4.webp" alt="AFTERHOURS Radio-Takeover 4" loading="lazy" decoding="async">
+</div></div>
+<figcaption class="hm-cap"><span>AFTERHOURS internationaler Radio-Gastauftritt</span><em>Guest Takeover</em></figcaption>
+</figure>
 </div>
-    <!-- 无需额外标题，logo+随机标语已占顶部，直接上核心内容 -->
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="kernidentitaet">Kernidentität</h2>
-<div class="identity-strip">
-  <div class="identity-item">
-    <h3>Trance-Produzent</h3>
-    <p>Schwerpunkt Uplifting / Tech Trance</p>
-  </div>
-  <div class="identity-item">
-    <h3>Mastering-Engineer</h3>
-    <p>Professionelles Mastering für über 100 Trance-Veröffentlichungen in den Charts</p>
-  </div>
-  <div class="identity-item">
-    <h3>Mitgründer</h3>
-    <p>&amp; erster A&amp;R von Cooperation Trance</p>
-  </div>
-  <div class="identity-item">
-    <h3>Label-A&amp;R</h3>
-    <p>Programmplanung bei Polar Impact</p>
-  </div>
+</section>
+<section class="hm-sec hm-sec--statement">
+<p class="hm-statement">Fokussiert auf moderne Uplifting-/Tech-Trance-Produktion und Mastering – vom Bedroom-Mix bis zur internationalen Veröffentlichung. <strong>Weitergedachte musikalische Ästhetik</strong> und <strong>ein vollständiges, eigenes System</strong> verleihen jedem Track internationale Qualität.</p>
+</section>
+<section class="hm-sec hm-sec--roles">
+<div class="hm-roles">
+<div class="hm-role"><span class="hm-num">01</span><h3>Trance-Produzent</h3><p>Fokus auf Uplifting / Tech Trance</p></div>
+<div class="hm-role"><span class="hm-num">02</span><h3>Mastering Engineer</h3><p>Professionelles Mastering für über hundert Chart-Trance-Releases</p></div>
+<div class="hm-role"><span class="hm-num">03</span><h3>Mitgründer</h3><p>Zudem erster A&amp;R von Cooperation Trance</p></div>
+<div class="hm-role"><span class="hm-num">04</span><h3>Label-A&amp;R</h3><p>Kuratiert mit dem Polar-Impact-Team</p></div>
 </div>
-<div style="height: 0; margin: 40px 0;"></div>
-<style>
-  /* ===== 主页统一设计语言 v3（2026-09-27）：细线框 + 灰阶层级 + 字距标题 ===== */
-  .block-subtitle { color: #fff; font-size: 21px; text-align: center; margin: 0 0 36px 0; letter-spacing: 1px; }
-  .service-wrap { max-width: 940px; margin: 60px auto; }
-  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .service-card { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 28px 26px; }
-  .service-card h4 { color: #fff; font-size: 17px; margin: 0 0 12px 0; letter-spacing: 0.5px; }
-  .service-card p { color: #999999; font-size: 13px; line-height: 1.75; margin: 0; }
-  .works-wrap { max-width: 1200px; margin: 60px auto; }
-  .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
-  .work-embed { width: 100%; border: none; border-radius: 12px; display: block; background: transparent; }
-  /* 网易云裁切：放大并偏移 iframe，裁掉其自带边距/阴影/白框边，内容贴边呈现 */
-  .work-163-crop { height: 430px; overflow: hidden; border-radius: 12px; background: #ffffff; }
-  .work-embed--163 { width: calc(100% + 14px); height: 464px; margin: -20px 0 0 -10px; }
-  .work-embed--spotify { height: 430px; }
-  .work-embed--163 { height: 430px; }
-  .work-note { color: #999999; text-align: center; margin-top: 14px; font-size: 13px; }
-  .work-note a { color: #ffffff; text-decoration: none; }
-  .contact-cta { max-width: 640px; margin: 60px auto 20px; padding: 50px 20px 0; text-align: center; }
-  .contact-cta h3 { color: #fff; font-size: 22px; margin: 0 0 18px 0; letter-spacing: 1px; }
-  .contact-cta > p { color: #999999; font-size: 14px; margin: 0 0 30px 0; line-height: 1.7; }
-  .cta-pill { background: #f2f2f2; color: #0a0a0a; padding: 12px 34px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block; transition: background 0.25s ease, transform 0.25s ease; }
-  .cta-pill:hover { background: #ffffff; transform: translateY(-2px); }
-  .collab-block { max-width: 900px; margin: 60px auto; text-align: center; }
-  .collab-title { color: #fff; font-size: 20px; margin: 0 0 26px 0; letter-spacing: 1px; }
-  .collab-strip { display: flex; justify-content: center; flex-wrap: wrap; }
-  .collab-item { padding: 16px 30px; font-size: 15px; color: #f2f2f2; }
-  .collab-item + .collab-item { }
-  .collab-item em { font-style: normal; color: #777777; font-size: 13px; }
-  .collab-desc { color: #999999; margin-top: 24px; font-size: 13px; line-height: 1.8; }
-</style>
-<style>
-  /* ===== 核心身份：署名条设计（2026-09-27 v2，credit strip 取代卡片盒） ===== */
-  .identity-strip { max-width: 900px; margin: 50px auto; display: flex; }
-  .identity-item { flex: 1; min-width: 0; padding: 30px 18px; text-align: center; }
-  .identity-item + .identity-item { }
-  .identity-item h3 { color: #fff; margin: 0 0 8px 0; font-size: 18px; font-weight: 600; letter-spacing: 1px; overflow-wrap: anywhere; }
-  .identity-item p { color: #999999; margin: 0; font-size: 13px; line-height: 1.7; }
-  /* ===== 认可背书：桌面双栏与旧版视觉一致（300 + 600） ===== */
-  .cred-wrap { max-width: 940px; margin: 60px auto; display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: stretch; }
-  .cred-title { color: #f2f2f2; font-size: 15px; letter-spacing: 2px; font-weight: 600; text-align: center; margin: 0 0 20px 0; }
-  .cred-frame { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255, 255, 255, 0.15); box-sizing: border-box; transition: border-color 0.3s ease; }
-  .cred-frame:hover { border-color: rgba(255, 255, 255, 0.4); }
-  .takeover-strip { display: flex; height: 100%; gap: 0; margin: 0; padding: 0; align-items: stretch; }
-  .takeover-img { height: 100%; object-fit: cover; display: block; margin: 0; padding: 0; border: none; flex-shrink: 1; min-width: 0; transition: transform 0.3s ease; }
-  @media (max-width: 1100px) {
-    /* 核心身份：2×2 井字分隔，任何屏宽下稳定对称 */
-    .identity-strip { display: grid; grid-template-columns: 1fr 1fr; margin: 30px 0; }
-    .identity-item { padding: 22px 10px; }
-    .identity-item + .identity-item { border-left: 0; }
-    .identity-item:nth-child(odd) { }
-    .identity-item:nth-child(-n+2) { }
-    .identity-item h3 { font-size: 15px; margin-bottom: 6px; }
-    .identity-item p { font-size: 12px; }
-    /* 认可背书：纵向堆叠； slider 方框随屏宽等比缩放； 四图改 2×2 不再细条 */
-    .cred-wrap { grid-template-columns: 1fr; gap: 28px; margin: 30px 0; }
-    .cred-frame { height: auto; aspect-ratio: 1 / 1; }
-    .cred-frame-wide { aspect-ratio: auto; }
-    .takeover-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: auto; }
-    .takeover-img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
-    /* 统一设计语言 v3 移动端 */
-    .service-wrap, .works-wrap, .collab-block { margin: 30px 0; }
-    .service-grid { grid-template-columns: 1fr; gap: 14px; }
-    .service-card { padding: 22px 18px; }
-    .works-grid { grid-template-columns: 1fr; gap: 20px; }
-    .work-embed--spotify { height: 352px; }
-    .contact-cta { margin: 30px auto 10px; padding-top: 36px; }
-    .collab-item { padding: 13px 16px; font-size: 13px; }
-    .collab-item em { font-size: 11px; }
-  }
-</style>
+</section>
+<section class="hm-sec hm-sec--services">
+<div class="hm-services">
+<div class="hm-service"><span class="hm-num">01</span><h3>Trance-Musikengineering</h3><p>Funktion, Epik und Atmosphäre – Frequenzkonflikte, Dynamikungleichgewichte und eine flache Bühne lösen, um Mixes auf Industrieniveau mit der zentralen Spannung von Trance zu schaffen.</p></div>
+<div class="hm-service"><span class="hm-num">02</span><h3>Professionelles Mastering</h3><p>Mehr Lautstärke, optimierte Spektralbalance und ein kompakter Bus – abgestimmt auf die großen Streaming-Plattformen (Spotify / Beatport).</p></div>
+<div class="hm-service"><span class="hm-num">03</span><h3>Unterricht &amp; Release-Beratung</h3><p>Vier-on-eins- oder Eins-on-eins-Coaching bringt starke Trance-Releases auf den globalen Markt. Ein Prinzip ohne interne Kreise schützt die Privatsphäre der Künstler – durchgehend Single-Contact-Service und strikte Vertraulichkeit.</p></div>
+</div>
+</section>
+<section class="hm-sec hm-sec--listen">
+<div class="hm-listen">
+<div class="hm-player hm-player--spotify">
+<iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/artist/7ok2w55yMiwbUvrlVn9mBW?utm_source=generator" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify"></iframe>
+<a class="hm-cap" href="https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW" target="_blank" rel="noopener"><span>Spotify</span><em>Mehr Releases &#8599;</em></a>
+</div>
+<div class="hm-player">
+<div class="hm-crop"><iframe id="netease-player" src="https://music.163.com/outchain/player?type=0&id=17739007625&auto=0&height=430" loading="lazy" frameborder="no" marginwidth="0" marginheight="0" title="NetEase Cloud Music"></iframe></div>
+<a class="hm-cap" href="https://music.163.com/playlist?id=17739007625" target="_blank" rel="noopener"><span>NetEase Cloud Music</span><em>Mehr Releases &#8599;</em></a>
+</div>
+</div>
+</section>
+<section class="hm-sec hm-sec--contact">
+<p class="hm-contact-line">Mix-Anfragen · Kooperationen · DJ-Booking</p>
+<p class="hm-contact-sub">Trance-Fans, Produzenten und Veranstalter sind herzlich eingeladen, sich zu melden – lasst uns gemeinsam kraftvolle Klangwellen erzeugen.</p>
+<a class="hm-btn" href="/contact/index.html">Kontakt aufnehmen</a>
+</section>
+</article>
 <script>
-  const slides = document.querySelectorAll('#slider .slide');
-  let currentIndex = 0;
-  function showSlide(index) {
-    slides.forEach((slide, i) => {
-      slide.style.opacity = i === index ? '1' : '0';
-    });
-  }
-  function nextSlide() {
-    currentIndex = (currentIndex + 1) % slides.length;
-    showSlide(currentIndex);
-  }
-  showSlide(0);
-  setInterval(nextSlide, 5000);
+(function () {
+  var slides = document.querySelectorAll('#slider .slide');
+  if (!slides.length) return;
+  var i = 0;
+  function show(n) { Array.prototype.forEach.call(slides, function (s, k) { s.style.opacity = k === n ? '1' : '0'; }); }
+  show(0);
+  setInterval(function () { i = (i + 1) % slides.length; show(i); }, 5000);
+})();
 </script>
-<style>
-  a[href*="r2rmusic.com"].slide:hover img {
-    transform: scale(1.05);
-    box-shadow: 0 6px 24px rgba(255, 255, 255, 0.5);
+<script>
+/* 网易云外链播放器：移动端会被 302 到 http 造成混合内容拦截，按 UA 直取 https 移动版 */
+(function () {
+  var f = document.getElementById('netease-player');
+  if (f && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    f.src = 'https://music.163.com/m/outchain/player?type=0&id=17739007625&auto=0&height=430';
   }
-  div[style*="display: flex; height: 100%; width: 100%;"] a:hover img {
-    transform: scale(1.05);
-    transition: transform 0.3s ease;
-  }
-</style>
-<div class="collab-block">
-  <h3 class="collab-title">An der Seite führender Namen des Trance</h3>
-  <div class="collab-strip">
-    <span class="collab-item">RIIR Music <em>(UK)</em></span>
-  </div>
-  <p class="collab-desc">Langjährige Zusammenarbeit mit Trance-Labels und Medien im Ausland: Veröffentlichungen und ein Künstlerinterview erschienen als Feature bei RIIR Music, dazu ein Gastauftritt in der internationalen AFTERHOURS-Radioshow.</p>
-</div>
-<style>
-  a[href*="r2rmusic.com"] div:hover img {
-    transform: scale(1.05);
-  }
-  a[href*="r2rmusic.com"] div:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
-  }
-  /* 区块小标题固定纯白，不随全站调色变色 */
-  article h2:not(.fw1) {
-    background: none !important;
-    -webkit-text-fill-color: #ffffff !important;
-    color: #ffffff !important;
-  }
-  /* ===== 移动端适配（≤768px 生效，桌面排版不变） ===== */
-  @media (max-width: 1100px) {
-    /* 顶部导航：压缩间距、允许换行 */
-    #scroll-nav { padding: 10px 20px !important; }
-    #scroll-nav .flex-l { flex-wrap: wrap; row-gap: 2px; }
-    #scroll-nav ul { gap: 6px !important; flex-wrap: wrap; justify-content: center; }
-    #scroll-nav ul li a { font-size: 12px !important; padding: 3px 5px !important; }
-    /* Hero：收紧上距、标语降字号 */
-    .tc-l h2.fw1 { font-size: 1rem !important; line-height: 1.5 !important; }
-    /* 区块标题与正文边距：正文基准字号随屏宽等比缩放（下限=小米14 现值） */
-    article { padding-left: 14px !important; padding-right: 14px !important; font-size: clamp(15px, 3.85vw, 18px) !important; }
-    article h2:not(.fw1) { font-size: 1.3em !important; }
-    div[style*="font-size: 18px"] { font-size: clamp(15px, 3.85vw, 18px) !important; }
-    .block-subtitle { font-size: clamp(16px, 4.1vw, 21px); margin-bottom: 24px; }
-    .collab-title { font-size: clamp(17px, 4.4vw, 20px); }
-    .contact-cta h3 { font-size: clamp(18px, 4.6vw, 22px); }
-    .service-card h4 { font-size: clamp(15px, 4vw, 17px); }
-    .identity-item h3 { font-size: clamp(15px, 4vw, 18px); }
-    .identity-item p { font-size: clamp(12px, 3.2vw, 13px); }
-    /* 段落分隔线边距 */
-    div[style*="height: 1px"][style*="margin: 40px 0"] { margin: 24px 0 !important; }
-    /* 语言切换器与调色盘不挡内容 */
-    #lang-switch { left: 10px; bottom: 10px; }
-    #lang-switch button { padding: 4px 9px; font-size: 11px; }
-    #palette-toggle { right: 10px; bottom: 10px; }
-  }
-</style>
-<style>
-  /* ===== 移动端专属居中（仅 ≤768px 生效，桌面端零影响）===== */
-  @media (max-width: 1100px) {
-    /* 大 logo：主题 img{display:inline-block!important} 会顶掉块级，必须同样 !important 才能居中 */
-    #header-logo { display: block !important; margin-left: auto !important; margin-right: auto !important; }
-    /* 标语：全局 p{text-align:left!important} 会抢走居中，用 ID 优先级压回 */
-  }
-</style>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="kernleistungen">Kernleistungen</h2>
-<div class="service-wrap">
-  <h3 class="block-subtitle">Vom Demo bis zur Veröffentlichung — jede Phase abgedeckt</h3>
-  <div class="service-grid">
-    <div class="service-card">
-      <h4>Trance-Musikproduktion</h4>
-      <p>Präzision, epische Breite und Atmosphäre. Lösung von Frequenzkollisionen, dynamischem Ungleichgewicht und flachen Klangbildern — Mixe, die die zentrale Spannung des Trance in den Vordergrund stellen.</p>
-    </div>
-    <div class="service-card">
-      <h4>Professionelles Mastering</h4>
-      <p>Loudness, spektrale Balance und Bus-Kohäsion — abgestimmt auf die Wiedergabestandards von Spotify, Beatport und anderen großen Plattformen.</p>
-    </div>
-    <div class="service-card">
-      <h4>Coaching &amp; Release-Beratung</h4>
-      <p>Coaching in kleinen Gruppen (bis zu vier Personen) oder im Einzeltraining, das starken Trance-Tracks ein globales Publikum erschließt. Strikte Anti-Cliquen-Regel: persönliche Einzelbetreuung und vollständige Vertraulichkeit.</p>
-    </div>
-  </div>
-</div>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="aktuelle-arbeiten--sonic-stage">Aktuelle Arbeiten · Sonic Stage</h2>
-<div class="works-wrap">
-  <h3 class="block-subtitle">Listen to the Sound</h3>
-  <div class="works-grid">
-    <div style="width: 100%;">
-      <iframe data-testid="embed-iframe" class="work-embed work-embed--spotify" src="https://open.spotify.com/embed/artist/7ok2w55yMiwbUvrlVn9mBW?utm_source=generator" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      <p class="work-note">Mehr auf <a href="https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW" target="_blank" style="color: #ffffff; text-decoration: none;">Spotify</a></p>
-    </div>
-    <div style="width: 100%;">
-      <div class="work-163-crop">
-        <iframe id="netease-player" class="work-embed work-embed--163" src="https://music.163.com/outchain/player?type=0&id=17739007625&auto=0&height=430" loading="lazy" frameborder="no" marginwidth="0" marginheight="0"></iframe>
-      </div>
-      <script>
-      /* 网易云外链播放器：移动端会被 302 到 http 造成混合内容拦截，按 UA 直取 https 移动版 */
-      (function () {
-        var f = document.getElementById('netease-player');
-        if (f && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-          f.src = 'https://music.163.com/m/outchain/player?type=0&id=17739007625&auto=0&height=430';
-        }
-      })();
-      </script>
-      <p class="work-note">Mehr auf <a href="https://music.163.com/playlist?id=17739007625" target="_blank" style="color: #ffffff; text-decoration: none;">网易云音乐</a></p>
-    </div>
-  </div>
-</div>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="kontakt--gemeinsam-trance-energie-erschaffen">Kontakt · Gemeinsam Trance-Energie erschaffen</h2>
-<div class="contact-cta">
-  <h3>Mixing-Anfragen · Kooperationen · DJ-Booking</h3>
-  <p>Trance-Fans, Produzenten und Veranstalter sind herzlich willkommen — lassen Sie uns gemeinsam etwas Kraftvolles erschaffen</p>
-  <a class="cta-pill" href="/contact/index.html">Jetzt anfragen</a>
-</div>
-  </article>
+})();
+</script>
       </main>
       <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
   <div class="flex justify-between">
@@ -534,7 +351,6 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
   </div>
 </footer>
-
 <style>
   /* ===== en/de 移动端长文适配（≤768px，桌面零影响）===== */
   @media (max-width: 1100px) {

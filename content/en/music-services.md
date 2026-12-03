@@ -58,7 +58,6 @@ body_class: "ma0 avenir bg-near-white development is-section is-section page-mus
       <div id="about-frost" class="about-frost-overlay" aria-hidden="true" style="opacity:0; position:absolute; inset:0;"></div>
       <div class="tc-l pv6 ph3 ph4-ns">
         <div class="mb0 lh-title" style="max-width: 800px; margin: 0 auto; position: relative; background: transparent !important;">
-
         </div>
       </div>
     </div>
