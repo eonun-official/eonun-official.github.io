@@ -373,6 +373,11 @@ fetch('/data/trance_mixing_slogans.txt')
 }
 </style>
       <main class="pb7" role="main" style="position: relative; z-index: 2;">
+<style>
+  /* 覆盖 main.min.css 对 h2 的全局下边框 */
+  main h2 { border: 0 !important; padding-bottom: 0 !important; }
+</style>
+
         <article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray">
     <!-- 无需额外标题，logo+随机标语已占顶部，直接上核心内容 -->
 <h2 id="用声波定义-trance-的质感边界">用声波，定义 Trance 质感边界</h2>
