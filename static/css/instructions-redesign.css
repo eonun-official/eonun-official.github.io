@@ -29,12 +29,12 @@ body.page-instructions header.cover-top {
   background: none !important;
   background-color: transparent !important;
   overflow: visible !important;
-  z-index: 0 !important;
 }
 body.page-instructions #scroll-nav,
 body.page-instructions .nav-container {
   background: transparent !important;
   box-shadow: none !important;
+  pointer-events: auto !important;
 }
 body.page-instructions header.cover-top .bg-black-60 {
   position: static !important;
