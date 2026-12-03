@@ -1,10 +1,10 @@
 /* 自动生成，请勿手改：python tools/scripts/fetch_works.py */
 window.EONUN_WORKS = {
- "generatedAt": "2026-12-03 20:28",
+ "generatedAt": "2026-12-03 21:56",
  "artist": {
   "id": 32607946,
   "name": "Eonun",
-  "avatar": "https://p1.music.126.net/zfcKHCt-JVMniXky0sECtA==/109951165375606441.jpg?param=300y300",
+  "avatar": "https://p2.music.126.net/zfcKHCt-JVMniXky0sECtA==/109951165375606441.jpg?param=300y300",
   "netease": "https://music.163.com/#/artist?id=32607946",
   "spotify": "https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW"
  },
@@ -34,7 +34,10 @@ window.EONUN_WORKS = {
     "Yogurit",
     "ACSMST"
    ],
-   "url": "https://music.163.com/album?id=362250023"
+   "url": "https://music.163.com/album?id=362250023",
+   "songId": 3350078614,
+   "songName": "Our Life (Extended Mix)",
+   "preview": ""
   },
   {
    "id": 349918687,
@@ -50,7 +53,10 @@ window.EONUN_WORKS = {
     "MING Records",
     "Twilight Zone Trance"
    ],
-   "url": "https://music.163.com/album?id=349918687"
+   "url": "https://music.163.com/album?id=349918687",
+   "songId": 3316547117,
+   "songName": "Emicare (Eonun Extended Remix)",
+   "preview": ""
   },
   {
    "id": 270350236,
@@ -63,7 +69,10 @@ window.EONUN_WORKS = {
    "artists": [
     "Eonun"
    ],
-   "url": "https://music.163.com/album?id=270350236"
+   "url": "https://music.163.com/album?id=270350236",
+   "songId": 2699598579,
+   "songName": "Ebo",
+   "preview": ""
   },
   {
    "id": 249447799,
@@ -77,7 +86,10 @@ window.EONUN_WORKS = {
     "Feb.32",
     "Eonun"
    ],
-   "url": "https://music.163.com/album?id=249447799"
+   "url": "https://music.163.com/album?id=249447799",
+   "songId": 2632499166,
+   "songName": "Limit Break",
+   "preview": ""
   },
   {
    "id": 247963527,
@@ -90,7 +102,10 @@ window.EONUN_WORKS = {
    "artists": [
     "Eonun"
    ],
-   "url": "https://music.163.com/album?id=247963527"
+   "url": "https://music.163.com/album?id=247963527",
+   "songId": 2627329811,
+   "songName": "Ewiges Sehnen (Radio Edit)",
+   "preview": ""
   },
   {
    "id": 244745790,
@@ -103,7 +118,10 @@ window.EONUN_WORKS = {
    "artists": [
     "Eonun"
    ],
-   "url": "https://music.163.com/album?id=244745790"
+   "url": "https://music.163.com/album?id=244745790",
+   "songId": 2616352284,
+   "songName": "Eonal (Radio Edit)",
+   "preview": ""
   },
   {
    "id": 242720338,
@@ -116,7 +134,10 @@ window.EONUN_WORKS = {
    "artists": [
     "Eonun"
    ],
-   "url": "https://music.163.com/album?id=242720338"
+   "url": "https://music.163.com/album?id=242720338",
+   "songId": 2609916708,
+   "songName": "Never back Again",
+   "preview": ""
   },
   {
    "id": 240575920,
@@ -129,7 +150,10 @@ window.EONUN_WORKS = {
    "artists": [
     "Eonun"
    ],
-   "url": "https://music.163.com/album?id=240575920"
+   "url": "https://music.163.com/album?id=240575920",
+   "songId": 2602882476,
+   "songName": "Eon In End",
+   "preview": ""
   },
   {
    "id": 145344364,
@@ -171,12 +195,15 @@ window.EONUN_WORKS = {
     "YDM",
     "格里特"
    ],
-   "url": "https://music.163.com/album?id=145344364"
+   "url": "https://music.163.com/album?id=145344364",
+   "songId": 1949353752,
+   "songName": "尖 刀 厄 莉 娅",
+   "preview": ""
   },
   {
    "id": 128202189,
    "title": "孟德尔的后花园（Mendal Garden.）",
-   "cover": "https://p2.music.126.net/G2TJ77AveASIgpujzArFBg==/109951166046556658.jpg?param=600y600",
+   "cover": "https://p1.music.126.net/G2TJ77AveASIgpujzArFBg==/109951166046556658.jpg?param=600y600",
    "date": "2021.06",
    "year": "2021",
    "fullDate": "2021-06-01",
@@ -191,12 +218,15 @@ window.EONUN_WORKS = {
     "OSshell贝壳",
     "Satori"
    ],
-   "url": "https://music.163.com/album?id=128202189"
+   "url": "https://music.163.com/album?id=128202189",
+   "songId": 1849192371,
+   "songName": "先驱者(空白对照组)",
+   "preview": ""
   },
   {
    "id": 126773925,
    "title": "I N T E R F A C E.Ⅲ",
-   "cover": "https://p2.music.126.net/TGmyMhlpoa7wVKvAeEIopQ==/109951165937016892.jpg?param=600y600",
+   "cover": "https://p1.music.126.net/TGmyMhlpoa7wVKvAeEIopQ==/109951165937016892.jpg?param=600y600",
    "date": "2021.05",
    "year": "2021",
    "fullDate": "2021-05-01",
@@ -224,7 +254,10 @@ window.EONUN_WORKS = {
     "JeZZAR",
     "格里特"
    ],
-   "url": "https://music.163.com/album?id=126773925"
+   "url": "https://music.163.com/album?id=126773925",
+   "songId": 1841482696,
+   "songName": "C U R E",
+   "preview": ""
   }
  ]
 };

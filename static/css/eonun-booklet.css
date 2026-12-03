@@ -140,7 +140,7 @@
   width: 1px;
   height: 14px;
   background: rgba(255, 255, 255, 0.16);
-  margin: 0 6px;
+  margin: 0 10px;
 }
 
 /* ---------- 下方版权信息 ---------- */
@@ -180,7 +180,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 14px;
 }
 
@@ -214,6 +215,109 @@
   transition: transform 0.25s ease;
 }
 .cf-listen:hover i { transform: translateX(3px); }
+
+
+/* ---------- 站内播放器 ---------- */
+.cf-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 1px solid #f2f2f2;
+  border-radius: 40px;
+  background: #f2f2f2;
+  color: #0a0a0a;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.cf-play:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+.bk-hero.is-playing .cf-play {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.cf-play-ico {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.cf-play.is-loading .cf-play-ico {
+  animation: cfPulse 1s ease-in-out infinite;
+}
+@keyframes cfPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.cf-open {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.42) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.cf-open:hover {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.cf-progress {
+  width: min(280px, 68vw);
+  height: 2px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.13);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.bk-hero.has-audio .cf-progress { opacity: 1; }
+.cf-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* 中间封面上的播放角标 */
+.cf-item.is-center::before {
+  content: "\25B6";
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.52);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  z-index: 4;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s ease;
+}
+.bk-hero.is-playing .cf-item.is-center::before {
+  content: "\275A\275A";
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.cf-item.is-center:hover::before { background: rgba(0, 0, 0, 0.74); }
 
 /* ---------- 平台按钮 ---------- */
 .bk-brands {
@@ -287,7 +391,9 @@
   .cf-next { right: 0; }
   .cf-title { font-size: 17px; margin-bottom: 8px; }
   .cf-meta { font-size: 10.5px; letter-spacing: 0.08em; }
-  .cf-ctl { margin-top: 10px; gap: 12px; }
+  .cf-ctl { margin-top: 10px; gap: 9px; }
+  .cf-play { padding: 6px 13px; font-size: 9.5px; }
+  .cf-open { font-size: 9px; }
   .cf-listen { font-size: 9.5px; }
   .bk-brand { padding: 9px 15px; font-size: 11px; }
   .bk-mark img { width: 84px !important; max-width: 84px !important; }

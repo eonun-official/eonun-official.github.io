@@ -142,7 +142,7 @@ body_class: "ma0 avenir bg-near-white development is-home"
         animation: softGlow 7.2s ease-in-out infinite;
       }
     </style>
-<div class="bk-hero" id="bk-hero" data-listen="試聽" data-label="廠牌" data-date="發行" data-artist="藝人" data-prev="上一張" data-next="下一張" data-cat="編號">
+<div class="bk-hero" id="bk-hero" data-listen="試聽" data-label="廠牌" data-date="發行" data-artist="藝人" data-prev="上一張" data-next="下一張" data-play="播放" data-pause="暫停" data-open="網易雲" data-cat="編號">
 <h1 class="bk-sr">Eonun — Trance 製作人 · 母帶工程師</h1>
 <div class="cf-stage" id="bk-stage">
 <div class="cf-track" id="bk-track" role="group" aria-roledescription="carousel"></div>
@@ -155,8 +155,11 @@ body_class: "ma0 avenir bg-near-white development is-home"
 <span class="cf-count"><b id="bk-idx">01</b> / <span id="bk-total">01</span></span>
 <button class="cf-nav" id="bk-next" type="button">&#8594;</button>
 <span class="cf-gap"></span>
-<a class="cf-listen" id="bk-listen" href="#" target="_blank" rel="noopener">Listen</a>
+<button class="cf-play" id="bk-play" type="button"><i class="cf-play-ico">&#9654;</i><span class="cf-play-txt">播放</span></button>
+<a class="cf-open" id="bk-open" href="#" target="_blank" rel="noopener">網易雲 &#8599;</a>
 </div>
+<div class="cf-progress"><span class="cf-bar" id="bk-bar"></span></div>
+<audio id="bk-audio" preload="none"></audio>
 </div>
 <div class="bk-brands">
 <a class="bk-brand" href="https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.78.78 0 0 1-1.07.26c-2.93-1.79-6.62-2.2-10.97-1.2a.78.78 0 1 1-.35-1.52c4.76-1.09 8.85-.62 12.13 1.39.37.22.49.71.26 1.07zm1.23-2.73a.97.97 0 0 1-1.34.32c-3.35-2.06-8.46-2.66-12.42-1.46a.97.97 0 1 1-.57-1.86c4.53-1.37 10.16-.7 14 1.66.46.28.6.88.33 1.34zm.11-2.85c-4.02-2.39-10.65-2.61-14.49-1.44a1.17 1.17 0 1 1-.68-2.24c4.4-1.34 11.72-1.08 16.35 1.67a1.17 1.17 0 0 1-1.18 2.01z"/></svg> Spotify</a>

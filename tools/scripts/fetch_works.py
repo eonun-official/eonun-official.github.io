@@ -12,6 +12,7 @@ GitHub Actions 每次部署都会重新跑一次，因此线上数据始终是�
 用法：python tools/scripts/fetch_works.py [artist_id]
 """
 import json
+import os
 import re
 import ssl
 import sys
@@ -48,6 +49,28 @@ def big_cover(url, size=600):
     return re.sub(r"\?param=.*$", "", url) + "?param=%dy%d" % (size, size)
 
 
+def album_songs(album_id):
+    """取专辑曲目。接口有两种返回结构；网易云会限流（code -462），退避重试。"""
+    d = None
+    for wait in (0, 4, 8):
+        if wait:
+            time.sleep(wait)
+        try:
+            d = fetch("https://music.163.com/api/album/%s" % album_id, tries=1)
+        except Exception:
+            continue
+        if d.get("code") == 200:
+            break
+    if not d:
+        return []
+    if isinstance(d.get("data"), dict):
+        d = d["data"]
+    songs = d.get("songs")
+    if not songs and isinstance(d.get("album"), dict):
+        songs = d["album"].get("songs")
+    return songs or []
+
+
 def main():
     data = fetch("https://music.163.com/api/artist/albums/%d?limit=50&offset=0" % ARTIST_ID)
     artist = data.get("artist") or {}
@@ -58,8 +81,23 @@ def main():
         ts = (a.get("publishTime") or 0) / 1000.0
         dt = datetime.fromtimestamp(ts, CST) if ts else None
         names = [x.get("name") for x in (a.get("artists") or []) if x.get("name")]
+        aid = a.get("id")
+
+        # 首曲 ID：本站没有试听文件时，用它走网易云外链兜底播放
+        songs = album_songs(aid)
+        time.sleep(1.6)
+        first = songs[0] if songs else {}
+
+        # 本站自托管试听：static/audio/<专辑ID>.mp3
+        preview = ""
+        for ext in ("mp3", "m4a"):
+            rel = "audio/%s.%s" % (aid, ext)
+            if os.path.exists(os.path.join("static", rel)):
+                preview = rel
+                break
+
         albums.append({
-            "id": a.get("id"),
+            "id": aid,
             "title": (a.get("name") or "").strip(),
             "cover": big_cover(a.get("picUrl")),
             "date": dt.strftime("%Y.%m") if dt else "",
@@ -67,7 +105,10 @@ def main():
             "fullDate": dt.strftime("%Y-%m-%d") if dt else "",
             "label": (a.get("company") or "").strip(),
             "artists": names,
-            "url": "https://music.163.com/album?id=%s" % a.get("id"),
+            "url": "https://music.163.com/album?id=%s" % aid,
+            "songId": first.get("id"),
+            "songName": (first.get("name") or "").strip(),
+            "preview": preview,
             "sort": ts,
         })
 

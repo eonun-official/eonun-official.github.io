@@ -15,12 +15,17 @@
   var elMeta = document.getElementById("bk-meta");
   var elIdx = document.getElementById("bk-idx");
   var elTotal = document.getElementById("bk-total");
-  var elListen = document.getElementById("bk-listen");
+  var elOpen = document.getElementById("bk-open");
+  var btnPlay = document.getElementById("bk-play");
+  var elBar = document.getElementById("bk-bar");
+  var audio = document.getElementById("bk-audio");
   var btnPrev = document.getElementById("bk-prev");
   var btnNext = document.getElementById("bk-next");
 
   var i18n = {
-    listen: hero.getAttribute("data-listen") || "Listen",
+    play: hero.getAttribute("data-play") || "Play",
+    pause: hero.getAttribute("data-pause") || "Pause",
+    open: hero.getAttribute("data-open") || "Open",
     prev: hero.getAttribute("data-prev") || "Previous",
     next: hero.getAttribute("data-next") || "Next"
   };
@@ -130,10 +135,9 @@
     if (elIdx) elIdx.textContent = pad(idx + 1);
     if (elTotal) elTotal.textContent = pad(albums.length);
 
-    if (elListen) {
-      elListen.href = a.url || (data.artist && data.artist.netease) || "#";
-      elListen.setAttribute("aria-label", i18n.listen + " — " + a.title);
-      elListen.innerHTML = esc(i18n.listen) + ' <i>&#8594;</i>';
+    if (elOpen) {
+      elOpen.href = a.url || (data.artist && data.artist.netease) || "#";
+      elOpen.setAttribute("aria-label", i18n.open + " — " + a.title);
     }
   }
 
@@ -154,6 +158,7 @@
     idx = n;
     layout();
     swapInfo(albums[idx]);
+    stopAudio();
     restartAuto();
   }
 
@@ -172,7 +177,9 @@
         '<img src="' + esc(a.cover) + '" alt="' + esc(a.title) + ' — cover" ' +
         'loading="' + (i < 4 ? "eager" : "lazy") + '" decoding="async" ' +
         'fetchpriority="' + (i === 0 ? "high" : "low") + '">';
-      el.addEventListener("click", function () { goTo(i); });
+      el.addEventListener("click", function () {
+        if (i === idx) { togglePlay(); } else { goTo(i); }
+      });
       track.appendChild(el);
       items.push(el);
     });
@@ -202,6 +209,102 @@
     });
     stage.addEventListener("pointerleave", function () { restartAuto(); });
   }
+
+
+  /* ---------------- 站内播放 ----------------
+     音源优先级：本站试听片段（static/audio/<专辑ID>.mp3） > 网易云外链
+     都没有时，按钮退化成打开平台页 */
+  function pageBase() {
+    return /\/(zh-hant|en|de)\//.test(location.pathname) ? "../" : "";
+  }
+
+  function sourceFor(a) {
+    if (!a) return "";
+    if (a.preview) return pageBase() + a.preview;
+    if (a.songId) {
+      return "https://music.163.com/song/media/outer/url?id=" + a.songId + ".mp3";
+    }
+    return "";
+  }
+
+  function setState(state) {
+    if (btnPlay) {
+      btnPlay.classList.toggle("is-loading", state === "loading");
+      var txt = btnPlay.querySelector(".cf-play-txt");
+      var ico = btnPlay.querySelector(".cf-play-ico");
+      if (txt) txt.textContent = state === "playing" ? i18n.pause : i18n.play;
+      if (ico) ico.textContent = state === "playing" ? "\u275A\u275A" : "\u25B6";
+      btnPlay.setAttribute("aria-label", state === "playing" ? i18n.pause : i18n.play);
+    }
+    hero.classList.toggle("is-playing", state === "playing");
+  }
+
+  function stopAudio() {
+    if (audio && !audio.paused) audio.pause();
+    if (elBar) elBar.style.width = "0";
+    setState("idle");
+  }
+
+  function togglePlay() {
+    var a = albums[idx];
+    if (!a) return;
+    if (!audio) return;
+
+    var src = sourceFor(a);
+    if (!src) {
+      window.open(a.url || "#", "_blank", "noopener");
+      return;
+    }
+
+    if (audio.paused) {
+      if (audio.getAttribute("data-album") !== String(a.id)) {
+        audio.setAttribute("data-album", a.id);
+        audio.src = src;
+        audio.load();
+      }
+      hero.classList.add("has-audio");
+      setState("loading");
+      var pr = audio.play();
+      if (pr && pr.catch) {
+        pr.catch(function () {
+          // 外链失效 / 无权限（常见于 VIP 曲目或海外访问）
+          setState("error");
+          if (btnPlay) {
+            var t = btnPlay.querySelector(".cf-play-txt");
+            if (t) t.textContent = i18n.open;
+          }
+        });
+      }
+    } else {
+      audio.pause();
+    }
+  }
+
+  if (audio) {
+    audio.addEventListener("playing", function () { setState("playing"); });
+    audio.addEventListener("pause", function () {
+      if (!audio.ended) setState("paused");
+    });
+    audio.addEventListener("timeupdate", function () {
+      if (!elBar || !audio.duration) return;
+      elBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+    });
+    audio.addEventListener("ended", function () {
+      if (elBar) elBar.style.width = "0";
+      setState("paused");
+      goTo(idx + 1);
+      window.setTimeout(togglePlay, 260);
+    });
+    audio.addEventListener("error", function () {
+      setState("error");
+      if (btnPlay) {
+        var t = btnPlay.querySelector(".cf-play-txt");
+        if (t) t.textContent = i18n.open;
+      }
+    });
+  }
+
+  if (btnPlay) btnPlay.addEventListener("click", togglePlay);
 
   /* 键盘 */
   document.addEventListener("keydown", function (e) {
