@@ -11,6 +11,53 @@ body.page-music {
   --svc-line: rgba(255, 255, 255, 0.14);
 }
 
+/* ---------- 无传统英雄区 + 全页 logo 水印 ---------- */
+body.page-music {
+  position: relative;
+  isolation: isolate;
+}
+body.page-music::before {
+  content: "";
+  position: fixed;
+  left: 50%;
+  bottom: -2vh;
+  width: min(130vw, 1600px);
+  height: min(32vw, 388px);
+  transform: translateX(-50%);
+  background-image: url("/images/eonun2www.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  opacity: 0.055;
+  z-index: 0;
+  pointer-events: none;
+}
+body.page-music main,
+body.page-music footer {
+  position: relative !important;
+  z-index: 1 !important;
+}
+body.page-music header.about-header {
+  min-height: 0 !important;
+  height: auto !important;
+  background: none !important;
+  background-image: none !important;
+  overflow: visible !important;
+}
+body.page-music header.about-header::before {
+  content: none !important;
+  display: none !important;
+}
+body.page-music header.about-header > div.pb3-m {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+body.page-music header.about-header #about-frost,
+body.page-music header.about-header .tc-l,
+body.page-music #index-slogan {
+  display: none !important;
+}
+
 /* ---------- 容器 ---------- */
 body.page-music main {
   max-width: 1200px !important;
