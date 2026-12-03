@@ -72,8 +72,9 @@ body.page-overteon .ov-intro h1 {
 body.page-overteon .ov-stage {
   position: relative;
   height: 240px;
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
+  z-index: 2;
   margin-left: calc(-1 * clamp(20px, 5vw, 88px));
   margin-right: calc(-1 * clamp(20px, 5vw, 88px));
   padding-left: clamp(20px, 5vw, 88px);
