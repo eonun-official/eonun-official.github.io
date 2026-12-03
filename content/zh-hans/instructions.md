@@ -1,6 +1,6 @@
 ---
 title: "教学 | Trance 指导服务 | Eonun"
-description: "从爱好者到国际舞台：以合理的价格实现知识最大化，进步立竿见影"
+description: "Trance 指导服务 | Eonun"
 body_class: "ma0 avenir bg-near-white development is-section is-section page-instructions"
 ---
 <header class="cover-top " style="position:relative; overflow:visible; background-color: rgba(255, 255, 255, 0.2); padding-bottom: 0;">
@@ -139,37 +139,8 @@ body_class: "ma0 avenir bg-near-white development is-section is-section page-ins
   </style>
 </nav>
       </div>
-      <div class="tc-l pv6 pv8-l ph3 ph4-ns">
-        <div class="mb0 lh-title" style="max-width: 800px; margin: 0 auto; position: relative; background: transparent !important; ">
-          <img id="header-logo" src="/images/eonun2www.png" alt="教学 | Trance 指导服务" fetchpriority="high" decoding="async"
-            style="width: 100%; height: auto;
-                margin-top: 100px !important;
-                opacity: 1 !important;
-                position: relative;
-                top: 0;
-                background: transparent !important;"/>
-          <p id="index-slogan" style="
-            margin: 20px 0 0 20px;
-            padding: 0;
-            color: #fff;
-            font-size: 24px !important;
-            text-align: center;
-            animation: slideInFromRight 1.4s ease-out forwards;
-            position: relative !important;
-            transition: all 0.1s ease !important;
-            font-family: 'IndexSloganFont' !important;
-            font-weight: bold !important;
-            font-style: normal !important;
-            opacity: 0;
-            transform: translateX(40%);
-            filter: blur(12px);
-          ">一个年轻人奉献给了Trance艺术的部分人生</p>
-        </div>
-        <h2 class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt4 mb4">
-          从爱好者到国际舞台：以合理的价格实现知识最大化，进步立竿见影
-        </h2>
-      </div>
-    </div>
+
+</div>
   </header>
 <script>
 const headerLogo = document.getElementById('header-logo');

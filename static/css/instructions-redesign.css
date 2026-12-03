@@ -11,6 +11,46 @@ body.page-instructions {
   --ins-line: rgba(255, 255, 255, 0.14);
 }
 
+/* ---------- 视频顶到页头，零体积英雄层 ---------- */
+body.page-instructions header.cover-top {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  overflow: visible !important;
+}
+body.page-instructions header.cover-top .bg-black-60 {
+  position: static !important;
+  height: 0 !important;
+  background: none !important;
+  background-image: none !important;
+}
+body.page-instructions header.cover-top .bg-black-60::after {
+  content: none !important;
+  display: none !important;
+}
+body.page-instructions header.cover-top .tc-l {
+  display: none !important;
+}
+body.page-instructions header.cover-top #header-video,
+body.page-instructions header.cover-top #video-fallback {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: min(100vh, 900px) !important;
+  z-index: 0 !important;
+}
+body.page-instructions header.cover-top #header-video {
+  filter: brightness(0.55) !important;
+}
+body.page-instructions main {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
 /* ---------- 容器 ---------- */
 body.page-instructions article {
   max-width: 1200px !important;
