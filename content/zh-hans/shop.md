@@ -211,6 +211,7 @@ fetch('/data/trance_mixing_slogans.txt')
           <a class="ov-feature-name" href="../overteon/index.html">Overteon</a>
         </div>
         <figure class="ov-feature-figure">
+          <span class="ov-frame-label">01 / INTERFACE</span>
           <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
         </figure>
         <div class="ov-feature-caption">

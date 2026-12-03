@@ -250,7 +250,40 @@ body.page-overteon .ov-cta:hover {
 }
 body.page-overteon .ov-cta.primary { color: #ff4d8d; }
 body.page-overteon .ov-cta.primary:hover { color: #ff86b3; }
-body.page-overteon .ov-hero-media { min-width: 0; margin: 0; }
+body.page-overteon .ov-hero-media {
+  min-width: 0;
+  margin: 0;
+  position: relative;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(255, 77, 141, 0.055), rgba(28, 212, 200, 0.03));
+}
+body.page-overteon .ov-hero-media::before,
+body.page-overteon .ov-hero-media::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+body.page-overteon .ov-hero-media::before {
+  top: -1px; left: -1px;
+  border-top: 1px solid #ff4d8d;
+  border-left: 1px solid #ff4d8d;
+}
+body.page-overteon .ov-hero-media::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 1px solid #1cd4c8;
+  border-right: 1px solid #1cd4c8;
+}
+body.page-overteon .ov-frame-label {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  color: var(--trance-blue);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
 body.page-overteon .ov-hero img {
   display: block;
   width: 100%;

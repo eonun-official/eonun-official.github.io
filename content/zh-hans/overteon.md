@@ -80,6 +80,7 @@ extra_css:
         </div>
       </div>
       <figure class="ov-hero-media">
+        <span class="ov-frame-label">01 / INTERFACE</span>
         <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
       </figure>
     </section>

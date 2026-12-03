@@ -74,6 +74,35 @@ body.page-shop-overteon .ov-feature-figure {
   z-index: 1;
   max-width: 860px;
   margin: 0 auto;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(255, 77, 141, 0.055), rgba(28, 212, 200, 0.03));
+}
+body.page-shop-overteon .ov-feature-figure::before,
+body.page-shop-overteon .ov-feature-figure::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+body.page-shop-overteon .ov-feature-figure::before {
+  top: -1px; left: -1px;
+  border-top: 1px solid #ff4d8d;
+  border-left: 1px solid #ff4d8d;
+}
+body.page-shop-overteon .ov-feature-figure::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 1px solid #1cd4c8;
+  border-right: 1px solid #1cd4c8;
+}
+body.page-shop-overteon .ov-frame-label {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  color: var(--trance-blue);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 body.page-shop-overteon .ov-feature-figure img {
   display: block;
