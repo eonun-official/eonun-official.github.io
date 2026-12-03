@@ -158,7 +158,7 @@
     idx = n;
     layout();
     swapInfo(albums[idx]);
-    stopAudio();
+    // 封面轮播与音频播放解耦：自动滚动只换视觉，不打断正在播放的曲目。
     restartAuto();
   }
 
@@ -290,8 +290,8 @@
       elBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
     });
     audio.addEventListener("ended", function () {
-      if (elBar) elBar.style.width = "0";
-      setState("paused");
+      // 曲目自然结束后才切歌；封面自动轮播本身不再干预播放。
+      stopAudio();
       goTo(idx + 1);
       window.setTimeout(togglePlay, 260);
     });
