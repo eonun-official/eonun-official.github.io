@@ -83,9 +83,8 @@ extra_css:
     <section class="ov-block">
       <div class="ov-block-num">01 / 工作方式</div>
       <div class="ov-block-body">
-        <h2>只加不减</h2>
-        <p>SC EQ 决定饱和器听到的频率分布；系统只在过采样域内提取新生成的谐波，再用反向 EQ 抵消线性分量，最后与干声相加。</p>
-        <p>输出 = 干声 + 谐波层。谐波支路不含原始信号。</p>
+        <h2>输出 = 干声 + 谐波层。</h2>
+        <p>SC EQ 决定饱和器听到的频率分布，系统只在过采样域内提取新生成的谐波，再用反向 EQ 抵消线性分量。谐波支路不含原始信号，干声始终干净保留。</p>
       </div>
     </section>
     <section class="ov-block">
