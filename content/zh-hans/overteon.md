@@ -6,16 +6,56 @@ extra_css:
   - css/overteon-page.css
 ---
 <header>
-  <nav class="ov-nav">
-    <a class="ov-nav-brand" href="../index.html">EONUN</a>
-    <div class="ov-nav-links">
-      <a href="../shop/index.html">Shop</a>
-      <a href="../music-services/index.html">Services</a>
-      <a href="../instructions/index.html">Instructions</a>
-      <a href="../about/index.html">About</a>
-      <a href="../contact/index.html">Contact</a>
+      <div class="nav-container" id="scroll-nav" style="position: fixed; top: -20px; left: 0; width: 100%; z-index: 9999; padding: 10px 20px; box-sizing: border-box;
+          transition: top 0.3s ease;">
+        <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="../index.html" class="f3 fw2 hover-white white-90 dib no-underline" style="position: relative; top: -2px;">
+        <span style="
+          font-family: 'EDIX' !important;
+          color: #ffffff !important;
+          font-size: 1.2em !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.5ch !important;
+          text-shadow: 0 0 3px rgba(255,255,255,0.6) !important;
+          position: relative;
+          top: -1px;
+          display: inline-block;
+        ">Eonun</span>
+    </a>
+    <div class="flex-l items-center">
+        <ul class="pl0 mr3" style="display: flex !important; list-style: none !important; margin: 0 !important; padding: 0 !important; gap: 20px !important;">
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="../shop/index.html" title="Shop page">Shop</a>
+          </li>
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="../music-services/index.html" title="Music Services page">Music Services</a>
+          </li>
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="../instructions/index.html" title="Instructions page">Instructions</a>
+          </li>
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="../about/index.html" title="About page">About</a>
+          </li>
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="../contact/index.html" title="Contact page">Contact</a>
+          </li>
+        </ul>
+      <div class="ananke-socials"></div>
     </div>
-  </nav>
+  </div>
+  <style>
+    .site-nav ul li {
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+    .site-nav ul li a:hover {
+      color: #f2f2f2 !important;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.8) !important;
+    }
+  </style>
+</nav>
+      </div>
 </header>
 <main>
   <article class="ov-doc">
@@ -87,3 +127,40 @@ extra_css:
   <span>EONUN © 2026</span>
   <span>OVERTEON 0.9.34</span>
 </footer>
+<script>
+const scrollNav = document.getElementById('scroll-nav');
+let lastScrollTop = 0;
+let isScrollDown = false;
+window.addEventListener('mousemove', function(e) {
+  const scrollDistance = window.scrollY;
+  if (scrollDistance > 0 && isScrollDown) {
+    if (scrollNav) {
+      if (e.clientY < 50) {
+        scrollNav.style.top = '-20px';
+      } else {
+        scrollNav.style.top = '-100px';
+      }
+    }
+  }
+});
+window.addEventListener('scroll', function() {
+  const scrollDistance = window.scrollY;
+  if (scrollNav) {
+    if (scrollDistance === 0) {
+      scrollNav.style.top = '-20px';
+      isScrollDown = false;
+    } else if (scrollDistance > lastScrollTop) {
+      scrollNav.style.top = '-100px';
+      isScrollDown = true;
+    } else {
+      scrollNav.style.top = '-20px';
+      isScrollDown = false;
+    }
+  } else {
+    if (scrollDistance === 0) isScrollDown = false;
+    else if (scrollDistance > lastScrollTop) isScrollDown = true;
+    else isScrollDown = false;
+  }
+  lastScrollTop = scrollDistance;
+});
+</script>
