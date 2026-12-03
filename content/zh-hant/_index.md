@@ -1,6 +1,7 @@
 ---
 title: "Eonun Music | Eonun"
 description: "歡迎來到 Eonun 領域：Trance 製作、風格設計、母帶工程、美學與概念"
+extra_css: ["css/eonun-booklet.css"]
 body_class: "ma0 avenir bg-near-white development is-home"
 ---
 <style>
@@ -70,7 +71,7 @@ body_class: "ma0 avenir bg-near-white development is-home"
     background-size: 100% 100%;
     position: relative;
     z-index: 1;
-    height: 113%;">
+    min-height: 100vh;">
     <style>
       .bg-black-60::after {
         content: '';
@@ -141,198 +142,95 @@ body_class: "ma0 avenir bg-near-white development is-home"
         animation: softGlow 7.2s ease-in-out infinite;
       }
     </style>
-      <div class="tc-l pv6 pv8-l ph3 ph4-ns">
-        <div class="mb0 lh-title" style="max-width: 800px; margin: 0 auto; position: relative; background: transparent !important; ">
-          <img id="header-logo" src="/images/eonun2www.png" alt="Eonun Music" fetchpriority="high" decoding="async"
-            style="width: 100%; height: auto;
-                margin-top: 100px !important; 
-                opacity: 1 !important;
-                position: relative; 
-                top: 0;
-                background: transparent !important;"/>
-          <p id="index-slogan" style="
-            margin: 20px 0 0 20px;
-            padding: 0;
-            color: #fff;
-            font-size: 24px !important;
-            text-align: center;
-            animation: slideInFromRight 1.4s ease-out forwards;
-            position: relative !important;
-            transition: all 0.1s ease !important;
-            font-family: 'IndexSloganFont' !important;
-            font-weight: bold !important;
-            font-style: normal !important;
-            opacity: 0;
-            transform: translateX(40%);
-            filter: blur(12px);
-          ">一個年輕人奉獻給了Trance藝術的部分人生</p>
-        </div>
-        <h2 class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt4 mb4">
-          歡迎來到 Eonun 領域：Trance 製作、風格設計、母帶工程、美學與概念
-        </h2>
-      </div>
-    </div>
-  </header>
+<div class="bk-hero" id="bk-hero" data-listen="試聽" data-label="廠牌" data-date="發行" data-artist="藝人" data-prev="上一張" data-next="下一張" data-cat="編號">
+<h1 class="bk-sr">Eonun — Trance 製作人 · 母帶工程師</h1>
+<div class="bk-stage">
+<div class="bk-deck" id="bk-deck" role="group" aria-roledescription="carousel" aria-label="精選作品 · Selected Works"></div>
+<div class="bk-info" id="bk-info">
+<p class="bk-kicker">精選作品 · Selected Works</p>
+<div class="bk-title" id="bk-title">—</div>
+<div class="bk-meta">
+<div id="bk-row-artist">藝人 <span id="bk-artist"></span></div>
+<div id="bk-row-label">廠牌 <span id="bk-label"></span></div>
+<div id="bk-row-date">發行 <span id="bk-date"></span></div>
+</div>
+<div class="bk-ctl">
+<button class="bk-arrow" id="bk-prev" type="button" aria-label="上一張">&#8592;</button>
+<div class="bk-count"><b id="bk-idx">01</b> / <span id="bk-total">01</span></div>
+<button class="bk-arrow" id="bk-next" type="button" aria-label="下一張">&#8594;</button>
+</div>
+<a class="bk-listen" id="bk-listen" href="#" target="_blank" rel="noopener">試聽 <i>&#8594;</i></a>
+</div>
+</div>
+<div class="bk-brands">
+<a class="bk-brand" href="https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.78.78 0 0 1-1.07.26c-2.93-1.79-6.62-2.2-10.97-1.2a.78.78 0 1 1-.35-1.52c4.76-1.09 8.85-.62 12.13 1.39.37.22.49.71.26 1.07zm1.23-2.73a.97.97 0 0 1-1.34.32c-3.35-2.06-8.46-2.66-12.42-1.46a.97.97 0 1 1-.57-1.86c4.53-1.37 10.16-.7 14 1.66.46.28.6.88.33 1.34zm.11-2.85c-4.02-2.39-10.65-2.61-14.49-1.44a1.17 1.17 0 1 1-.68-2.24c4.4-1.34 11.72-1.08 16.35 1.67a1.17 1.17 0 0 1-1.18 2.01z"/></svg> Spotify</a>
+<a class="bk-brand" href="https://music.163.com/#/artist?id=32607946" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3v10.55A4 4 0 1 1 17 10V6.5L9 8v9.55A4 4 0 1 1 7 14V5l12-2z"/></svg> 網易雲音樂</a>
+</div>
+<div class="bk-mark">
+<img id="header-logo" src="/images/eonun2www.png" alt="Eonun" decoding="async">
+</div>
+</div>
+<script src="/data/works.js"></script>
+<script src="/js/eonun-booklet.js" defer></script>
+</div>
+</header>
 <script>
-const headerLogo = document.getElementById('header-logo');
 const scrollNav = document.getElementById('scroll-nav');
-const indexSlogan = document.getElementById('index-slogan');
 const headerVideo = document.getElementById('header-video');
 const videoFallback = document.getElementById('video-fallback');
 let lastScrollTop = 0;
 let isScrollDown = false;
-// 移動端：標語降爲 16px（內聯 24px!important 只有 JS 內聯才能覆蓋）；回桌面恢復 24px
-function applyMobileSloganSize() {
-  if (!indexSlogan) return;
-  if (window.innerWidth <= 1100) {
-    indexSlogan.style.setProperty('font-size', '16px', 'important');
-  } else {
-    indexSlogan.style.setProperty('font-size', '24px', 'important');
-  }
-}
-applyMobileSloganSize();
-window.addEventListener('resize', applyMobileSloganSize);
-// 視頻錯誤處理
+// 视频错误处理
 if (headerVideo) {
-  headerVideo.addEventListener('error', function() {
-    console.log('視頻加載失敗，顯示備用背景');
-    if (videoFallback) {
-      videoFallback.style.display = 'block';
-    }
+  headerVideo.addEventListener('error', function () {
+    if (videoFallback) { videoFallback.style.display = 'block'; }
   });
-  // 檢查視頻是否能正常播放
-  headerVideo.addEventListener('loadeddata', function() {
-    console.log('視頻加載成功');
-  });
-  // 頁面其它內容全部加載完後，再後臺加載視頻：加載到哪兒播到哪兒，互不拖累
-  window.addEventListener('load', function() {
-    setTimeout(function() {
+  // 页面其它内容全部加载完后，再后台加载视频：加载到哪儿播到哪儿，互不拖累
+  window.addEventListener('load', function () {
+    setTimeout(function () {
       if (headerVideo && !headerVideo.getAttribute('src')) {
         headerVideo.src = headerVideo.getAttribute('data-src');
         headerVideo.load();
         var pr = headerVideo.play();
-        if (pr && pr.catch) { pr.catch(function(){}); }
-        // 視頻開始加載後才計時：8秒還緩衝不出畫面就換備用漸變背景
-        setTimeout(function() {
-          if (headerVideo.readyState < 2) {
-            console.log('視頻加載超時，顯示備用背景');
-            if (videoFallback) { videoFallback.style.display = 'block'; }
+        if (pr && pr.catch) { pr.catch(function () {}); }
+        setTimeout(function () {
+          if (headerVideo.readyState < 2 && videoFallback) {
+            videoFallback.style.display = 'block';
           }
         }, 8000);
       }
     }, 50);
   });
 }
-// 初始狀態添加柔和發光效果
-if (headerLogo) {
-  headerLogo.classList.add('initial');
-}
-window.addEventListener('mousemove', function(e) {
-  const scrollDistance = window.scrollY;
-  if (scrollDistance > 0 && isScrollDown) {
-    if (scrollNav) {
-      if (e.clientY < 50) {
-        scrollNav.style.top = '-20px';
-      } else {
-        scrollNav.style.top = '-100px';
-      }
-    }
+// 导航随滚动收起 / 悬停顶部展开
+window.addEventListener('mousemove', function (e) {
+  if (window.scrollY > 0 && isScrollDown) {
+    if (scrollNav) { scrollNav.style.top = e.clientY < 50 ? '-20px' : '-100px'; }
   }
 });
-window.addEventListener('scroll', function() {
+window.addEventListener('scroll', function () {
   const scrollDistance = window.scrollY;
-  const fastDecay = scrollDistance / 200;
-  const slowDecay = scrollDistance / 300;
-  const brightness = Math.max(0.3, 1 - fastDecay);
-  const opacity = Math.max(0.0, 1 - slowDecay);
-  const shadowIntensity = Math.max(0., 0.3 - (0.3 * fastDecay));
-  const parallaxOffset = scrollDistance * 0.6; 
-  const maxOffset = 250; 
-  const finalOffset = Math.min(parallaxOffset, maxOffset);
-  // 當開始滾動時，移除初始動畫類，讓滾動效果接管
-  if (headerLogo && scrollDistance > 10) {
-    headerLogo.classList.remove('initial');
-  }
-  if (headerLogo) {
-    headerLogo.style.top = `${finalOffset}px`;
-    headerLogo.style.filter = `brightness(${brightness}) drop-shadow(0 2px 10px rgba(255,255,255,${shadowIntensity}))`;
-    headerLogo.style.opacity = opacity;
-    if (headerLogo.classList.contains('wakeup-init')) {
-      requestAnimationFrame(() => headerLogo.classList.add('wakeup'));
-      }
-  }
-  if (indexSlogan) {
-    indexSlogan.style.top = `${finalOffset}px`;
-    indexSlogan.style.setProperty('opacity', opacity, 'important');
-    indexSlogan.style.setProperty('filter', `brightness(${brightness}) drop-shadow(0 2px 10px rgba(255,255,255,${shadowIntensity}))`, 'important');
-  }
-  if (scrollNav) {
-    if (scrollDistance === 0) {
-      scrollNav.style.top = '-20px';
-      isScrollDown = false;
-      // 回到頂部時重新添加初始動畫類
-      if (headerLogo) {
-        headerLogo.classList.add('initial');
-      }
-    } else if (scrollDistance > lastScrollTop) {
-      scrollNav.style.top = '-100px';
-      isScrollDown = true;
-    } else {
-      scrollNav.style.top = '-20px';
-      isScrollDown = false;
-    }
+  if (!scrollNav) return;
+  if (scrollDistance === 0) {
+    scrollNav.style.top = '-20px';
+    isScrollDown = false;
+  } else if (scrollDistance > lastScrollTop) {
+    scrollNav.style.top = '-100px';
+    isScrollDown = true;
   } else {
-    if (scrollDistance === 0) {
-      isScrollDown = false;
-    } else if (scrollDistance > lastScrollTop) {
-      isScrollDown = true;
-    } else {
-      isScrollDown = false;
-    }
+    scrollNav.style.top = '-20px';
+    isScrollDown = false;
   }
   lastScrollTop = scrollDistance;
 });
-// 加載標語文件
-fetch('/data/trance_mixing_slogans_hant.txt')
-  .then(response => {
-    if (!response.ok) throw new Error('標語文件加載失敗: ' + response.status);
-    return response.text();
-  })
-  .then(text => {
-    const slogans = text.split('\n')
-      .map(line => line.trim())
-      .filter(line => line && !line.startsWith('####'));
-    if (slogans.length > 0) {
-      const randomSlogan = slogans[Math.floor(Math.random() * slogans.length)];
-      if (indexSlogan) indexSlogan.textContent = randomSlogan;
-    }
-  })
-  .catch(error => {
-    console.error('標語文件加載失敗，使用默認標語:', error);
-    // 使用默認標語作爲兜底
-    if (indexSlogan) indexSlogan.textContent = '一個年輕人奉獻給了Trance藝術的部分人生';
-  });
-  document.addEventListener('DOMContentLoaded', function() {
-    const aboutHeader = document.querySelector('header.about-header');
-    if (aboutHeader) {
-      requestAnimationFrame(() => { aboutHeader.classList.add('show-frost'); });
-    }
-  });
+document.addEventListener('DOMContentLoaded', function () {
+  const aboutHeader = document.querySelector('header.about-header');
+  if (aboutHeader) {
+    requestAnimationFrame(function () { aboutHeader.classList.add('show-frost'); });
+  }
+});
 </script>
 <style>
-@font-face {
-  font-family: 'IndexSloganFont';
-  src: url('/fonts/AlimamaShuHeiTi-Bold.3df4abd1fb6a0f809118b7287720b116f3ced4330805315953e14c92915a9fe3.otf') format('opentype');
-  font-weight: bold;
-  font-style: normal;
-  font-display: block;
-  unicode-range: U+4E00-9FFF;
-}
-#index-slogan {
-  font-family: 'IndexSloganFont' !important;
-  font-weight: bold !important;
-  font-style: normal !important;
-}
 .site-nav ul {
   display: flex !important;
   list-style: none !important;
@@ -353,58 +251,18 @@ fetch('/data/trance_mixing_slogans_hant.txt')
 .site-nav a:hover {
   color: #f2f2f2 !important;
 }
-@keyframes slideInFromRight {
-  0% {
-    transform: translateX(40%);
-    filter: blur(12px);
-    opacity: 0;
-  }
-  35% {
-    transform: translateX(0);
-    filter: blur(7px);
-    opacity: 0.8;
-  }
-  50% {
-    transform: translateX(0);
-    filter: blur(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(0);
-    filter: blur(0);
-    opacity: 1;
-  }
+.bk-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 </style>
       <main class="pb7" role="main" style="position: relative; z-index: 2;">
 <article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray">
-    <!-- 無需額外標題，logo+隨機標語已佔頂部，直接上核心內容 -->
-<h2 id="用聲波定義-trance-的質感邊界">用聲波，定義 Trance 質感邊界</h2>
-<div style="max-width: 900px; margin: 40px auto; color: #ffffff; line-height: 1.8; font-size: 18px;">
-  專注於現代 Uplifting / Tech Trance 製作與母帶工程，從臥室混音到國際平臺發行，用<span style="font-weight: bold;">前沿的音樂審美理念</span>與<span style="font-weight: bold;">獨家完備的理論體系</span>，讓每首作品都具備國際級質感。
-</div>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="核心身份">核心身份</h2>
-<div class="identity-strip">
-  <div class="identity-item">
-    <h3>Trance 製作人</h3>
-    <p>Uplifting / Tech Trance 爲主</p>
-  </div>
-  <div class="identity-item">
-    <h3>母帶工程師</h3>
-    <p>上百首榜單Trance作品專業母帶處理</p>
-  </div>
-  <div class="identity-item">
-    <h3>聯合創始人</h3>
-    <p>兼首任 Cooperation Trance A&amp;R</p>
-  </div>
-  <div class="identity-item">
-    <h3>廠牌 A&amp;R</h3>
-    <p>Polar Impact 團隊策劃</p>
-  </div>
-</div>
-<div style="height: 0; margin: 40px 0;"></div>
-<h2 id="國內外認可--合作背書">國內外認可 · 合作背書</h2>
 <div class="cred-wrap">
     <div class="cred-col">
       <h3 class="cred-title">獨家報道</h3>
@@ -437,7 +295,31 @@ fetch('/data/trance_mixing_slogans_hant.txt')
       </div>
     </div>
   </div>
+<div style="max-width: 900px; margin: 40px auto; color: #ffffff; line-height: 1.8; font-size: 18px;">
+  專注於現代 Uplifting / Tech Trance 製作與母帶工程，從臥室混音到國際平臺發行，用<span style="font-weight: bold;">前沿的音樂審美理念</span>與<span style="font-weight: bold;">獨家完備的理論體系</span>，讓每首作品都具備國際級質感。
 </div>
+    <!-- 無需額外標題，logo+隨機標語已佔頂部，直接上核心內容 -->
+<div style="height: 0; margin: 40px 0;"></div>
+<h2 id="核心身份">核心身份</h2>
+<div class="identity-strip">
+  <div class="identity-item">
+    <h3>Trance 製作人</h3>
+    <p>Uplifting / Tech Trance 爲主</p>
+  </div>
+  <div class="identity-item">
+    <h3>母帶工程師</h3>
+    <p>上百首榜單Trance作品專業母帶處理</p>
+  </div>
+  <div class="identity-item">
+    <h3>聯合創始人</h3>
+    <p>兼首任 Cooperation Trance A&amp;R</p>
+  </div>
+  <div class="identity-item">
+    <h3>廠牌 A&amp;R</h3>
+    <p>Polar Impact 團隊策劃</p>
+  </div>
+</div>
+<div style="height: 0; margin: 40px 0;"></div>
 <style>
   /* ===== 主頁統一設計語言 v3（2026-09-27）：細線框 + 灰階層級 + 字距標題 ===== */
   .block-subtitle { color: #fff; font-size: 21px; text-align: center; margin: 0 0 36px 0; letter-spacing: 1px; }
@@ -563,8 +445,6 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     #scroll-nav ul { gap: 6px !important; flex-wrap: wrap; justify-content: center; }
     #scroll-nav ul li a { font-size: 12px !important; padding: 3px 5px !important; }
     /* Hero：收緊上距、標語降字號 */
-    #header-logo { margin-top: 60px !important; }
-    #index-slogan { font-size: 16px !important; margin-left: 0 !important; }
     .tc-l h2.fw1 { font-size: 1rem !important; line-height: 1.5 !important; }
     /* 區塊標題與正文邊距：正文基準字號隨屏寬等比縮放（下限=小米14 現值） */
     article { padding-left: 14px !important; padding-right: 14px !important; font-size: clamp(15px, 3.85vw, 18px) !important; }
@@ -590,7 +470,6 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     /* 大 logo：主題 img{display:inline-block!important} 會頂掉塊級，必須同樣 !important 才能居中 */
     #header-logo { display: block !important; margin-left: auto !important; margin-right: auto !important; }
     /* 標語：全局 p{text-align:left!important} 會搶走居中，用 ID 優先級壓回 */
-    #index-slogan { text-align: center !important; }
   }
 </style>
 <div style="height: 0; margin: 40px 0;"></div>
