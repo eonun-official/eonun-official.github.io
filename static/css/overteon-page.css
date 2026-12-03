@@ -232,9 +232,9 @@ body.page-overteon .ov-cta {
   border: 0;
   color: var(--trance-blue);
   font-family: inherit;
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color 0.2s ease;
