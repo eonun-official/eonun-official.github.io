@@ -1103,4 +1103,5 @@ window.onclick = function(event) {
   }
 </style>
 
+<link rel="stylesheet" href="/css/music-services-redesign.css">
 <script src="../../js/price-localizer.js" data-native="cny"></script>
