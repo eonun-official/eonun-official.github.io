@@ -418,3 +418,4 @@ window.addEventListener('scroll', function() {
     [style*="font-size: 1.1rem"] { font-size: 1.1em !important; }
   }
 </style>
+<link rel="stylesheet" href="/css/shop-hero-redesign.css">

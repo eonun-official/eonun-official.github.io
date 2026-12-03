@@ -432,3 +432,4 @@ window.addEventListener('scroll', function() {
     .block-subtitle { font-size: clamp(14px, 3.6vw, 18px); }
   }
 </style>
+<link rel="stylesheet" href="/css/shop-hero-redesign.css">
