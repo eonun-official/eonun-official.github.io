@@ -204,10 +204,19 @@ fetch('/data/trance_mixing_slogans_hant.txt')
     <div class="shop-container">
       <!-- Overteon -->
       <section class="ov-feature">
-        <span class="ov-feature-track pink"></span>
-        <span class="ov-feature-track cyan"></span>
-        <span class="ov-feature-ring"></span>
-        <a class="ov-feature-name" href="../overteon/index.html" title="Overteon">Overteon</a>
+        <div class="ov-feature-mark">
+          <span class="ov-feature-track pink"></span>
+          <span class="ov-feature-track cyan"></span>
+          <span class="ov-feature-ring"></span>
+          <a class="ov-feature-name" href="../overteon/index.html">Overteon</a>
+        </div>
+        <figure class="ov-feature-figure">
+          <img src="/images/overteon/overteon-hero.jpg" alt="Overteon 0.9.34 界面" />
+        </figure>
+        <div class="ov-feature-caption">
+          <strong>諧波注入 EQ 效果器</strong>
+          <span>WINDOWS VST3 · 0.9.34</span>
+        </div>
       </section>
       <!-- 產品網格 (暫時隱藏) -->
       <div class="shop-grid" style="display: none;">
