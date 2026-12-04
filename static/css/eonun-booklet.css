@@ -253,6 +253,18 @@
 .cf-play.is-loading .cf-play-ico {
   animation: cfPulse 1s ease-in-out infinite;
 }
+/* 音源未就绪：loading 字样，不可点击，不跳平台 */
+.cf-play.is-pending {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  cursor: default !important;
+  pointer-events: none !important;
+  transform: none !important;
+}
+.cf-play.is-pending .cf-play-txt {
+  animation: cfPulse 1s ease-in-out infinite;
+}
 @keyframes cfPulse {
   0%, 100% { opacity: 0.35; }
   50% { opacity: 1; }

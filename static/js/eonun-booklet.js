@@ -168,6 +168,7 @@
     idx = n;
     layout();
     swapInfo(albums[idx]);
+    syncPlayButton();
     // 封面轮播与音频播放解耦：自动滚动只换视觉，不打断正在播放的曲目。
     restartAuto();
   }
@@ -195,18 +196,36 @@
     });
   }
 
+  /* 音源是否就绪：preview（爬虫本地片段）或 songId（外链） */
+  function hasAudio(a) {
+    return !!(a && (a.preview || a.songId));
+  }
+
+  /* API 只补爬虫缺的封面/音源，不覆盖爬虫已有的数据；爬虫为主，API 兜底 */
   function rebuild(next) {
     if (!next || !next.length) return;
-    next = next.filter(function (a) { return a && a.title && a.cover; });
-    if (!next.length) return;
-    albums = next;
-    idx = 0;
+    var byId = {};
+    albums.forEach(function (a) { byId[a.id] = a; });
+    next.forEach(function (n) {
+      if (!n) return;
+      var a = byId[n.id];
+      if (a) {
+        if (!a.cover && n.cover) a.cover = n.cover;
+        if (!a.songId && n.songId) { a.songId = n.songId; a.songName = n.songName; }
+        if (!a.preview && n.preview) a.preview = n.preview;
+      } else if (n.title && n.cover) {
+        albums.push(n);
+        byId[n.id] = n;
+      }
+    });
+    if (!albums.length) return;
     items.forEach(function (el) { el.remove(); });
     items = [];
     build();
-    fillInfo(albums[0]);
+    var cur = Math.min(idx, albums.length - 1);
+    fillInfo(albums[cur]);
     layout();
-    restartAuto();
+    syncPlayButton();
     if (info) info.style.display = "";
   }
 
@@ -215,6 +234,7 @@
     build();
     fillInfo(albums[0]);
     layout();
+    syncPlayButton();
     restartAuto();
   } else if (info) {
     info.style.display = "none";
@@ -271,6 +291,26 @@
     hero.classList.toggle("is-playing", state === "playing");
   }
 
+  /* 当前专辑音源未就绪时，按钮显示 loading 且不可点，绝不跳网易云 */
+  function syncPlayButton() {
+    if (!btnPlay) return;
+    var a = albums[idx];
+    if (!hasAudio(a)) {
+      btnPlay.classList.add("is-pending");
+      btnPlay.classList.remove("is-loading");
+      var t = btnPlay.querySelector(".cf-play-txt");
+      var i = btnPlay.querySelector(".cf-play-ico");
+      if (t) t.textContent = "loading";
+      if (i) i.textContent = "";
+      btnPlay.setAttribute("aria-label", "loading");
+      btnPlay.setAttribute("aria-disabled", "true");
+    } else {
+      btnPlay.classList.remove("is-pending");
+      btnPlay.removeAttribute("aria-disabled");
+      setState(audio && !audio.paused ? "playing" : "idle");
+    }
+  }
+
   function stopAudio() {
     if (audio && !audio.paused) audio.pause();
     if (elBar) elBar.style.width = "0";
@@ -281,12 +321,10 @@
     var a = albums[idx];
     if (!a) return;
     if (!audio) return;
+    if (!hasAudio(a)) { syncPlayButton(); return; }
 
     var src = sourceFor(a);
-    if (!src) {
-      window.open(a.url || "#", "_blank", "noopener");
-      return;
-    }
+    if (!src) { syncPlayButton(); return; }
 
     if (audio.paused) {
       if (audio.getAttribute("data-album") !== String(a.id)) {
@@ -299,12 +337,8 @@
       var pr = audio.play();
       if (pr && pr.catch) {
         pr.catch(function () {
-          // 外链失效 / 无权限（常见于 VIP 曲目或海外访问）
-          setState("error");
-          if (btnPlay) {
-            var t = btnPlay.querySelector(".cf-play-txt");
-            if (t) t.textContent = i18n.open;
-          }
+          // 播放失败不跳平台，退回待命态；等 API / 爬虫补上可用音源
+          syncPlayButton();
         });
       }
     } else {
@@ -328,11 +362,7 @@
       window.setTimeout(togglePlay, 260);
     });
     audio.addEventListener("error", function () {
-      setState("error");
-      if (btnPlay) {
-        var t = btnPlay.querySelector(".cf-play-txt");
-        if (t) t.textContent = i18n.open;
-      }
+      syncPlayButton();
     });
   }
 
