@@ -8,6 +8,16 @@ body.page-overteon {
   line-height: 1.5 !important;
   padding-top: 0 !important;
 }
+/* 导航栏必须与其他分页完全同规格：body 的 16px/1.5 不得影响导航 */
+body.page-overteon #scroll-nav {
+  font-size: 18px !important;
+  line-height: 1.7 !important;
+  font-family: microsoft yahei, inter, sans-serif !important;
+}
+body.page-overteon #scroll-nav a,
+body.page-overteon #scroll-nav span {
+  font-family: inherit !important;
+}
 body.page-overteon a { color: inherit; text-decoration: none; }
 body.page-overteon .ov-doc,
 body.page-overteon .ov-foot {
