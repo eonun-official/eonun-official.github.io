@@ -24,10 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch latest releases (NetEase)
-        # 抓不到就用仓库里已提交的 static/data/works.js，不阻断部署
-        continue-on-error: true
-        run: python3 tools/scripts/fetch_works.py
+      # 旧构建时爬虫（已灰掉，主站改走 eonun-api 实时接口，不再浪费部署时间）
+      # - name: Fetch latest releases (NetEase)
+      #   continue-on-error: true
+      #   run: python3 tools/scripts/fetch_works.py
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
