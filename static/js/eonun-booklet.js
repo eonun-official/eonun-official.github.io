@@ -195,6 +195,37 @@
   layout();
   restartAuto();
 
+  /* 实时作品：调用独立 Vercel API 仓库的函数；失败静默保留构建时快照。
+     API_HOST 填你新建的 Vercel 仓库部署后的域名（只放 api/works.js 那个仓库）。 */
+  var API_HOST = "";
+  function rebuild(next) {
+    if (!next || !next.length) return;
+    next = next.filter(function (a) { return a && a.title && a.cover; });
+    if (!next.length) return;
+    var old = {};
+    albums.forEach(function (a) { old[a.id] = a; });
+    next.forEach(function (a) {
+      var prev = old[a.id];
+      if (prev) {
+        if (!a.songId && prev.songId) a.songId = prev.songId;
+        if (!a.preview && prev.preview) a.preview = prev.preview;
+      }
+    });
+    albums = next;
+    idx = 0;
+    items.forEach(function (el) { el.remove(); });
+    items = [];
+    build();
+    fillInfo(albums[0]);
+    layout();
+  }
+  if (API_HOST && location.protocol !== "file:") {
+    fetch(API_HOST + "/api/works", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.albums && j.albums.length) rebuild(j.albums); })
+      .catch(function () {});
+  }
+
   if (btnPrev) btnPrev.setAttribute("aria-label", i18n.prev);
   if (btnNext) btnNext.setAttribute("aria-label", i18n.next);
 
