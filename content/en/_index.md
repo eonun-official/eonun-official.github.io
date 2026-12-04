@@ -342,14 +342,9 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
       </main>
-      <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="https://eonun-official.github.io/" >
-    &copy;  Eonun 2026 
-  </a>
-    <div><div class="ananke-socials"></div>
-</div>
-  </div>
+      <footer class="ac-footer">
+<a href="https://eonun-official.github.io/">&copy; Eonun 2026</a>
+<span>EONUN · TRANCE</span>
 </footer>
 <style>
   /* ===== en/de 移动端长文适配（≤768px，桌面零影响）===== */

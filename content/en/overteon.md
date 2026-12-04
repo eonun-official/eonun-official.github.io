@@ -132,9 +132,9 @@ extra_css:
     </section>
   </article>
 </main>
-<footer class="ov-foot">
-  <span>EONUN © 2026</span>
-  <span>OVERTEON 0.9.34</span>
+<footer class="ac-footer">
+<a href="../index.html">&copy; Eonun 2026</a>
+<span>EONUN · TRANCE</span>
 </footer>
 <script>
 const scrollNav = document.getElementById('scroll-nav');

@@ -1,0 +1,39 @@
+/* 全局页脚 — 与 About / Contact 页底完全同款 */
+footer.ac-footer {
+  position: relative !important;
+  z-index: 1 !important;
+  max-width: 1200px !important;
+  width: calc(100% - 48px) !important;
+  margin: 0 auto !important;
+  padding: 28px 0 48px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  border-top: 1px solid rgba(255,255,255,.14) !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  color: rgba(255,255,255,.36) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+  letter-spacing: .18em !important;
+  text-align: left !important;
+  text-transform: uppercase !important;
+}
+footer.ac-footer a {
+  color: rgba(255,255,255,.36) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  text-decoration: none !important;
+}
+footer.ac-footer a:hover { color: #ffffff !important; }
+footer.ac-footer span { color: rgba(255,255,255,.36) !important; }
+
+@media (max-width: 900px) {
+  footer.ac-footer {
+    width: calc(100% - 32px) !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 24px 0 40px !important;
+  }
+}

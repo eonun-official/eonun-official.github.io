@@ -400,14 +400,9 @@ window.addEventListener('scroll', function() {
   lastScrollTop = scrollDistance;
 });
 </script>
-      <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="../index.html" >
-    &copy;  Eonun 2026 
-  </a>
-    <div><div class="ananke-socials"></div>
-</div>
-  </div>
+      <footer class="ac-footer">
+<a href="../index.html">&copy; Eonun 2026</a>
+<span>EONUN · TRANCE</span>
 </footer>
 
 <style>

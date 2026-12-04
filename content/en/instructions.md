@@ -735,14 +735,9 @@ event.target.classList.add('active');
 </script>
   </article>
       </main>
-      <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="../index.html" >
-    &copy;  Eonun 2026 
-  </a>
-    <div><div class="ananke-socials"></div>
-</div>
-  </div>
+      <footer class="ac-footer">
+<a href="../index.html">&copy; Eonun 2026</a>
+<span>EONUN · TRANCE</span>
 </footer>
 <script>
 /* 触屏悬浮：手指按下变色、抬起还原（绕过移动端 :hover 粘滞） */
