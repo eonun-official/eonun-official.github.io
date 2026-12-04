@@ -36,7 +36,7 @@
   });
 
   /* 实时作品 API 域名：URL 参数 ?api=... > data-api-host > 默认值 */
-  var API_HOST = "https://eonun-api.eonun-official.workers.dev";
+  var API_HOST = "https://eonun-api.vercel.app";
   try {
     var m = location.search.match(/[?&]api=([^&]+)/);
     if (m) API_HOST = decodeURIComponent(m[1]).replace(/\/+$/, "");
