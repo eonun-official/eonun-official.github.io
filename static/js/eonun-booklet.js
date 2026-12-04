@@ -46,7 +46,8 @@
   }
 
   var items = [];
-  var idx = 0;
+  var idx = 0;          // 当前主显示的封面
+  var playingId = null; // 当前正在播放的专辑 id（与 idx 解耦）
   var timer = null;
   var AUTO_MS = 7000;
 
@@ -168,7 +169,7 @@
     idx = n;
     layout();
     swapInfo(albums[idx]);
-    syncPlayButton();
+    syncCoverBadges();
     // 封面轮播与音频播放解耦：自动滚动只换视觉，不打断正在播放的曲目。
     restartAuto();
   }
@@ -189,7 +190,9 @@
         'loading="' + (i < 4 ? "eager" : "lazy") + '" decoding="async" ' +
         'fetchpriority="' + (i === 0 ? "high" : "low") + '">';
       el.addEventListener("click", function () {
-        if (i === idx) { togglePlay(); } else { goTo(i); }
+        // 封面的角标只做一件事：播放这张。不暂停、不切换。
+        // 非中心封面的点击仍是切到那张，方便浏览。
+        if (i === idx) { playAlbum(i); } else { goTo(i); }
       });
       track.appendChild(el);
       items.push(el);
@@ -225,6 +228,7 @@
     var cur = Math.min(idx, albums.length - 1);
     fillInfo(albums[cur]);
     layout();
+    syncCoverBadges();
     syncPlayButton();
     if (info) info.style.display = "";
   }
@@ -234,6 +238,7 @@
     build();
     fillInfo(albums[0]);
     layout();
+    syncCoverBadges();
     syncPlayButton();
     restartAuto();
   } else if (info) {
@@ -279,6 +284,14 @@
     return "";
   }
 
+  /* 外部播放键：只反映「正在播放的专辑 playingId」，跟主显示 idx 无关 */
+  function findAlbum(id) {
+    for (var i = 0; i < albums.length; i++) {
+      if (albums[i].id === id) return albums[i];
+    }
+    return null;
+  }
+
   function setState(state) {
     if (btnPlay) {
       btnPlay.classList.toggle("is-loading", state === "loading");
@@ -291,11 +304,25 @@
     hero.classList.toggle("is-playing", state === "playing");
   }
 
-  /* 当前专辑音源未就绪时，按钮显示 loading 且不可点，绝不跳网易云 */
+  /* 封面右下角角标：主显示专辑无音源 → 转圈；有音源 → 播放三角 */
+  function syncCoverBadges() {
+    items.forEach(function (el, i) {
+      el.classList.toggle("is-pending", i === idx && !hasAudio(albums[i]));
+    });
+  }
+
+  /* 外部按钮状态跟随 playingId 那首，不跟随主显示 */
   function syncPlayButton() {
     if (!btnPlay) return;
-    var a = albums[idx];
-    if (!hasAudio(a)) {
+    var pa = findAlbum(playingId);
+    if (!pa) {
+      // 没有正在播放的曲目 → 待命，不显示 loading
+      btnPlay.classList.remove("is-pending");
+      btnPlay.removeAttribute("aria-disabled");
+      setState("idle");
+      return;
+    }
+    if (!hasAudio(pa)) {
       btnPlay.classList.add("is-pending");
       btnPlay.classList.remove("is-loading");
       var t = btnPlay.querySelector(".cf-play-txt");
@@ -314,33 +341,51 @@
   function stopAudio() {
     if (audio && !audio.paused) audio.pause();
     if (elBar) elBar.style.width = "0";
-    setState("idle");
+    playingId = null;
   }
 
-  function togglePlay() {
-    var a = albums[idx];
-    if (!a) return;
-    if (!audio) return;
-    if (!hasAudio(a)) { syncPlayButton(); return; }
-
+  /* 播放指定专辑：永远启动播放，不切换、不暂停 */
+  function playAlbum(i) {
+    var a = albums[i];
+    if (!a || !audio) return;
+    if (!hasAudio(a)) { syncCoverBadges(); return; }
     var src = sourceFor(a);
-    if (!src) { syncPlayButton(); return; }
+    if (!src) { syncCoverBadges(); return; }
 
+    audio.setAttribute("data-album", String(a.id));
+    audio.src = src;
+    audio.load();
+    playingId = a.id;
+    idx = i;
+    layout();
+    swapInfo(a);
+    hero.classList.add("has-audio");
+    setState("loading");
+    syncCoverBadges();
+    var pr = audio.play();
+    if (pr && pr.catch) {
+      pr.catch(function () {
+        // 播放失败退回待命，不跳平台
+        playingId = null;
+        syncPlayButton();
+        syncCoverBadges();
+      });
+    }
+  }
+
+  /* 外部按钮：只切 playingId 那首的播放/暂停 */
+  function togglePlay() {
+    if (!audio) return;
+    var pa = findAlbum(playingId);
+    if (!pa) {
+      // 没在播任何曲目 → 播当前主显示的
+      playAlbum(idx);
+      return;
+    }
+    if (!hasAudio(pa)) { syncPlayButton(); return; } // 音源未就绪，不触发
     if (audio.paused) {
-      if (audio.getAttribute("data-album") !== String(a.id)) {
-        audio.setAttribute("data-album", a.id);
-        audio.src = src;
-        audio.load();
-      }
-      hero.classList.add("has-audio");
-      setState("loading");
       var pr = audio.play();
-      if (pr && pr.catch) {
-        pr.catch(function () {
-          // 播放失败不跳平台，退回待命态；等 API / 爬虫补上可用音源
-          syncPlayButton();
-        });
-      }
+      if (pr && pr.catch) pr.catch(function () { syncPlayButton(); });
     } else {
       audio.pause();
     }
@@ -356,13 +401,41 @@
       elBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
     });
     audio.addEventListener("ended", function () {
-      // 曲目自然结束后才切歌；封面自动轮播本身不再干预播放。
+      // 曲目自然结束后才切下一张并播放；封面自动轮播本身不干预。
+      var nextIdx = (idx + 1) % albums.length;
       stopAudio();
-      goTo(idx + 1);
-      window.setTimeout(togglePlay, 260);
+      goTo(nextIdx);
+      window.setTimeout(function () { playAlbum(nextIdx); }, 260);
     });
     audio.addEventListener("error", function () {
+      playingId = null;
       syncPlayButton();
+      syncCoverBadges();
+    });
+  }
+
+  /* 进度条拖动 seek */
+  var prog = elBar ? elBar.parentNode : null;
+  if (prog && audio) {
+    function seekTo(clientX) {
+      if (!isFinite(audio.duration) || !audio.duration) return;
+      var r = prog.getBoundingClientRect();
+      var p = (clientX - r.left) / r.width;
+      p = Math.max(0, Math.min(1, p));
+      audio.currentTime = p * audio.duration;
+      elBar.style.width = (p * 100) + "%";
+    }
+    prog.addEventListener("pointerdown", function (e) {
+      if (!hero.classList.contains("has-audio")) return;
+      e.preventDefault();
+      seekTo(e.clientX);
+      var move = function (ev) { seekTo(ev.clientX); };
+      var up = function () {
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", up);
+      };
+      document.addEventListener("pointermove", move);
+      document.addEventListener("pointerup", up);
     });
   }
 
