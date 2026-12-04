@@ -6,7 +6,7 @@ extra_css:
   - css/overteon-page.css
 ---
 <header>
-      <div class="nav-container" id="scroll-nav" style="position: fixed; top: -20px; left: 0; width: 100%; z-index: 9999; padding: 10px 20px; box-sizing: border-box;
+      <div class="nav-container" id="scroll-nav" style="position: fixed; top: -20px; left: 0; width: 100%; z-index: 10000; padding: 10px 20px; box-sizing: border-box;
           transition: top 0.3s ease;">
         <nav class="pv3 ph3 ph4-ns" role="navigation">
   <div class="flex-l center items-center justify-between">
@@ -16,7 +16,7 @@ extra_css:
           color: #ffffff !important;
           font-size: 1.2em !important;
           font-weight: 800 !important;
-          letter-spacing: 0.5ch !important;
+          letter-spacing: 0.5ch !important; /* 关键：缩窄为0.5ch（原1ch的一半） */
           text-shadow: 0 0 3px rgba(255,255,255,0.6) !important;
           position: relative;
           top: -1px;
@@ -24,21 +24,22 @@ extra_css:
         ">Eonun</span>
     </a>
     <div class="flex-l items-center">
-        <ul class="pl0 mr3" style="display: flex !important; list-style: none !important; margin: 0 !important; padding: 0 !important; gap: 20px !important;">
+        <ul class="pl0 mr3" 
+            style="display: flex !important; list-style: none !important; margin: 0 !important; padding: 0 !important; gap: 20px !important;">
           <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../shop/index.html" title="Shop page">Shop</a>
+            <a class="hover-white white-90 no-underline" href="/shop/index.html" title="Shop page">Shop</a>
           </li>
           <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../music-services/index.html" title="Music Services page">Music Services</a>
+            <a class="hover-white white-90 no-underline" href="/music-services/index.html" title="Music Services page">Music Services</a>
           </li>
           <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../instructions/index.html" title="Instructions page">Instructions</a>
+            <a class="hover-white white-90 no-underline" href="/instructions/index.html" title="Instructions page">Instructions</a>
           </li>
           <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../about/index.html" title="About page">About</a>
+            <a class="hover-white white-90 no-underline" href="/about/index.html" title="About page">About</a>
           </li>
           <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../contact/index.html" title="Contact page">Contact</a>
+            <a class="hover-white white-90 no-underline" href="/contact/index.html" title="Contact page">Contact</a>
           </li>
         </ul>
       <div class="ananke-socials"></div>
