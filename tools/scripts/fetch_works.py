@@ -24,7 +24,13 @@ ARTIST_ID = int(sys.argv[1]) if len(sys.argv) > 1 else 32607946
 SPOTIFY_URL = "https://open.spotify.com/artist/7ok2w55yMiwbUvrlVn9mBW"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-HEADERS = {"User-Agent": UA, "Referer": "https://music.163.com/", "Accept": "application/json"}
+HEADERS = {
+    "User-Agent": UA,
+    "Referer": "https://music.163.com/",
+    "Accept": "application/json",
+    # 游客 Cookie：实测可显著降低批量请求时的 -462 限流，无需登录态
+    "Cookie": "NMTID=test; __csrf=; MUSIC_U=;",
+}
 CST = timezone(timedelta(hours=8))
 
 # ===== 人工补丁（不改检索逻辑）=====
