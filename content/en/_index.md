@@ -169,7 +169,7 @@ body_class: "ma0 avenir bg-near-white development is-home"
 <img id="header-logo" src="/images/eonun2www.png" alt="Eonun" decoding="async">
 </div>
 </div>
-<script src="/data/works.js"></script>
+<!-- 旧爬虫数据入口（临时灰掉，走 API 排查）：<script src="/data/works.js"></script> -->
 <script src="/js/eonun-booklet.js" defer></script>
 </div>
 </header>

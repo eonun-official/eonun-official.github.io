@@ -35,6 +35,16 @@
     return a && a.title && a.cover;
   });
 
+  /* 实时作品 API 域名：URL 参数 ?api=... > data-api-host > 默认值 */
+  var API_HOST = "https://eonun-api.vercel.app";
+  try {
+    var m = location.search.match(/[?&]api=([^&]+)/);
+    if (m) API_HOST = decodeURIComponent(m[1]).replace(/\/+$/, "");
+  } catch (e) {}
+  if (hero.getAttribute("data-api-host")) {
+    API_HOST = hero.getAttribute("data-api-host").replace(/\/+$/, "");
+  }
+
   var items = [];
   var idx = 0;
   var timer = null;
@@ -185,40 +195,10 @@
     });
   }
 
-  if (!albums.length) {
-    if (info) info.style.display = "none";
-    return;
-  }
-
-  build();
-  fillInfo(albums[0]);
-  layout();
-  restartAuto();
-
-  /* 实时作品：调用独立 Vercel API 仓库的函数；失败静默保留构建时快照。
-     域名来源（按优先级）：URL 参数 ?api=https://xxx.vercel.app > data-api-host > API_HOST 常量。
-     你部署好 API 后，任选一种填入即可，无需改这里的代码。 */
-  var API_HOST = "https://eonun-api.vercel.app";
-  try {
-    var m = location.search.match(/[?&]api=([^&]+)/);
-    if (m) API_HOST = decodeURIComponent(m[1]).replace(/\/+$/, "");
-  } catch (e) {}
-  if (!API_HOST && hero.getAttribute("data-api-host")) {
-    API_HOST = hero.getAttribute("data-api-host").replace(/\/+$/, "");
-  }
   function rebuild(next) {
     if (!next || !next.length) return;
     next = next.filter(function (a) { return a && a.title && a.cover; });
     if (!next.length) return;
-    var old = {};
-    albums.forEach(function (a) { old[a.id] = a; });
-    next.forEach(function (a) {
-      var prev = old[a.id];
-      if (prev) {
-        if (!a.songId && prev.songId) a.songId = prev.songId;
-        if (!a.preview && prev.preview) a.preview = prev.preview;
-      }
-    });
     albums = next;
     idx = 0;
     items.forEach(function (el) { el.remove(); });
@@ -226,7 +206,20 @@
     build();
     fillInfo(albums[0]);
     layout();
+    restartAuto();
+    if (info) info.style.display = "";
   }
+
+  /* 先渲染构建时快照（若有），再异步用 API 覆盖；两者都没有才隐藏 */
+  if (albums.length) {
+    build();
+    fillInfo(albums[0]);
+    layout();
+    restartAuto();
+  } else if (info) {
+    info.style.display = "none";
+  }
+
   if (API_HOST && location.protocol !== "file:") {
     fetch(API_HOST + "/api/works", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
