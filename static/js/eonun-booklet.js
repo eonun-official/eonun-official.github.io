@@ -195,44 +195,6 @@
   layout();
   restartAuto();
 
-  /* 每次刷新都向 Vercel API 取最新作品；失败则静默保留构建时快照 */
-  function rebuild(next) {
-    if (!next || !next.length) return;
-    next = next.filter(function (a) { return a && a.title && a.cover; });
-    if (!next.length) return;
-    // 保留构建时已解析好的 songId / preview（API 只给专辑元数据）
-    var old = {};
-    albums.forEach(function (a) { old[a.id] = a; });
-    next.forEach(function (a) {
-      var prev = old[a.id];
-      if (prev) {
-        if (!a.songId && prev.songId) a.songId = prev.songId;
-        if (!a.preview && prev.preview) a.preview = prev.preview;
-      }
-    });
-    albums = next;
-    idx = 0;
-    items.forEach(function (el) { el.remove(); });
-    items = [];
-    build();
-    fillInfo(albums[0]);
-    layout();
-  }
-  if (location.protocol !== "file:") {
-    var API_HOSTS = [
-      "https://eonunmusic.org",
-      "https://eonun-official.github.io.vercel.app"
-    ];
-    function tryHost(i) {
-      if (i >= API_HOSTS.length) return;
-      fetch(API_HOSTS[i] + "/api/works", { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.albums && j.albums.length) rebuild(j.albums); })
-        .catch(function () { tryHost(i + 1); });
-    }
-    tryHost(0);
-  }
-
   if (btnPrev) btnPrev.setAttribute("aria-label", i18n.prev);
   if (btnNext) btnNext.setAttribute("aria-label", i18n.next);
 
