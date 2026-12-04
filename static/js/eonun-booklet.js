@@ -196,8 +196,16 @@
   restartAuto();
 
   /* 实时作品：调用独立 Vercel API 仓库的函数；失败静默保留构建时快照。
-     API_HOST 填你新建的 Vercel 仓库部署后的域名（只放 api/works.js 那个仓库）。 */
-  var API_HOST = "";
+     域名来源（按优先级）：URL 参数 ?api=https://xxx.vercel.app > data-api-host > API_HOST 常量。
+     你部署好 API 后，任选一种填入即可，无需改这里的代码。 */
+  var API_HOST = "https://eonun-api.vercel.app";
+  try {
+    var m = location.search.match(/[?&]api=([^&]+)/);
+    if (m) API_HOST = decodeURIComponent(m[1]).replace(/\/+$/, "");
+  } catch (e) {}
+  if (!API_HOST && hero.getAttribute("data-api-host")) {
+    API_HOST = hero.getAttribute("data-api-host").replace(/\/+$/, "");
+  }
   function rebuild(next) {
     if (!next || !next.length) return;
     next = next.filter(function (a) { return a && a.title && a.cover; });
