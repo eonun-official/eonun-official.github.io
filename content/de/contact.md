@@ -1,346 +1,79 @@
 ---
-title: "Eonun"
+title: "Kontakt | Eonun"
+description: "Eonun kontaktieren: Kooperationen, Mixing, Mastering und Coaching."
 body_class: "ma0 avenir bg-near-white development is-section is-section page-contact"
+extra_css:
+  - css/about-contact-redesign.css
 ---
-<header class="about-header" style="position:relative; overflow:hidden; background-image: url('/images/background.webp'); background-size: cover; background-position: center center; background-repeat:no-repeat; min-height:520px;">
-    <div class="pb3-m pb6-l bg-black" style="background:none; padding-top:140px; ">
-      <div class="nav-container" id="scroll-nav" style="position: fixed; top: -20px; left: 0; width: 100%; z-index: 9999; padding: 10px 20px; box-sizing: border-box;
-          transition: top 0.3s ease;">
-        <nav class="pv3 ph3 ph4-ns" role="navigation">
-  <div class="flex-l center items-center justify-between">
-    <a href="../index.html" class="f3 fw2 hover-white white-90 dib no-underline" style="position: relative; top: -2px;">
-        <span style="
-          font-family: 'EDIX' !important;
-          color: #ffffff !important;
-          font-size: 1.2em !important;
-          font-weight: 800 !important;
-          letter-spacing: 0.5ch !important; /* 关键：缩窄为0.5ch（原1ch的一半） */
-          text-shadow: 0 0 3px rgba(255,255,255,0.6) !important;
-          position: relative;
-          top: -1px;
-          display: inline-block;
-        ">Eonun</span>
-    </a>
-    <div class="flex-l items-center">
-        <ul class="pl0 mr3" 
-            style="display: flex !important; list-style: none !important; margin: 0 !important; padding: 0 !important; gap: 20px !important;">
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../shop/index.html" title="Shop page">Shop</a>
-          </li>
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../music-services/index.html" title="Music Services page">Music Services</a>
-          </li>
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../instructions/index.html" title="Instructions page">Instructions</a>
-          </li>
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="../about/index.html" title="About page">About</a>
-          </li>
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="index.html" title="Contact page" style="color: #ffffff !important; text-shadow: 0 0 8px rgba(255, 255, 255, 0.6) !important;">Contact</a>
-          </li>
-        </ul>
-      <div class="ananke-socials"></div>
-    </div>
-  </div>
-  <style>
-    .site-nav ul li {
-      display: inline-flex !important;
-      align-items: center !important;
-    }
-    .site-nav ul li a:hover {
-      color: #f2f2f2 !important;
-      text-shadow: 0 0 5px rgba(255, 255, 255, 0.8) !important;
-    }
-  </style>
-</nav>
-      </div>
-      <div id="about-frost" class="about-frost-overlay" aria-hidden="true" style="opacity:0; position:absolute; inset:0;"></div>
-      <div class="tc-l pv6 ph3 ph4-ns">
-        <div class="mb0 lh-title" style="max-width: 800px; margin: 0 auto; position: relative; background: transparent !important;">
-          <p id="index-slogan" style="
-            margin: 140px 0 0 20px;
-            padding: 0;
-            color: #fff;
-            font-size: 24px !important;
-            text-align: center;
-            animation: slideInFromRight 1.4s ease-out forwards;
-            position: relative !important;
-            transition: all 0.1s ease !important;
-            font-family: 'IndexSloganFont' !important;
-            font-weight: bold !important;
-            font-style: normal !important;
-            opacity: 0;
-            transform: translateX(40%);
-            filter: blur(12px);
-          ">Ein Stück eines jungen Lebens, der Kunst des Trance gewidmet</p>
-        </div>
-      </div>
-    </div>
-  </header>
-<script>
-const headerLogo = document.getElementById('header-logo');
-const scrollNav = document.getElementById('scroll-nav');
-const indexSlogan = document.getElementById('index-slogan');
-let lastScrollTop = 0;
-let isScrollDown = false;
-// 移动端：标语降为 16px（内联 24px!important 只有 JS 内联才能覆盖）；回桌面恢复 24px
-function applyMobileSloganSize() {
-  if (!indexSlogan) return;
-  if (window.innerWidth <= 1100) {
-    indexSlogan.style.setProperty('font-size', '16px', 'important');
-  } else {
-    indexSlogan.style.setProperty('font-size', '24px', 'important');
-  }
-}
-applyMobileSloganSize();
-window.addEventListener('resize', applyMobileSloganSize);
-window.addEventListener('mousemove', function(e) {
-  const scrollDistance = window.scrollY;
-  if (scrollDistance > 0 && isScrollDown) {
-    if (scrollNav) {
-      if (e.clientY < 50) {
-        scrollNav.style.top = '-20px';
-      } else {
-        scrollNav.style.top = '-100px';
-      }
-    }
-  }
-});
-window.addEventListener('scroll', function() {
-  const scrollDistance = window.scrollY;
-  const fastDecay = scrollDistance / 200;
-  const slowDecay = scrollDistance / 300;
-  const brightness = Math.max(0.3, 1 - fastDecay);
-  const opacity = Math.max(0.0, 1 - slowDecay);
-  const shadowIntensity = Math.max(0., 0.3 - (0.3 * fastDecay));
-  const parallaxOffset = scrollDistance * 0.6; 
-  const maxOffset = 250; 
-  const finalOffset = Math.min(parallaxOffset, maxOffset);
-  if (headerLogo) {
-    headerLogo.style.top = `${finalOffset}px`;
-    headerLogo.style.filter = `brightness(${brightness}) drop-shadow(0 2px 10px rgba(255,255,255,${shadowIntensity}))`;
-    headerLogo.style.opacity = opacity;
-    if (headerLogo.classList.contains('wakeup-init')) {
-      requestAnimationFrame(() => headerLogo.classList.add('wakeup'));
-      }
-  }
-  if (indexSlogan) {
-    indexSlogan.style.top = `${finalOffset}px`;
-    indexSlogan.style.setProperty('opacity', opacity, 'important');
-    indexSlogan.style.setProperty('filter', `brightness(${brightness}) drop-shadow(0 2px 10px rgba(255,255,255,${shadowIntensity}))`, 'important');
-  }
-  if (scrollNav) {
-    if (scrollDistance === 0) {
-      scrollNav.style.top = '-20px';
-      isScrollDown = false;
-    } else if (scrollDistance > lastScrollTop) {
-      scrollNav.style.top = '-100px';
-      isScrollDown = true;
-    } else {
-      scrollNav.style.top = '-20px';
-      isScrollDown = false;
-    }
-  } else {
-    if (scrollDistance === 0) {
-      isScrollDown = false;
-    } else if (scrollDistance > lastScrollTop) {
-      isScrollDown = true;
-    } else {
-      isScrollDown = false;
-    }
-  }
-  lastScrollTop = scrollDistance;
-});
-fetch('/data/trance_mixing_slogans_de.txt') 
-  .then(response => {
-    if (!response.ok) throw new Error('Slogan-Datei konnte nicht geladen werden');
-    return response.text();
-  })
-  .then(text => {
-    const slogans = text.split('\n')
-      .map(line => line.trim())
-      .filter(line => line && !line.startsWith('####'));
-    if (slogans.length > 0) {
-      const randomSlogan = slogans[Math.floor(Math.random() * slogans.length)];
-      if (indexSlogan) indexSlogan.textContent = randomSlogan; 
-    }
-  })
-  .catch(error => {
-    console.log('Slogans konnten nicht geladen werden, Fallback-Text wird verwendet:', error);
-    if (indexSlogan) indexSlogan.textContent = 'Ein Stück eines jungen Lebens, der Kunst des Trance gewidmet';
-  });
-const aboutHeader = document.querySelector('header.about-header');
-if (aboutHeader) {
-  requestAnimationFrame(() => { aboutHeader.classList.add('show-frost'); });
-}
-</script>
-<style>
-  header.about-header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    backdrop-filter: blur(6px) saturate(120%);
-    -webkit-backdrop-filter: blur(6px) saturate(120%);
-    background: linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.36));
-    opacity: 0;
-    transition: opacity 0.7s ease;
-    z-index: 1;
-  }
-  header.about-header.show-frost::before { opacity: 1; }
-  header.about-header .mb0.lh-title { z-index: 2; position: relative; }
-</style>
-  <main class="pb7" role="main">
-    <div class="contact-container" style="max-width: 800px; margin: 0 auto; padding: 60px 20px; text-align: center;">
-      <h2 style="color: #fff; font-size: 2rem; margin-bottom: 40px;">Kontakt</h2>
-      <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 40px; margin-bottom: 40px;">
-        <p style="color: #d9d9d9; font-size: 1.125rem; margin-bottom: 30px;">Fragen, Kooperationsideen oder Mixing-Anfragen — melden Sie sich jederzeit gern</p>
-        <div style="margin: 40px 0;">
-          <a href="mailto:eonun.official@gmail.com" style="
-            color: #f2f2f2;
-            font-size: 1.5rem;
-            text-decoration: none;
-            font-weight: bold;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
-            transition: all 0.3s ease;
-          " onmouseover="this.style.color='#909090'; this.style.textShadow='0 0 8px rgba(255, 255, 255, 0.8);'" onmouseout="this.style.color='#f2f2f2'; this.style.textShadow='0 0 5px rgba(255, 255, 255, 0.5);'">
-            eonun.official@gmail.com
-          </a>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 40px;">
-          <a href="mailto:eonun.official@gmail.com" style="
-            background: #f2f2f2;
-            color: #0a0a0a;
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1rem;
-            display: inline-block;
-            transition: all 0.3s ease;
-          " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 15px rgba(255, 255, 255, 0.5);'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
-            E-Mail senden
-          </a>
-        </div>
-        <div style="margin-top: 50px;">
-          <h3 style="color: #fff; font-size: 1.125rem; margin-bottom: 20px;">Connect With Eonun</h3>
-          <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
-            <a href="https://www.facebook.com/profile.php?id=100066102545732" target="_blank" style="color: #d9d9d9; font-size: 1.75rem; transition: all 0.3s ease; text-decoration: none;">➤</a>
-            <a href="https://www.instagram.com/eonun_offcial/" target="_blank" style="color: #d9d9d9; font-size: 1.75rem; transition: all 0.3s ease; text-decoration: none;">📷</a>
-            <a href="https://twitter.com/Eonun1536909" target="_blank" style="color: #d9d9d9; font-size: 1.75rem; transition: all 0.3s ease; text-decoration: none;">🐦</a>
-            <a href="https://space.bilibili.com/329479754" target="_blank" style="color: #d9d9d9; font-size: 1.75rem; transition: all 0.3s ease; text-decoration: none;">📺</a>
-            <a href="weixin://" style="color: #d9d9d9; font-size: 1.75rem; transition: all 0.3s ease; text-decoration: none;">💬</a>
-          </div>
-          <p style="color: #d9d9d9; font-size: 0.875rem; margin-top: 15px;">WeChat-ID: EonunTrance</p>
-        </div>
-      </div>
-      <div style="color: #d9d9d9; font-size: 0.875rem;">
-        <p>Ich freue mich auf die Zusammenarbeit und darauf, gemeinsam großartige Trance-Musik zu erschaffen</p>
-      </div>
-    </div>
-  </main>
-  <style>
-    .contact-container {
-      min-height: 60vh;
-      color: #fff !important;
-    }
-  </style>
-  <style>
-  @font-face {
-    font-family: 'IndexSloganFont';
-    src: url('/fonts/AlimamaShuHeiTi-Bold.3df4abd1fb6a0f809118b7287720b116f3ced4330805315953e14c92915a9fe3.otf') format('opentype');
-    font-weight: bold;
-    font-style: normal;
-    font-display: block;
-    unicode-range: U+4E00-9FFF;
-  }
-  #index-slogan {
-    font-family: 'IndexSloganFont' !important;
-    font-weight: bold !important;
-    font-style: normal !important;
-  }
-  .site-nav ul {
-    display: flex !important;
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    gap: 30px !important;
-    justify-content: flex-end;
-    max-width: 1200px !important;
-    margin: 0 auto !important;
-  }
-  .site-nav a {
-    color: #fff !important;
-    text-decoration: none !important;
-    font-size: 16px !important;
-    padding: 8px 12px !important;
-    transition: color 0.2s ease !important;
-  }
-  .site-nav a:hover {
-    color: #f2f2f2 !important;
-  }
-  @keyframes slideInFromRight {
-    0% {
-      transform: translateX(40%);
-      filter: blur(12px);
-      opacity: 0;
-    }
-    35% {
-      transform: translateX(0);
-      filter: blur(7px);
-      opacity: 0.8;
-    }
-    50% {
-      transform: translateX(0);
-      filter: blur(0);
-      opacity: 1;
-    }
-    100% {
-      transform: translateX(0);
-      filter: blur(0);
-      opacity: 1;
-    }
-  }
-  </style>
-      <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="../index.html" >
-    &copy;  Eonun 2026 
-  </a>
-    <div><div class="ananke-socials"></div>
+<div class="nav-container" id="scroll-nav">
+<nav class="site-nav" role="navigation">
+<div class="nav-inner">
+<a class="nav-logo" href="../index.html" aria-label="Eonun home">Eonun</a>
+<ul>
+<li><a href="../shop/index.html">Shop</a></li>
+<li><a href="../music-services/index.html">Music Services</a></li>
+<li><a href="../instructions/index.html">Instructions</a></li>
+<li><a href="../about/index.html">About</a></li>
+<li><a class="is-active" href="../contact/index.html">Contact</a></li>
+</ul>
 </div>
-  </div>
+</nav>
+</div>
+<main class="ac-main" role="main">
+<section class="ac-hero">
+<p class="ac-kicker">CONTACT / DIRECT LINE</p>
+<h1 class="ac-title">Kontakt</h1>
+<p class="ac-lead">Kooperationen · Mixing · Mastering · Coaching</p>
+<p class="ac-intro">Keine Umwege und keine Zwischenhändler. Schick mir den Track, das Ziel und den Zeitrahmen; ich antworte direkt mit Machbarkeit, Verfügbarkeit und Angebot.</p>
+</section>
+<section class="ac-section">
+<h2 class="ac-section-title">01 / E-MAIL</h2>
+<div class="ac-grid">
+<div class="ac-num">01</div>
+<div class="ac-text">
+<a class="ac-email" href="mailto:eonun.official@gmail.com">eonun.official@gmail.com</a>
+<p>Der sicherste Weg. Bitte Release-Link oder privaten Hörlink beifügen.</p>
+<a class="ac-cta" href="mailto:eonun.official@gmail.com">E-MAIL SENDEN</a>
+</div>
+</div>
+</section>
+<section class="ac-section">
+<h2 class="ac-section-title">02 / SOCIAL</h2>
+<div class="ac-social">
+<a href="https://www.facebook.com/profile.php?id=100066102545732" target="_blank" rel="noopener">
+<span class="ac-social-num">01</span>
+Facebook
+</a>
+<a href="https://www.instagram.com/eonun_offcial/" target="_blank" rel="noopener">
+<span class="ac-social-num">02</span>
+Instagram
+</a>
+<a href="https://twitter.com/Eonun1536909" target="_blank" rel="noopener">
+<span class="ac-social-num">03</span>
+X / Twitter
+</a>
+<a href="https://space.bilibili.com/329479754" target="_blank" rel="noopener">
+<span class="ac-social-num">04</span>
+Bilibili
+</a>
+<a href="weixin://" target="_blank" rel="noopener">
+<span class="ac-social-num">05</span>
+WeChat
+</a>
+</div>
+</section>
+<section class="ac-section">
+<h2 class="ac-section-title">03 / WECHAT</h2>
+<div class="ac-grid">
+<div class="ac-num">03</div>
+<div class="ac-text">
+<p><strong>EonunTrance</strong></p>
+<p class="ac-note">Ich freue mich darauf, gemeinsam Trance-Musik zu machen.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="ac-footer">
+<a href="../index.html">&copy; Eonun 2026</a>
+<span>EONUN · TRANCE</span>
 </footer>
-
-<style>
-  /* ===== 移动端字号自适应（仅 ≤768px，桌面零影响；下限=小米14 现值，大屏机等比放大）===== */
-  @media (max-width: 1100px) {
-    #index-slogan { text-align: center !important; }
-    /* 以下为与主页完全一致的 hero 方案 */
-    #header-logo { display: block !important; margin-left: auto !important; margin-right: auto !important; }
-    .tc-l h2.fw1 { font-size: 1rem !important; line-height: 1.5 !important; }
-    /* 容器基准=主页 article clamp；内联 rem 文本转 em 跟随容器缩放 */
-    .contact-container { font-size: clamp(15px, 3.85vw, 18px) !important; }
-    [style*="font-size: 2rem"] { font-size: 2em !important; }
-    [style*="font-size: 1.125rem"] { font-size: 1.125em !important; }
-    [style*="font-size: 1.5rem"] { font-size: 1.5em !important; }
-    [style*="font-size: 1rem"] { font-size: 1em !important; }
-    [style*="font-size: 1.75rem"] { font-size: 1.75em !important; }
-    [style*="font-size: 0.875rem"] { font-size: 0.875em !important; }
-  }
-</style>
-
-<style>
-  /* ===== en/de 移动端长文适配（≤768px，桌面零影响）===== */
-  @media (max-width: 1100px) {
-    article { overflow-wrap: break-word; }
-    article h2:not(.fw1) { font-size: 1.1em !important; letter-spacing: 0.5px !important; }
-    article h3 { font-size: 1.15em !important; overflow-wrap: break-word; }
-    article p, article li { hyphens: auto; }
-    .identity-item h3 { font-size: clamp(12px, 3.2vw, 14px) !important; letter-spacing: 0 !important; overflow-wrap: break-word; }
-    .identity-item p { font-size: 11px !important; line-height: 1.55; overflow-wrap: break-word; }
-    .cred-title { font-size: 13px !important; letter-spacing: 1px !important; }
-    .block-subtitle { font-size: clamp(14px, 3.6vw, 18px); }
-  }
-</style>

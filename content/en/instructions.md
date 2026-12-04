@@ -2,6 +2,8 @@
 title: "Coaching | Trance Mentorship | Eonun"
 description: "Trance Instruction | Eonun"
 body_class: "ma0 avenir bg-near-white development is-section is-section page-instructions"
+extra_css:
+  - css/instructions-redesign.css
 ---
 <header class="cover-top " style="position:relative; overflow:visible; background-color: rgba(255, 255, 255, 0.2); padding-bottom: 0;">
   <video autoplay muted loop playsinline preload="none" poster="/videos/THEME-poster.jpg" data-src="/videos/THEME.mp4" style="position:absolute; top:0; left:0; width:100%; height:113%; object-fit: cover; z-index:0;" id="header-video"></video>
@@ -798,4 +800,3 @@ event.target.classList.add('active');
     .block-subtitle { font-size: clamp(14px, 3.6vw, 18px); }
   }
 </style>
-<link rel="stylesheet" href="/css/instructions-redesign.css">

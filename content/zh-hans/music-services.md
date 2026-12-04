@@ -2,6 +2,8 @@
 title: "Eonun"
 description: "专业音乐制作服务，包括混音、母带处理等"
 body_class: "ma0 avenir bg-near-white development is-section is-section page-music"
+extra_css:
+  - css/music-services-redesign.css
 ---
 <header class="about-header" style="position:relative; overflow:hidden; background-image: url('/images/background.webp'); background-size: cover; background-position: center center; background-repeat:no-repeat; min-height:520px;">
     <div class="pb3-m pb6-l bg-black" style="background:none; padding-top:140px; ">
@@ -1088,5 +1090,4 @@ window.onclick = function(event) {
   }
 </style>
 
-<link rel="stylesheet" href="/css/music-services-redesign.css">
 <script src="../../js/price-localizer.js" data-native="cny"></script>

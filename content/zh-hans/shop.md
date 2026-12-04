@@ -5,6 +5,7 @@ body_class: "ma0 avenir bg-near-white development is-section is-section page-sho
 extra_css:
   - css/shop-page.css
   - css/overteon-card.css
+  - css/shop-hero-redesign.css
 ---
 <header class="about-header" style="position:relative; overflow:hidden; background-image: url('/images/background.webp'); background-size: cover; background-position: center center; background-repeat:no-repeat; min-height:520px;">
     <div class="pb3-m pb6-l bg-black" style="background:none; padding-top:140px; ">
@@ -422,4 +423,3 @@ window.addEventListener('scroll', function() {
     [style*="font-size: 1.1rem"] { font-size: 1.1em !important; }
   }
 </style>
-<link rel="stylesheet" href="/css/shop-hero-redesign.css">
