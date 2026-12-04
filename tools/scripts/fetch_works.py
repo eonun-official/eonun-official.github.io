@@ -27,6 +27,28 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 HEADERS = {"User-Agent": UA, "Referer": "https://music.163.com/", "Accept": "application/json"}
 CST = timezone(timedelta(hours=8))
 
+# ===== 人工补丁（不改检索逻辑）=====
+# 不展示的专辑 ID
+BLOCKLIST = {242720338, 128202189, 32607946}
+# 这些合辑播放指定曲目，而不是第一首：专辑 ID -> (songId, songName)
+FORCE_SONG = {
+    126773925: (1841482746, "T H E L A S T W A R"),
+    145344364: (1949353333, "重 机 能"),
+}
+
+
+def apply_patches(albums):
+    out = []
+    for a in albums:
+        if a.get("id") in BLOCKLIST:
+            continue
+        if a.get("id") in FORCE_SONG:
+            sid, name = FORCE_SONG[a["id"]]
+            a["songId"] = sid
+            a["songName"] = name
+        out.append(a)
+    return out
+
 
 def fetch(url, tries=3):
     ctx = ssl._create_unverified_context()
@@ -116,6 +138,8 @@ def main():
     albums.sort(key=lambda x: (-(x["sort"] or 0), x["title"]))
     for a in albums:
         a.pop("sort", None)
+
+    albums = apply_patches(albums)
 
     out = {
         "generatedAt": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),

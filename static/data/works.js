@@ -124,22 +124,6 @@ window.EONUN_WORKS = {
    "preview": ""
   },
   {
-   "id": 242720338,
-   "title": "Never back Again",
-   "cover": "https://p2.music.126.net/s4KpcUQfU0DCs9XivdiWLg==/109951169801343656.jpg?param=600y600",
-   "date": "2024.07",
-   "year": "2024",
-   "fullDate": "2024-07-20",
-   "label": "",
-   "artists": [
-    "Eonun"
-   ],
-   "url": "https://music.163.com/album?id=242720338",
-   "songId": 2609916708,
-   "songName": "Never back Again",
-   "preview": ""
-  },
-  {
    "id": 240575920,
    "title": "Eon In End",
    "cover": "https://p2.music.126.net/OiFHPmI6TYfxdU0Kd-6e5g==/109951169729487217.jpg?param=600y600",
@@ -196,31 +180,8 @@ window.EONUN_WORKS = {
     "格里特"
    ],
    "url": "https://music.163.com/album?id=145344364",
-   "songId": 1949353752,
-   "songName": "尖 刀 厄 莉 娅",
-   "preview": ""
-  },
-  {
-   "id": 128202189,
-   "title": "孟德尔的后花园（Mendal Garden.）",
-   "cover": "https://p1.music.126.net/G2TJ77AveASIgpujzArFBg==/109951166046556658.jpg?param=600y600",
-   "date": "2021.06",
-   "year": "2021",
-   "fullDate": "2021-06-01",
-   "label": "",
-   "artists": [
-    "啡茶Lftee",
-    "Oren02",
-    "千随",
-    "Anti Render",
-    "Eonun",
-    "救救茶茶",
-    "OSshell贝壳",
-    "Satori"
-   ],
-   "url": "https://music.163.com/album?id=128202189",
-   "songId": 1849192371,
-   "songName": "先驱者(空白对照组)",
+   "songId": 1949353333,
+   "songName": "重 机 能",
    "preview": ""
   },
   {
@@ -255,8 +216,8 @@ window.EONUN_WORKS = {
     "格里特"
    ],
    "url": "https://music.163.com/album?id=126773925",
-   "songId": 1841482696,
-   "songName": "C U R E",
+   "songId": 1841482746,
+   "songName": "T H E L A S T W A R",
    "preview": ""
   }
  ]
