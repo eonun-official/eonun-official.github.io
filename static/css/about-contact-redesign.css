@@ -53,6 +53,67 @@ body.page-about::before {
   mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
 }
 
+/* Navigation */
+body.page-about .nav-container,
+body.page-contact .nav-container {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 9999 !important;
+  box-sizing: border-box !important;
+  padding: 10px 20px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.page-about .site-nav,
+body.page-contact .site-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+body.page-about .nav-inner,
+body.page-contact .nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+}
+body.page-about .nav-logo,
+body.page-contact .nav-logo {
+  color: #ffffff !important;
+  font-family: "EDIX", sans-serif !important;
+  font-size: 1.2em !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5ch !important;
+  text-decoration: none !important;
+  text-shadow: 0 0 3px rgba(255,255,255,0.6) !important;
+}
+body.page-about .site-nav ul,
+body.page-contact .site-nav ul {
+  display: flex !important;
+  align-items: center !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 20px !important;
+}
+body.page-about .site-nav a,
+body.page-contact .site-nav a {
+  color: rgba(255,255,255,0.9) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+body.page-about .site-nav a:hover,
+body.page-contact .site-nav a:hover,
+body.page-about .site-nav a.is-active,
+body.page-contact .site-nav a.is-active {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px rgba(255,255,255,0.6) !important;
+}
+
 /* Main container */
 body.page-about .ac-main,
 body.page-contact .ac-main {
