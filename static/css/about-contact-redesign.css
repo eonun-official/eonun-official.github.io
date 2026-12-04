@@ -33,6 +33,26 @@ body.page-contact::before {
   pointer-events: none;
 }
 
+/* About keeps the portrait instead of the logo: full hero image, darkened for text,
+   fading from 75% down into the page background. */
+body.page-about::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(100vh, 900px);
+  transform: none;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.52)),
+    url("/images/MyBio.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0.85;
+  filter: saturate(0.9);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
+}
+
 /* Navigation */
 body.page-about .nav-container,
 body.page-contact .nav-container {
@@ -374,6 +394,17 @@ body.page-contact .ac-main {
     width: 150vw;
     height: 52vw;
     opacity: 0.06;
+  }
+  body.page-about::before {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80vh;
+    transform: none;
+    background-position: center top;
+    opacity: 0.8;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
   }
   body.page-about .ac-main,
   body.page-contact .ac-main {
