@@ -29,7 +29,7 @@ CST = timezone(timedelta(hours=8))
 
 # ===== 人工补丁（不改检索逻辑）=====
 # 不展示的专辑 ID
-BLOCKLIST = {242720338, 128202189, 32607946}
+BLOCKLIST = {242720338, 128202189, 362250023}
 # 这些合辑播放指定曲目，而不是第一首：专辑 ID -> (songId, songName)
 FORCE_SONG = {
     126773925: (1841482746, "T H E L A S T W A R"),
@@ -46,6 +46,7 @@ def apply_patches(albums):
             sid, name = FORCE_SONG[a["id"]]
             a["songId"] = sid
             a["songName"] = name
+            a["title"] = name  # 合辑显示曲名，不显示合辑名
         out.append(a)
     return out
 

@@ -10,36 +10,6 @@ window.EONUN_WORKS = {
  },
  "albums": [
   {
-   "id": 362250023,
-   "title": "Twilight Zone Trance Released In 2025",
-   "cover": "https://p2.music.126.net/OxWTjTK4hO61BAwhu_hBbw==/109951172749087076.jpg?param=600y600",
-   "date": "2026.02",
-   "year": "2026",
-   "fullDate": "2026-02-17",
-   "label": "Twilight Zone Trance Music",
-   "artists": [
-    "Max.7",
-    "沉林镜月",
-    "绫空7045",
-    "YC Skyline",
-    "溟莲飛",
-    "_Warpcore_",
-    "Tirami Han",
-    "blurrrSAMA",
-    "AutumnEquinox05",
-    "Jack Jason",
-    "qlmfreig",
-    "zeeyx",
-    "Eonun",
-    "Yogurit",
-    "ACSMST"
-   ],
-   "url": "https://music.163.com/album?id=362250023",
-   "songId": 3350078614,
-   "songName": "Our Life (Extended Mix)",
-   "preview": ""
-  },
-  {
    "id": 349918687,
    "title": "Emicare (Eonun Extended Remix)",
    "cover": "https://p2.music.126.net/XsUc-WVD8p2FPhCNjG-Exw==/109951172263513598.jpg?param=600y600",
@@ -141,7 +111,7 @@ window.EONUN_WORKS = {
   },
   {
    "id": 145344364,
-   "title": "A W A R E N E S S . Ⅳ",
+   "title": "重 机 能",
    "cover": "https://p2.music.126.net/-Is_FiCd6ns5bw4B2B5oMw==/109951167453675661.jpg?param=600y600",
    "date": "2022.05",
    "year": "2022",
@@ -186,7 +156,7 @@ window.EONUN_WORKS = {
   },
   {
    "id": 126773925,
-   "title": "I N T E R F A C E.Ⅲ",
+   "title": "T H E L A S T W A R",
    "cover": "https://p1.music.126.net/TGmyMhlpoa7wVKvAeEIopQ==/109951165937016892.jpg?param=600y600",
    "date": "2021.05",
    "year": "2021",
