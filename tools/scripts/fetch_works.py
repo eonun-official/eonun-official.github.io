@@ -148,6 +148,22 @@ def main():
 
     albums = apply_patches(albums)
 
+    # ===== 防回退保护 =====
+    # 网易云限流时可能只返回部分专辑（实测 11 张会掉到 6-8 张）。
+    # 如果这次抓到的数量比仓库里已有的 works.js 还少，就保留旧文件、不覆盖，
+    # 避免一次限流把完整快照冲成残缺版本。
+    # 注：日志里曾记录过这道保护，但后来文件恢复时丢了，2026-12-05 补回。
+    out_path = "static/data/works.js"
+    if os.path.exists(out_path):
+        try:
+            old = open(out_path, encoding="utf-8").read()
+            old_n = len(re.findall(r'"songId"\s*:', old))
+            if old_n > len(albums):
+                print("kept existing works.js: fetched %d < existing %d" % (len(albums), old_n))
+                return
+        except Exception:
+            pass
+
     out = {
         "generatedAt": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
         "artist": {
